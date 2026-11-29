@@ -1,263 +1,344 @@
 <!DOCTYPE html>
-<html lang="en-AU">
+
+<html id="top" lang="en-AU">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="The Quiet Surge: Why pedal cyclists became Australia’s fastest-growing road trauma hospitalisation burden from 2011 to 2021, using BITRE and AIHW data.">
-    <title>The Quiet Surge — Why Pedal Cyclists Became Australia’s Fastest-Growing Road Trauma Burden (2011–2021)</title>
-    <!-- Paths are relative to this page inside the html folder. -->
-    <link rel="stylesheet" href="../css/styles.css">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>The Quiet Surge - Australian Cycling Hospitalisations (2011–2021)</title>
+<meta content="What hospital data tells us about cycling injuries in Australia (2011–2021) - and what gets lost when we only look at crashes with cars." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600;1,8..60,700&amp;display=swap" rel="stylesheet"/>
+<link href="../css/styles.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="../js/act1.js" type="module"></script>
+<script src="../js/act2.js" type="module"></script>
+<script src="../js/act3.js" type="module"></script>
+<script src="../js/act4.js" type="module"></script>
 </head>
 <body>
-    <a href="#main-content" class="skip-link">Skip to main content</a>
-
-    <header class="site-header">
-        <div class="header-inner">
-            <div class="site-brand">
-                <a href="#intro" class="brand-title">The Quiet Surge</a>
-                <p class="brand-subtitle">Australia’s Road-Trauma Hospitalisation Burden, 2011–2021</p>
-            </div>
-            <nav class="chapter-nav" aria-label="Story chapters">
-                <ul class="nav-list">
-                    <li><a href="#act-1">1. The Outlier</a></li>
-                    <li><a href="#act-2">2. The Myth</a></li>
-                    <li><a href="#act-3">3. Ageing Riders</a></li>
-                    <li><a href="#act-4">4. The Map</a></li>
-                    <li><a href="#limits">Limits</a></li>
-                    <li><a href="about.html">About the Data</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
-
-    <main id="main-content">
-        <section id="intro" class="hero" aria-labelledby="hero-title">
-            <div class="hero-inner">
-                <p class="hero-kicker">Data Investigation · BITRE &amp; AIHW Hospitalised Injury Records (2011–2021)</p>
-                <h1 id="hero-title">The Quiet Surge: Why Pedal Cyclists Became Australia’s Fastest-Growing Road Trauma Burden (2011–2021)</h1>
-                <p class="hero-lead">
-                    Road-safety headlines understandably focus on fatalities and motor vehicles, yet national hospital records tell a quieter, rapidly shifting story. Between 2011 and 2021, Australian hospitals recorded 75,362 pedal-cyclist traffic admissions—a sustained rise that challenges default assumptions about how cyclists get hurt, who is occupying hospital beds, and where healthcare demand is concentrated.
-                </p>
-
-                <dl class="kpi-strip" aria-label="Key headline findings">
-                    <div class="kpi-item">
-                        <dt>Decade rise (5,391 to 8,163)</dt>
-                        <dd>+51.4%</dd>
-                    </div>
-                    <div class="kpi-item">
-                        <dt>Confirmed solo non-collision crashes</dt>
-                        <dd>44.3%</dd>
-                    </div>
-                    <div class="kpi-item">
-                        <dt>Decade growth driven by riders aged 40+</dt>
-                        <dd>75.1%</dd>
-                    </div>
-                </dl>
-
-                <p class="framing-note" role="note">
-                    All figures represent recorded hospitalisations (excluding in-hospital deaths within 30 days) — counts of healthcare demand, not population-adjusted crash risk.
-                </p>
-            </div>
-        </section>
-
-        <p id="chart-error" class="chart-error" role="alert" hidden></p>
-        <noscript>
-            <p class="noscript-notice">Please enable JavaScript to view the interactive visualisations and expandable data tables. Static source CSVs remain available via the download links in each section.</p>
-        </noscript>
-
-        <!-- Act 1: The Outlier & The Pandemic Paradox -->
-        <section id="act-1" class="story-act" aria-labelledby="act1-title">
-            <article class="act-card">
-                <header class="act-header">
-                    <p class="act-eyebrow">Act 1 of 4 · The Outlier &amp; The Pandemic Paradox</p>
-                    <h2 id="act1-title">Pedal cyclists are Australia’s fastest-growing road trauma group</h2>
-                    <p class="act-narrative">
-                        Over the decade from 2011 to 2021, pedal-cyclist hospitalisations climbed +51.4% (from 5,391 to 8,163), far outpacing motorcyclists (+17.4%), car occupants (+11.1% — merging BITRE’s <em>Car driver</em>, <em>Car passenger</em>, and <em>Car unknown position</em> categories), and pedestrians (-15.3%). That divergence sharpened during 2020 lockdowns: while car-occupant admissions dropped -10.3% and pedestrian admissions fell -22.5%, pedal-cyclist admissions surged +14.1% to a record 8,332. Series breaks in 2012 (Victoria) and 2017 (NSW) are marked directly on the timeline, with NSW’s 2017 change shifting counts downward—confirming the national rise is not merely a reporting artefact.
-                    </p>
-                </header>
-
-                <div class="chart-controls">
-                    <div id="act1-mode-toggle" class="control-group" role="group" aria-label="Act 1 scale mode">
-                        <button type="button" id="act1-btn-indexed" class="toggle-btn" data-act="1" data-mode="indexed" aria-pressed="true">Indexed (2011 = 100)</button>
-                        <button type="button" id="act1-btn-raw" class="toggle-btn" data-act="1" data-mode="raw" aria-pressed="false">Raw counts</button>
-                    </div>
-                </div>
-
-                <figure class="chart-figure">
-                    <p class="chart-subtitle">Annual recorded road-traffic hospitalisations by transport mode, Australia, 2011–2021 — Counts, not rates / safety rankings.</p>
-                    <div id="chart-act1-trend" class="chart-container" data-chart="act1-trend" role="img" aria-label="Line chart comparing annual hospitalisation trends across Australian road users from 2011 to 2021"></div>
-                    <figcaption class="chart-caption">
-                        Source: BITRE / AIHW National Hospital Morbidity Database (National workbook, <em>Cause of injury = Traffic</em>). Car occupant combines driver, passenger, and unknown-position records. Dashed markers indicate state admission-criteria breaks in 2012 (Vic) and 2017 (NSW).
-                    </figcaption>
-                </figure>
-
-                <div class="data-actions">
-                    <details class="data-table-drawer">
-                        <summary>Show data table</summary>
-                        <div id="table-act1" class="data-table-container"></div>
-                    </details>
-                    <a href="../data/act1_road_user_annual.csv" download class="btn-download">Download CSV</a>
-                </div>
-            </article>
-        </section>
-
-        <!-- Act 2: The Myth of the Car Collision -->
-        <section id="act-2" class="story-act" aria-labelledby="act2-title">
-            <article class="act-card">
-                <header class="act-header">
-                    <p class="act-eyebrow">Act 2 of 4 · The Myth of the Car Collision</p>
-                    <h2 id="act2-title">More hospitalised cyclists crashed alone than with cars</h2>
-                    <p class="act-narrative">
-                        Public debate often assumes rising cyclist hospitalisations are driven primarily by cars hitting bikes, yet confirmed non-collision crashes—falls and loss of control with no other vehicle involved—account for 44.3% of all admissions (33,421 cases), more than double confirmed car, pick-up truck, or van collisions (21.4%, or 16,124 cases). Non-collision crashes also accounted for 76% of the 2020 pandemic jump. Crucially, 21.6% of admissions (16,270 cases) are coded as <em>Other &amp; unspecified transport accidents</em>; this category remains visibly hatched on the chart so potentially uncoded motor-vehicle collisions are never hidden.
-                    </p>
-                </header>
-
-                <div class="chart-controls">
-                    <div id="act2-period-toggle" class="control-group" role="group" aria-label="Act 2 period comparison">
-                        <button type="button" id="act2-btn-total" class="toggle-btn" data-act="2" data-period="total" aria-pressed="true">2011–2021 Total</button>
-                        <button type="button" id="act2-btn-pandemic" class="toggle-btn" data-act="2" data-period="pandemic" aria-pressed="false">2019 vs. 2020 Jump</button>
-                    </div>
-                </div>
-
-                <figure class="chart-figure">
-                    <p class="chart-subtitle">Pedal-cyclist traffic hospitalisations by crash counterparty, Australia, 2011–2021 — Counts, not rates / safety rankings.</p>
-                    <div id="chart-act2-counterparty" class="chart-container" data-chart="act2-counterparty" role="img" aria-label="Horizontal bar chart of pedal-cyclist hospitalisations by counterparty from 2011 to 2021"></div>
-                    <figcaption class="chart-caption">
-                        Source: BITRE / AIHW National Hospital Morbidity Database (National workbook, <em>Cause of injury = Traffic</em>; n = 75,362). The hatched bar marks <em>Other &amp; unspecified transport accidents</em> (21.6%), which may include uncoded vehicle collisions.
-                    </figcaption>
-                </figure>
-
-                <div class="data-actions">
-                    <details class="data-table-drawer">
-                        <summary>Show data table</summary>
-                        <div id="table-act2" class="data-table-container"></div>
-                    </details>
-                    <a href="../data/act2_cyclist_counterparty.csv" download class="btn-download">Download CSV</a>
-                </div>
-            </article>
-        </section>
-
-        <!-- Act 3: The Ageing Rider Boom -->
-        <section id="act-3" class="story-act" aria-labelledby="act3-title">
-            <article class="act-card">
-                <header class="act-header">
-                    <p class="act-eyebrow">Act 3 of 4 · The Ageing Rider Boom</p>
-                    <h2 id="act3-title">The ageing rider boom is reshaping hospital demand</h2>
-                    <p class="act-narrative">
-                        While 78.5% of hospitalised cyclists are male, the decade’s real shift is demographic: riders aged 40 and older generated 75.1% of total growth (+2,083 of +2,772 added annual cases), with admissions more than tripling among riders aged 65–74 (+212%) and 75+ (+228%). Volume alone understates the clinical stakes. Average net hospital bed days rise steadily with age—from 1.59 days for ages 0–7 to 2.34 days for riders in their 30s (26–39), reaching 5.45 days for 65–74 and 7.13 days for 75+, up to three times longer per admission.
-                    </p>
-                </header>
-
-                <div class="chart-controls">
-                    <p class="interaction-hint">Hover or select any age band to compare volume growth and average hospital stay.</p>
-                </div>
-
-                <figure class="chart-figure">
-                    <p class="chart-subtitle">Pedal-cyclist hospitalisation growth (2011 vs. 2021) paired with average net hospital bed days by age band — Counts, not rates / safety rankings.</p>
-                    <div id="chart-act3-age-beddays" class="chart-container chart-paired" data-chart="act3-age-beddays">
-                        <div id="chart-act3-growth" class="chart-panel" role="img" aria-label="Dumbbell chart showing 2011 to 2021 pedal-cyclist hospitalisation growth by age band"></div>
-                        <div id="chart-act3-beddays" class="chart-panel" role="img" aria-label="Horizontal bar chart showing average hospital bed days per admission by age band"></div>
-                    </div>
-                    <figcaption class="chart-caption">
-                        Source: BITRE / AIHW National Hospital Morbidity Database (National workbook, <em>Cause of injury = Traffic</em>). Net bed days exclude bed days for patients who died in hospital within 30 days of admission.
-                    </figcaption>
-                </figure>
-
-                <div class="data-actions">
-                    <details class="data-table-drawer">
-                        <summary>Show data table</summary>
-                        <div id="table-act3" class="data-table-container"></div>
-                    </details>
-                    <a href="../data/act3_cyclist_age_beddays.csv" download class="btn-download">Download CSV</a>
-                </div>
-            </article>
-        </section>
-
-        <!-- Act 4: The Map Puzzle -->
-        <section id="act-4" class="story-act" aria-labelledby="act4-title">
-            <article class="act-card">
-                <header class="act-header">
-                    <p class="act-eyebrow">Act 4 of 4 · The Map Puzzle</p>
-                    <h2 id="act4-title">Where population doesn’t explain the hospital burden</h2>
-                    <p class="act-narrative">
-                        Hospital demand does not simply mirror state population rankings. In 2021, Victoria recorded 2,695 pedal-cyclist hospitalisations—32% more than New South Wales (2,042)—and outpaced NSW across the decade despite roughly 1.6 million fewer residents, while the ACT (333) recorded nearly triple Tasmania’s admissions (118). An equal-area tile-grid map prevents large landmasses like WA and NT from visually distorting counts; state totals sum slightly below national totals because the State &amp; Territory workbook excludes unrecorded or offshore residence and is never joined across workbooks.
-                    </p>
-                </header>
-
-                <div class="chart-controls chart-controls-split">
-                    <div class="control-group control-slider">
-                        <label for="act4-year-slider">Selected year: <output id="act4-year-output" for="act4-year-slider">2021</output></label>
-                        <input type="range" id="act4-year-slider" data-act="4" min="2011" max="2021" step="1" value="2021">
-                    </div>
-                    <div id="act4-view-toggle" class="control-group" role="group" aria-label="Act 4 view layout">
-                        <button type="button" id="act4-btn-tiles" class="toggle-btn" data-act="4" data-view="tiles" aria-pressed="true">Tile-grid map</button>
-                        <button type="button" id="act4-btn-bars" class="toggle-btn" data-act="4" data-view="bars" aria-pressed="false">Sorted bars</button>
-                    </div>
-                </div>
-
-                <figure class="chart-figure">
-                    <p class="chart-subtitle">Recorded pedal-cyclist hospitalisations and 2011–2021 trends by Australian state and territory — Counts, not rates / safety rankings.</p>
-                    <div id="chart-act4-state-map" class="chart-container" data-chart="act4-state-map" role="img" aria-label="Equal-area tile-grid map of Australian states and territories showing pedal-cyclist hospitalisations and 2011 to 2021 trends"></div>
-                    <figcaption class="chart-caption">
-                        Source: BITRE / AIHW National Hospital Morbidity Database (State &amp; Territory workbook, <em>Road user = Pedal cyclist</em>; kept separate from the National workbook with no cross-workbook joins). State counts sum slightly below national totals due to unrecorded or offshore residence.
-                    </figcaption>
-                </figure>
-
-                <div class="data-actions">
-                    <details class="data-table-drawer">
-                        <summary>Show data table</summary>
-                        <div id="table-act4" class="data-table-container"></div>
-                    </details>
-                    <a href="../data/act4_cyclist_state_annual.csv" download class="btn-download">Download CSV</a>
-                </div>
-            </article>
-        </section>
-
-        <!-- Closing Section: Limits & What Comes Next -->
-        <section id="limits" class="limits-section" aria-labelledby="limits-title">
-            <div class="limits-inner">
-                <p class="act-eyebrow">Limits of the Evidence</p>
-                <h2 id="limits-title">What the numbers prove — and the question Australia still can’t answer</h2>
-                <div class="limits-grid">
-                    <article class="limit-card">
-                        <h3>Hospital demand, not crash risk</h3>
-                        <p>
-                            BITRE hospitalisation counts measure confirmed hospital admissions and bed-day demand. Without consistent national denominators for kilometres cycled or active-rider participation, raw counts cannot rank how risky cycling is per trip or per kilometre.
-                        </p>
-                    </article>
-                    <article class="limit-card">
-                        <h3>Reporting breaks &amp; uncoded records</h3>
-                        <p>
-                            State admission-policy changes in Victoria (2012) and NSW (2017), the 21.6% share of unspecified crash counterparties, and unrecorded-residence gaps between State and National workbooks must be read alongside every trend.
-                        </p>
-                    </article>
-                    <article class="limit-card">
-                        <h3>The next question for policymakers</h3>
-                        <p>
-                            Are older Australians, Victorians, and Canberrans crashing at higher individual rates—or simply cycling far more often? Pairing hospital demand with national exposure surveys is the missing link needed to target infrastructure and safety policy.
-                        </p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <div id="chart-tooltip" class="tooltip" role="status" aria-live="polite" hidden></div>
-    </main>
-
-    <footer class="site-footer">
-        <div class="footer-inner">
-            <p class="footer-team">
-                <strong>Team DanK</strong> (Nguyen Nhat Dan &amp; Duong Nguyen Khoi) · COS30045 Data Visualisation, Swinburne University of Technology.
-            </p>
-            <p class="footer-source">
-                Data attribution: Bureau of Infrastructure and Transport Research Economics (BITRE) / Australian Institute of Health and Welfare (AIHW), 2011–2021.
-            </p>
-            <p class="footer-links">
-                <a href="about.html">About the Data — Data processing, KNIME workflow, and glossary</a>
-            </p>
-        </div>
-    </footer>
-
-    <!-- D3.js and project scripts (../js/share-constants.js, ../js/read-data.js, and chart modules) will be linked here later -->
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+<div class="site-header-inner">
+<a class="site-brand" href="index.html">COS30045 - Data Visualisation</a>
+<nav aria-label="Primary navigation" class="site-nav"><a aria-current="page" href="index.html">Home</a><a href="act1.html">Act 1</a><a href="act2.html">Act 2</a><a href="act3.html">Act 3</a><a href="act4.html">Act 4</a><a href="about.html">About the data</a></nav>
+</div>
+</header>
+<section aria-labelledby="hero-heading" class="hero">
+<div class="hero-inner">
+<div class="hero-copy">
+<p class="hero-eyebrow">AUSTRALIA / ROAD SAFETY / CYCLING</p>
+<h1 class="hero-title" id="hero-heading">
+          The Quiet
+          <span class="hero-surge">Surge</span>
+</h1>
+<p class="hero-subheading">What happens after the ride?</p>
+<p class="hero-lead">What hospital data can tell us about cycling injuries in Australia - and what gets lost when we only look at crashes with cars.</p>
+</div>
+<div class="hero-visual">
+<img alt="Stylised silhouette of a cyclist riding a bicycle" height="292" src="../images/cyclist-hero.svg" width="360"/>
+</div>
+</div>
+</section>
+<main class="story-main" id="main-content">
+<!-- ====================================================================
+         SECTION 1 - THE OUTLIER (Prose Left, Chart Card Right)
+         ==================================================================== -->
+<section aria-labelledby="s1-heading" class="story-section" id="section-1">
+<div class="split-layout">
+<div class="prose">
+<p class="section-eyebrow">SECTION 1 · THE OUTLIER</p>
+<h2 class="section-heading" id="s1-heading">A different trajectory.</h2>
+<p>Picture a road crash. You’re probably imagining two cars-crushed bumpers, flashing lights, shattered glass. Fair enough. Most of us do. Yet we’re overlooking a huge-and way more exposed-group sharing the exact same asphalt: cyclists. Let’s look at what the data actually says about them.</p>
+<p>Between 2011 and 2021, Australian hospitals recorded <strong>75,362</strong> traffic admissions for pedal cyclists. On its own, a rising number is easy to shrug off-Australia’s population grew, too. To see whether cycling is actually behaving differently, we have to put it next to everyone else on the road.</p>
+<p>While pedestrian admissions fell <strong>15.3%</strong> and car occupants rose a modest <strong>11.1%</strong>, <strong>pedal cyclists surged 51.4%</strong>-from 5,391 admissions in 2011 to 8,163 in 2021. The sharpest split happened in <strong>2020</strong>: when COVID-19 lockdowns emptied the streets and car-occupant admissions dropped 10.3%, cyclist hospitalisations jumped <strong>14.1% in a single year</strong> to a decade high of 8,332.</p>
+<p class="caveat-note">(Reporting breaks in Victoria in 2012 and NSW in 2017 affect direct year-to-year comparisons, though the upward climb continued well after 2017. <a href="about.html#limitations">Method notes →</a>)</p>
+</div>
+<figure aria-labelledby="s1-card-title" class="chart-card">
+<div class="chart-card-head">
+<div class="chart-card-title-row">
+<div>
+<h3 class="chart-card-title" id="s1-card-title">Hospitalisations by road user</h3>
+<p class="chart-card-subtitle" id="s1-subtitle">Percentage growth from 2011 baseline · Recorded traffic hospitalisation counts (2011–2021)</p>
+</div>
+</div>
+<div class="chart-controls">
+<div class="controls-left">
+<div aria-label="Section 1 metric scale" class="segmented-toggle" role="group">
+<button aria-pressed="true" id="s1-mode-pct" type="button">% Growth</button>
+<button aria-pressed="false" id="s1-mode-raw" type="button">Raw counts</button>
+</div>
+</div>
+<div class="controls-right">
+<div aria-label="Section 1 display view" class="segmented-toggle" role="group">
+<button aria-pressed="true" id="s1-view-chart" type="button">Chart</button>
+<button aria-pressed="false" id="s1-view-table" type="button">Show data</button>
+</div>
+<a class="btn-download" download="road_user_trend.csv" href="../data/exports/road_user_trend.csv">Download ↓</a>
+</div>
+</div>
+</div>
+<div aria-label="Road-user legend" class="chart-legend" id="s1-legend"></div>
+<p class="chart-status" id="s1-status" role="status">Loading chart…</p>
+<div class="chart-stage" id="chart-act1-trend"></div>
+<div class="table-stage" hidden="" id="s1-table"></div>
+<div class="range-slider-block" id="s1-slider-block">
+<div class="range-slider-header">
+<span class="range-slider-label">Year range</span>
+<span aria-live="polite" class="range-year-badge" id="s1-range-readout">2011 – 2021</span>
+</div>
+<div class="dual-range-wrap">
+<div class="dual-range-track"></div>
+<div class="dual-range-fill" id="s1-range-fill"></div>
+<input aria-label="Section 1 start year" class="dual-range-input" id="s1-year-start" max="2021" min="2011" step="1" type="range" value="2011"/>
+<input aria-label="Section 1 end year" class="dual-range-input" id="s1-year-end" max="2021" min="2011" step="1" type="range" value="2021"/>
+</div>
+<div aria-hidden="true" class="range-ticks">
+<span>2011</span><span>2013</span><span>2015</span><span>2017</span><span>2019</span><span>2021</span>
+</div>
+</div>
+<figcaption class="chart-card-footer">
+<p>Source: BITRE/AIHW National Hospitalised Injury Workbook (Traffic). Recorded hospitalisation counts, not crash risk.</p>
+</figcaption>
+</figure>
+</div>
+</section>
+<!-- ====================================================================
+         SECTION 2 - THE MYTH (Chart Card Left, Prose Right)
+         ==================================================================== -->
+<section aria-labelledby="s2-heading" class="story-section" id="section-2">
+<div class="split-layout split-layout--chart-left">
+<figure aria-labelledby="s2-card-title" class="chart-card">
+<div class="chart-card-head">
+<div class="chart-card-title-row">
+<div>
+<h3 class="chart-card-title" id="s2-card-title">What happened before hospital?</h3>
+<p class="chart-card-subtitle" id="s2-subtitle">Recorded pedal-cyclist hospitalisation counts by counterparty · 2011–2021 combined (n = 75,362)</p>
+</div>
+</div>
+<div class="chart-controls">
+<div class="controls-left">
+<div aria-label="Section 2 metric" class="segmented-toggle" role="group">
+<button aria-pressed="true" id="s2-mode-counts" type="button">Counts</button>
+<button aria-pressed="false" id="s2-mode-shares" type="button">Shares (%)</button>
+</div>
+</div>
+<div class="controls-right">
+<div aria-label="Section 2 display view" class="segmented-toggle" role="group">
+<button aria-pressed="true" id="s2-view-chart" type="button">Chart</button>
+<button aria-pressed="false" id="s2-view-table" type="button">Show data</button>
+</div>
+<a class="btn-download" download="pedal_cyclist_counterparty.csv" href="../data/exports/pedal_cyclist_counterparty.csv">Download ↓</a>
+</div>
+</div>
+</div>
+<div aria-label="Counterparty legend" class="chart-legend" id="s2-legend">
+<span class="legend-item"><span class="legend-swatch" style="background:#0F766E;height:10px;"></span>Non-collision (recorded)</span>
+<span class="legend-item"><span class="legend-swatch" style="background:#334E68;height:10px;"></span>Car, pick-up truck or van</span>
+<span class="legend-item"><span class="legend-hatch"></span>Other &amp; unspecified (uncoded)</span>
+<span class="legend-item"><span class="legend-swatch" style="background:#9FB3C8;height:10px;"></span>Other specified counterparties</span>
+</div>
+<p class="chart-status" id="s2-status" role="status">Loading chart…</p>
+<div class="chart-stage" id="chart-act2-counterparty"></div>
+<div class="table-stage" hidden="" id="s2-table"></div>
+<figcaption class="chart-card-footer">
+<p>Source: BITRE/AIHW National Hospitalised Injury Workbook (Traffic, 2011–2021 combined). Zero baseline; hatched bar flags uncoded records.</p>
+</figcaption>
+</figure>
+<div class="prose">
+<p class="section-eyebrow">SECTION 2 · THE MYTH</p>
+<h2 class="section-heading" id="s2-heading">Recorded non-collision incidents outnumber car collisions.</h2>
+<p>Be honest: in that mental picture, there was probably a car. Public debates about cycling safety almost always revolve around bikes sharing tight lanes with drivers. So when we opened the hospital records, we expected motor vehicles to dominate the list.</p>
+<p>Collisions with cars, pick-up trucks, or vans account for <strong>21.4%</strong> of recorded admissions. The largest category is <strong>non-collision transport accidents</strong>, comprising <strong>44.3%</strong> (33,421 admissions) across 2011–2021. This category describes the recorded injury mechanism; it does not establish that every person crashed alone. A year-specific 2020 breakdown cannot be shown until the team exports and validates the additional CSV.</p>
+<p class="caveat-note">(A further <strong>21.6%</strong> of records are coded as "other and unspecified," potentially including vehicle and non-vehicle incidents. We have kept this category visibly hatched rather than guessing what it contains.)</p>
+</div>
+</div>
+</section>
+<!-- ====================================================================
+         SECTION 3 - AGEING RIDERS (Centred Prose, Full-Width Unified 2-Panel Card, Reveal Prose)
+         ==================================================================== -->
+<section aria-labelledby="s3-heading" class="story-section" id="section-3">
+<div class="centered-prose prose">
+<p class="section-eyebrow">SECTION 3 · AGEING RIDERS</p>
+<h2 class="section-heading" id="s3-heading">Not the riders you might expect</h2>
+<p>The age-group comparison tells a striking story. Hospitalisations rose across most age bands between 2011 and 2021, but the largest contribution to the increase came from adults aged 40 and older.</p>
+</div>
+<figure aria-labelledby="s3-card-title" class="chart-card">
+<div class="chart-card-head">
+<div class="chart-card-title-row">
+<div>
+<h3 class="chart-card-title" id="s3-card-title">Two measures, one human cost</h3>
+<p class="chart-card-subtitle" id="s3-subtitle">Pedal-cyclist hospitalisation counts (2011 vs. 2021) alongside provisional exported average bed days by age group</p>
+</div>
+</div>
+<div class="chart-controls">
+<div class="controls-left">
+<div aria-label="Section 3 left panel mode" class="segmented-toggle" role="group">
+<button aria-pressed="true" id="s3-mode-counts" type="button">Counts (2011 vs. 2021)</button>
+<button aria-pressed="false" id="s3-mode-growth" type="button">% Change</button>
+</div>
+</div>
+<div class="controls-right">
+<div aria-label="Section 3 display view" class="segmented-toggle" role="group">
+<button aria-pressed="true" id="s3-view-chart" type="button">Chart</button>
+<button aria-pressed="false" id="s3-view-table" type="button">Show data</button>
+</div>
+<a class="btn-download" download="age_grp_2011_vs_2021.csv" href="../data/exports/age_grp_2011_vs_2021.csv">Download ↓</a>
+</div>
+</div>
+</div>
+<div aria-label="Age group legend" class="chart-legend" id="s3-legend">
+<span class="legend-item"><span class="legend-dot" style="background:#94A3B8;"></span>2011 hospitalisations</span>
+<span class="legend-item"><span class="legend-dot" style="background:#0F766E;"></span>2021 hospitalisations</span>
+<span class="legend-item"><span class="legend-swatch" style="background:#0F766E;height:10px;"></span>Avg. bed days - provisional (0–64)</span>
+<span class="legend-item"><span class="legend-swatch" style="background:#0D4F4A;height:10px;"></span>Avg. bed days - provisional (65–74 &amp; 75+)</span>
+</div>
+<p class="chart-status" id="s3-status" role="status">Loading charts…</p>
+<div class="s3-panels" id="chart-act3-age-beddays">
+<div class="s3-panel">
+<div class="s3-panel-head">
+<h4 class="s3-panel-title" id="s3-left-title">Hospitalisation counts (2011 → 2021)</h4>
+<span class="s3-panel-unit" id="s3-left-unit">Recorded admissions</span>
+</div>
+<div class="chart-stage" id="s3-age-chart"></div>
+</div>
+<div class="s3-panel">
+<div class="s3-panel-head">
+<h4 class="s3-panel-title">Average bed days (provisional)</h4>
+<span class="s3-panel-unit">Unvalidated estimate · 2011–2021</span>
+</div>
+<div class="chart-stage" id="s3-bed-chart"></div>
+</div>
+</div>
+<div class="table-stage" hidden="" id="s3-table"></div>
+<figcaption class="chart-card-footer">
+<p>Hover or focus any age band to highlight both panels together. Read panels separately: admissions and average bed days measure different aspects of hospital demand.</p>
+<p><a download="avg_bds_age_grp.csv" href="../data/exports/avg_bds_age_grp.csv">Download bed-days CSV ↓</a></p>
+</figcaption>
+</figure>
+<p class="caveat-note" role="note"><strong>Data caution:</strong> Hospital bed-day averages are reproduced unchanged from the supplied KNIME export. Their missing-value treatment is unverified; do not treat them as validated length-of-stay estimates.</p>
+<div class="reveal-prose prose">
+<p>Admissions for children under 8 and young adults aged 17–25 barely moved over the decade. Instead, <strong>riders aged 40 and older accounted for 75.1% of the entire growth</strong>-led by 40–64 year olds (+1,376 cases), while admissions for riders aged <strong>65–74</strong> and <strong>75+</strong> more than tripled.</p>
+<p>Unsurprisingly, age doesn’t just change <em>how many</em> people arrive-it changes <em>how long they stay</em>. The current export reports an average of <strong>2.34 days</strong> for ages 26–39, <strong>5.45 days</strong> for ages 65–74 and <strong>7.13 days</strong> for ages 75+. <strong>These bed-day estimates are provisional</strong> because the KNIME missing-value handling has not yet been independently validated.</p>
+</div>
+</section>
+<!-- ====================================================================
+         SECTION 4 - A DIFFERENT PICTURE (Centred Prose, Full-Width Card, Reveal Prose)
+         ==================================================================== -->
+<section aria-labelledby="s4-heading" class="story-section" id="section-4">
+<div class="centered-prose prose">
+<p class="section-eyebrow">SECTION 4 · A DIFFERENT PICTURE</p>
+<h2 class="section-heading" id="s4-heading">Where you look matters.</h2>
+<p>At first glance, geography should be the most predictable part of this story: bigger states have more people, so bigger states should have more hospitalisations. That rule holds for most of Australia-until you look at the top of the list, and at one tiny territory tucked inside New South Wales.</p>
+</div>
+<figure aria-labelledby="s4-card-title" class="chart-card">
+<div class="chart-card-head">
+<div class="chart-card-title-row">
+<div>
+<h3 class="chart-card-title" id="s4-card-title">A state-by-state view</h3>
+<p aria-live="polite" class="chart-card-subtitle" id="s4-subtitle">Recorded pedal-cyclist hospitalisations · 2011–2021 total (counts, not risk)</p>
+</div>
+</div>
+<div class="chart-controls">
+<div class="controls-left">
+<div aria-label="Section 4 chart type" class="segmented-toggle" id="s4-mode-group" role="group">
+<button aria-pressed="true" id="s4-mode-tiles" type="button">Tiles</button>
+<button aria-pressed="false" id="s4-mode-bars" type="button">Bars</button>
+</div>
+<button class="s4-reset-btn" hidden="" id="s4-reset-btn" type="button">Reset to 2011–2021 Total</button>
+</div>
+<div class="controls-right">
+<div aria-label="Section 4 display view" class="segmented-toggle" role="group">
+<button aria-pressed="true" id="s4-view-chart" type="button">Chart</button>
+<button aria-pressed="false" id="s4-view-table" type="button">Show data</button>
+</div>
+<a class="btn-download" download="state_hospitalisations_trend_pedal_cyclist.csv" href="../data/exports/state_hospitalisations_trend_pedal_cyclist.csv">Download ↓</a>
+</div>
+</div>
+</div>
+<p aria-live="polite" class="chart-status" id="s4-status" role="status">Loading state map…</p>
+<div class="s4-chart-section" id="s4-chart-wrap">
+<div class="s4-body-grid" id="s4-body-grid">
+<div class="chart-stage s4-canvas-stage" id="chart-act4-state-map"></div>
+<aside aria-label="Reading the tile grid" class="s4-reading-guide" id="s4-reading-guide">
+<p class="s4-guide-eyebrow">READING THE MAP</p>
+<h4 class="s4-guide-title">Same measure.<br/>Different places.</h4>
+<p class="s4-guide-text">Each tile gives a state or territory equal space so Victoria and the ACT stay readable. Colour encodes recorded hospitalisation counts (hospital demand, not crash risk).</p>
+<div class="s4-legend-host" id="s4-guide-legend"></div>
+<div aria-live="polite" class="s4-focus-readout" id="s4-focus-readout"></div>
+</aside>
+</div>
+<div class="s4-shared-legend" hidden="" id="s4-shared-legend"></div>
+</div>
+<div class="s4-table-wrap" hidden="" id="s4-table-wrap">
+<div class="s4-table-toolbar">
+<span class="s4-table-window" id="s4-table-window">Comparing 2011 → 2021</span>
+<div aria-label="Sort states by" class="s4-sort-controls" role="group">
+<span class="s4-sort-label">Sort by:</span>
+<button aria-pressed="true" class="s4-sort-pill" data-sort="highest" type="button">Highest</button>
+<button aria-pressed="false" class="s4-sort-pill" data-sort="lowest" type="button">Lowest</button>
+<button aria-pressed="false" class="s4-sort-pill" data-sort="alpha" type="button">Alphabetical</button>
+</div>
+</div>
+<div class="table-stage" id="s4-table"></div>
+</div>
+<div class="range-slider-block s4-timeline-block" id="s4-slider-block">
+<div class="range-slider-header">
+<span class="range-slider-label" id="s4-slider-label">Timeline &amp; timelapse (drag handles to compare two years)</span>
+<span aria-live="polite" class="range-year-badge" id="s4-range-readout">2011–2021 cumulative total</span>
+</div>
+<div class="s4-timeline-row">
+<button aria-label="Play 2011 to 2021 timelapse" aria-pressed="false" class="s4-play-btn" id="s4-play-btn" type="button">
+<span aria-hidden="true" class="s4-play-icon">▶</span>
+</button>
+<span class="s4-year-endcap num" id="s4-start-label">2011</span>
+<div class="s4-slider-column">
+<div class="dual-range-wrap s4-dual-range-wrap">
+<div class="dual-range-track"></div>
+<div class="dual-range-fill" id="s4-range-fill"></div>
+<div aria-hidden="true" class="s4-playhead" hidden="" id="s4-playhead"></div>
+<input aria-label="Section 4 comparison start year" class="dual-range-input" id="s4-year-start" max="2021" min="2011" step="1" type="range" value="2011"/>
+<input aria-label="Section 4 comparison end year" class="dual-range-input" id="s4-year-end" max="2021" min="2011" step="1" type="range" value="2021"/>
+</div>
+<div aria-hidden="true" class="range-ticks s4-year-ticks">
+<span>2011</span><span>2012</span><span>2013</span><span>2014</span><span>2015</span><span>2016</span><span>2017</span><span>2018</span><span>2019</span><span>2020</span><span>2021</span>
+</div>
+</div>
+<span class="s4-year-endcap num" id="s4-end-label">2021</span>
+</div>
+</div>
+<figcaption class="chart-card-footer">
+<p>Source: BITRE/AIHW State &amp; Territory Hospitalised Injury Workbook (Pedal cyclist, 2011–2021). Recorded hospitalisation counts measure hospital demand, not crash risk, and are kept separate from National workbook totals.</p>
+<p><a download="state_hospitalisations_total_pedal_cyclist.csv" href="../data/exports/state_hospitalisations_total_pedal_cyclist.csv">Download 2011–2021 totals CSV ↓</a></p>
+</figcaption>
+</figure>
+<div class="reveal-prose prose">
+<p>In <strong>2021</strong>, Victoria recorded <strong>2,695</strong> cyclist hospitalisations and New South Wales recorded <strong>2,042</strong>, a difference of 32%. Victoria also led in most, but not all, years: NSW recorded more admissions in 2012–2014. In 2021 the <strong>ACT (333)</strong> recorded nearly <strong>three times</strong> the number reported for Tasmania (118). These are residence-based counts, not crash-location or individual-risk rankings.</p>
+<p class="caveat-note">(Notice we’ve drawn every state as an equal-sized tile rather than a traditional map-otherwise Western Australia and the Northern Territory would dominate the screen, while Victoria and the ACT would shrink to a sliver.)</p>
+</div>
+</section>
+<!-- ====================================================================
+         CLOSING - WHAT COMES NEXT
+         ==================================================================== -->
+<section aria-labelledby="closing-heading" class="story-section" id="what-comes-next">
+<div class="centered-prose prose">
+<p class="section-eyebrow">WHAT COMES NEXT</p>
+<h2 class="section-heading" id="closing-heading">The question Australia still can’t answer</h2>
+<p>Follow 75,362 hospital records across a decade, and three things become hard to ignore: pedal-cyclist hospitalisations rose faster than the other three selected road-user groups, recorded non-collision incidents outnumber car collisions, and older age groups account for much of the increase. The bed-days measure still needs validation.</p>
+<p><strong>Wait-before you conclude that Victoria’s roads are more dangerous, or that older Australians are worse riders, there’s one missing number.</strong> Hospital records count <em>admissions</em>, not <em>kilometres ridden</em> or how many people took up cycling. Without national cycling-exposure data, these counts measure <strong>confirmed hospital demand</strong>, not personal crash risk. That leaves policymakers with the real question this dataset opens-but cannot close on its own: <strong>Are older Australians, Victorians, and Canberrans crashing at higher rates-or are they simply riding far more than everyone else?</strong></p>
+</div>
+</section>
+</main>
+<section aria-label="Explore data and methods" class="cta-band">
+<a class="cta-link" href="about.html">Explore how we process the data →</a>
+</section>
+<footer class="site-footer">
+<div class="site-footer-inner">
+<span class="footer-brand">The Quiet Surge</span>
+<span class="footer-meta">Team DanK · COS30045 Data Visualisation · BITRE / AIHW (2011–2021)</span>
+<a class="footer-top-link" href="#top">Back to top ↑</a>
+</div>
+</footer>
+<div aria-live="polite" class="tooltip" hidden="" id="tooltip" role="status"></div>
 </body>
 </html>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" role="img" aria-label="Stylised silhouette of a cyclist riding a bicycle">
+  <title>Cyclist riding a bicycle</title>
+  <g fill="#1A2421" stroke="#1A2421" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Rear and front wheels -->
+    <circle cx="80" cy="184" r="46" fill="none" stroke-width="14"/>
+    <circle cx="240" cy="184" r="46" fill="none" stroke-width="14"/>
+
+    <!-- Bicycle frame: rear triangle, main triangle, fork, and stem -->
+    <path d="M 80 184 L 146 184 L 204 126 L 122 146 Z" fill="none" stroke-width="8.5"/>
+    <line x1="122" y1="146" x2="114" y2="128" stroke-width="8"/>
+    <line x1="240" y1="184" x2="200" y2="118" stroke-width="8.5"/>
+    <line x1="196" y1="114" x2="210" y2="112" stroke-width="8"/>
+
+    <!-- Rider head with subtle helmet visor -->
+    <circle cx="196" cy="52" r="18" stroke="none"/>
+    <path d="M 177 50 C 178 36 192 29 205 33 C 214 36 218 44 218 50 L 222 53 L 214 54 C 213 45 206 39 196 39 C 187 39 180 44 177 50 Z" stroke="none"/>
+
+    <!-- Compact backpack on rider's back -->
+    <path d="M 118 99 C 115 91 124 76 138 66 C 148 59 158 58 164 62 L 124 103 C 121 104 119 102 118 99 Z" stroke="none"/>
+
+    <!-- Rider torso and bent leg to pedal -->
+    <path d="M 171 66 C 179 66 186 73 185 82 L 154 118 L 176 134 C 181 138 184 144 183 151 L 175 186 C 174 193 168 197 161 196 C 154 195 150 189 151 182 L 158 152 L 126 128 C 117 121 115 109 122 100 L 154 71 C 159 67 165 66 171 66 Z" stroke="none"/>
+
+    <!-- Rider arm reaching handlebar -->
+    <path d="M 172 78 L 181 106 L 212 116" fill="none" stroke-width="17"/>
+  </g>
+</svg>
