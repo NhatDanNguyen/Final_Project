@@ -1,7 +1,4 @@
 // Section 2 — The Myth: Pedal-cyclist hospitalisations by recorded counterparty (2011–2021 combined).
-// Preserves strict CSV validation from read-data.js, diagonal hatch on uncoded records,
-// Counts | Shares (%) toggle, and sortable OWID-style table view.
-
 import { loadCounterparty, buildSection2Summary } from './read-data.js';
 import { COLORS, fmtInt, fmtPct } from './share-constants.js';
 

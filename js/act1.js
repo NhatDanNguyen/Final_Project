@@ -1,7 +1,4 @@
 // Section 1 — The Outlier: Road-user hospitalisation trends (2011–2021).
-// Preserves strict CSV validation from read-data.js, adds % Growth default mode,
-// dual-handle year range slider, and sortable OWID-style table view.
-
 import { loadRoadUserTrend } from './read-data.js';
 import {
   BREAKS,

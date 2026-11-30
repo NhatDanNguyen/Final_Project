@@ -1,6 +1,4 @@
 // CSV loading, strict parsing, within-workbook summaries, and source-data validation.
-// Shared URLs, metadata, layout defaults, colours, and formatters live in ./share-constants.js.
-
 import {
   AGE_GROUPS,
   AGE_ORDER,

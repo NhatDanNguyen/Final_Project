@@ -1,11 +1,3 @@
-// Shared constants, metadata, layout defaults, sage/deep-teal editorial palette, and formatters
-// for "The Quiet Surge: Why Pedal Cyclists Became Australia's Fastest-Growing Road Trauma Burden, 2011–2021".
-//
-// Relative CSV paths resolve from html/index.html.
-// Data-integrity guardrails:
-//   1. Counts, not risk: all figures represent confirmed hospitalisation demand, never per-capita or per-km risk.
-//   2. No cross-workbook joins: Sections 1–3 draw solely from the National workbook (Cause of injury = Traffic),
-//      and Section 4 draws solely from the State & Territory workbook (Road user = Pedal cyclist).
 
 export const DATA_URLS = {
   // National workbook (Cause of injury = Traffic) — Sections 1 to 3

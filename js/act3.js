@@ -1,8 +1,4 @@
 // Section 3 — Ageing Riders: Unified side-by-side 2-panel card combining
-// (Left) 2011 vs. 2021 hospitalisation count dumbbell / % Change chart and
-// (Right) Patient-weighted provisional exported average bed days (avg_bds), ordered 75+ down to 0–7,
-// with linked cross-panel hover/focus highlighting and sortable OWID table view.
-
 import { loadAgeComparison, loadAvgBedDaysByAge, buildSection3Summary } from './read-data.js';
 import {
   AGE_GROUPS_DESC,

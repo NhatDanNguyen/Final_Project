@@ -1,14 +1,4 @@
 // Section 4 — A Different Picture:
-// State-by-state equal-area tile-grid maps & bars with:
-//   - State A: Default 2011–2021 cumulative total (single map / sorted bars)
-//   - State B: Custom year-range dual-map comparison (side-by-side maps / paired bars)
-//   - State C: Animated year-by-year timelapse (800ms step, 450ms D3 transitions)
-//   - Interactive OWID-style 4-bin colour-group legend (hover + click-to-lock + Escape)
-//   - Sortable OWID-style table view with D3 SVG mini sparklines synced to the year range
-//
-// Strictly uses State & Territory workbook exports (recorded hospitalisation counts,
-// hospital demand — never per-capita rates or crash risk).
-
 import { loadStateTotals, loadStateTrends, buildSection4Summary } from './read-data.js';
 import {
   COLORS,
