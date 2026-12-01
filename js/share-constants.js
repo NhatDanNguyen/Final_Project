@@ -1,13 +1,25 @@
+// Shared constants, metadata, colour palette, and formatters
+// for "The Quiet Surge: Why Pedal Cyclists Became Australia's Fastest-Growing Road Trauma Burden (2011-2021)".
 
 export const DATA_URLS = {
-  // National workbook (Cause of injury = Traffic) — Sections 1 to 3
+  // BITRE/AIHW National workbook (Cause of injury = Traffic) — Sections 1 to 3
   roadUserTrend: '../data/exports/road_user_trend.csv',
   counterparty: '../data/exports/pedal_cyclist_counterparty.csv',
   ageComparison: '../data/exports/age_grp_2011_vs_2021.csv',
   avgBedDaysByAge: '../data/exports/avg_bds_age_grp.csv',
-  // State & Territory workbook (Road user = Pedal cyclist) — Section 4
+
+  // BITRE/AIHW State & Territory workbook + ABS Table 4 population rates — Section 4
   stateTotals: '../data/exports/state_hospitalisations_total_pedal_cyclist.csv',
-  stateTrends: '../data/exports/state_hospitalisations_trend_pedal_cyclist.csv'
+  stateTrends: '../data/exports/state_hospitalisations_trend_pedal_cyclist.csv',
+  stateRates: '../data/exports/state_hospitalisations_rate_pedal_cyclist.csv',
+  stateTotalRates: '../data/exports/state_hospitalisations_total_rate_pedal_cyclist.csv',
+
+  // Austroads NCPS (2015, 2017, 2019 biennial survey avg) — Unjoined exposure context
+  ageCyclingParticipation: '../data/exports/age_group_cycling_participation.csv',
+  stateCyclingParticipation: '../data/exports/state_cycling_participation.csv',
+
+  // Simplified Australian states & territories GeoJSON (ABS boundaries, local)
+  australiaGeoJson: '../data/australia-states.geojson'
 };
 
 export const WORKBOOKS = {
@@ -20,18 +32,27 @@ export const WORKBOOKS = {
   },
   state: {
     id: 'state',
-    name: 'BITRE/AIHW State & Territory Hospitalised Injury Workbook',
+    name: 'BITRE/AIHW State & Territory Hospitalised Injury Workbook + ABS Table 4 ERP',
     filter: 'Road user = Pedal cyclist',
-    sections: [4],
-    framingNote: 'Confirmed hospitalisation counts (hospital demand) from the State & Territory workbook; kept separate from National totals.'
+    sections: [5],
+    framingNote: 'Confirmed hospitalisation counts and population-adjusted rates (per 100,000 residents); kept separate from National workbook totals.'
+  },
+  austroads: {
+    id: 'austroads',
+    name: 'Austroads National Cycling Participation Survey (NCPS)',
+    filter: '2015, 2017 & 2019 biennial waves (post-stratification weighted)',
+    sections: [4, 6],
+    framingNote: 'Unjoined exposure context only; never joined onto BITRE/ABS axes or divided into hospitalisation counts.'
   }
 };
 
 export const SECTIONS = [
-  { id: 'section-1', number: '01', label: 'The outlier', question: 'What changed?', workbook: 'national' },
-  { id: 'section-2', number: '02', label: 'Beyond the collision', question: 'What happened?', workbook: 'national' },
-  { id: 'section-3', number: '03', label: 'The human cost', question: 'Who needs care?', workbook: 'national' },
-  { id: 'section-4', number: '04', label: 'A different picture', question: 'Does place matter?', workbook: 'state' }
+  { id: 'act-1', number: '01', label: 'The outlier', question: 'What changed?', workbook: 'national' },
+  { id: 'act-2', number: '02', label: 'The myth', question: 'What happened?', workbook: 'national' },
+  { id: 'act-3', number: '03', label: 'Ageing riders', question: 'Who needs care?', workbook: 'national' },
+  { id: 'act-4', number: '04', label: 'Rider ages', question: 'Who rides by age?', workbook: 'austroads' },
+  { id: 'act-5', number: '05', label: 'The map', question: 'Where is demand highest?', workbook: 'state' },
+  { id: 'act-6', number: '06', label: 'Participation', question: 'Does riding volume explain it?', workbook: 'austroads' }
 ];
 
 export const YEAR_RANGE = { start: 2011, end: 2021 };
@@ -47,7 +68,7 @@ export const BREAKS = [
     year: 2017,
     jurisdiction: 'NSW',
     label: '2017 · NSW break',
-    note: 'Change in hospital admission counting criteria in NSW (2017), shifting recorded counts downward.'
+    note: 'Change in hospital admission counting criteria in NSW (2017).'
   }
 ];
 
@@ -70,9 +91,12 @@ export const AGE_GROUPS = [
 ];
 
 export const AGE_GROUPS_DESC = [...AGE_GROUPS].reverse();
-
 export const OLDER_AGE_GROUPS = new Set(['40-64', '65-74', '75+']);
 export const SENIOR_AGE_GROUPS = new Set(['65-74', '75+']);
+
+// Austroads NCPS 4 survey age bands (kept strictly separate from BITRE's 7 age bands).
+export const AUSTROADS_AGE_GROUPS = ['0-9', '10-24', '25-49', '50+'];
+export const AUSTROADS_AGE_ORDER = new Map(AUSTROADS_AGE_GROUPS.map((g, i) => [g, i]));
 
 export const COUNTERPARTY_KEYS = {
   nonCollision: 'Non-collision transport accident',
@@ -102,7 +126,7 @@ export const CHART_LAYOUT = {
   margin: { top: 40, right: 120, bottom: 54, left: 72 },
   tileGrid: { cols: 4, rows: 4, tileWidth: 180, tileHeight: 130, gap: 12 },
   tooltip: { offsetX: 14, offsetY: -14 },
-  transitionMs: 350
+  transitionMs: 450
 };
 
 // Sage & Deep-Teal Editorial Palette (WCAG AA >= 4.5:1 text contrast).
@@ -118,8 +142,8 @@ export const COLORS = {
   ctaSand: '#F2ECE1',
 
   // Chart semantic roles
-  cyclist: '#0F766E',           // Primary signal: Pedal cyclist, Non-collision, 2021 dots, VIC & ACT
-  cyclistDark: '#0D4F4A',       // Escalated dark teal for 65–74 & 75+ bed-day bars and deep tile fills
+  cyclist: '#0F766E',           // Primary signal: Pedal cyclist, Non-collision, 2021 dots, focal highlights
+  cyclistDark: '#0C4F4A',       // Escalated dark teal for 65–74 & 75+ bed-day bars and top tile fills
   carOccupant: '#334E68',       // Secondary comparison: Car occupant, Car/van collisions
   motorcyclist: '#627D98',      // Comparison mode
   pedestrian: '#9FB3C8',        // Comparison mode & secondary bars
@@ -128,10 +152,18 @@ export const COLORS = {
   baseline2011: '#94A3B8',      // Section 3 2011 dots & dumbbell stem neutral
   dumbbellStem: '#CBD5E1',      // Section 3 connector line
   bedDays: '#0F766E',           // Section 3 right panel bars (0–64)
-  bedDaysSenior: '#0D4F4A',     // Section 3 right panel bars (65–74, 75+)
+  bedDaysSenior: '#0C4F4A',     // Section 3 right panel bars (65–74, 75+)
   breakAmber: '#D97706',        // 2012/2017 break lines & limitation accents
   limitationAccent: '#D97706',
   pandemicBand: '#FEF3C7',      // Soft amber tint for 2020 lockdown band
+
+  // Austroads 100% stacked bar fills (muted sage-grey for 0–49, focal teal for 50+)
+  austroadsAge: {
+    '0-9':   { fill: '#DCE6E2', text: '#122026' },
+    '10-24': { fill: '#C2D3CD', text: '#122026' },
+    '25-49': { fill: '#9FB8B0', text: '#122026' },
+    '50+':   { fill: '#0F766E', text: '#FFFFFF' }
+  },
 
   // Sequential teal ramp for Section 4 equal-area tiles
   tileRamp: ['#E6F4F1', '#B7DFD8', '#73BFB4', '#2F968A', '#0F766E']

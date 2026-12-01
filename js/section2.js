@@ -1,6 +1,9 @@
-// Section 2 — The Myth: Pedal-cyclist hospitalisations by recorded counterparty (2011–2021 combined).
+// Section 2 — The Myth of the Car Collision: Pedal-cyclist hospitalisations by counterparty (2011–2021).
 import { loadCounterparty, buildSection2Summary } from './read-data.js';
+import { initScrolly } from './scrolly.js';
 import { COLORS, fmtInt, fmtPct } from './share-constants.js';
+
+const TRANSITION_MS = 450;
 
 const chartRoot = d3.select('#chart-act2-counterparty');
 const tableRoot = d3.select('#s2-table');
@@ -13,6 +16,7 @@ let mode = 'counts';   // 'counts' (default) | 'shares'
 let view = 'chart';    // 'chart' | 'table'
 let sortState = { key: 'hospitalisations', dir: 'desc' };
 let summary = null;
+let currentStep = 'explore';
 
 function hideTooltip() {
   tooltip.attr('hidden', true);
@@ -39,6 +43,13 @@ function barFill(row) {
   return COLORS.pedestrian;
 }
 
+function barRole(row) {
+  if (row.isNonCollision) return 'nonCollision';
+  if (row.isCarCollision) return 'carCollision';
+  if (row.isUnspecified) return 'unspecified';
+  return 'other';
+}
+
 function updateSubtitle() {
   if (view === 'table') {
     subtitleEl.text('Recorded pedal-cyclist hospitalisations by counterparty · 2011–2021 combined (n = 75,362)');
@@ -54,9 +65,9 @@ function drawChart() {
   hideTooltip();
 
   const rows = summary.rows;
-  const W = 740;
-  const H = 470;
-  const margin = { top: 14, right: 78, bottom: 52, left: 258 };
+  const W = 860;
+  const H = 395;
+  const margin = { top: 10, right: 90, bottom: 44, left: 268 };
   const plotW = W - margin.left - margin.right;
   const plotH = H - margin.top - margin.bottom;
 
@@ -67,9 +78,6 @@ function drawChart() {
       ? 'Sorted horizontal bar chart comparing ten recorded counterparty categories by pedal-cyclist hospitalisation count (2011–2021)'
       : 'Sorted horizontal bar chart comparing ten recorded counterparty categories by percentage share of pedal-cyclist hospitalisations (2011–2021)');
 
-  svg.append('title').text('Pedal-cyclist hospitalisations by recorded counterparty, 2011–2021');
-
-  // Diagonal hatch pattern for Other and unspecified transport accidents
   const defs = svg.append('defs');
   const hatch = defs.append('pattern')
     .attr('id', 's2-unspecified-hatch')
@@ -100,25 +108,25 @@ function drawChart() {
   g.append('text')
     .attr('class', 'axis-label')
     .attr('x', plotW / 2)
-    .attr('y', plotH + 42)
+    .attr('y', plotH + 38)
     .attr('text-anchor', 'middle')
     .text(mode === 'counts' ? 'Recorded hospitalisations (count)' : 'Share of all cyclist hospitalisations (%)');
 
-  g.append('g')
-    .selectAll('text')
+  const rowGroups = g.selectAll('g.s2-bar-row')
     .data(rows)
-    .join('text')
+    .join('g')
+    .attr('class', 's2-bar-row')
+    .attr('data-role', d => barRole(d));
+
+  rowGroups.append('text')
     .attr('class', 'category-label')
     .attr('x', -12)
     .attr('y', d => y(d.counterparty) + y.bandwidth() / 2 + 4)
     .attr('text-anchor', 'end')
-    .style('font-weight', d => (d.isNonCollision || d.isCarCollision) ? '600' : '500')
+    .style('font-weight', d => (d.isNonCollision || d.isCarCollision || d.isUnspecified) ? '600' : '500')
     .text(d => d.counterparty);
 
-  const bars = g.append('g')
-    .selectAll('rect')
-    .data(rows)
-    .join('rect')
+  rowGroups.append('rect')
     .attr('x', 0)
     .attr('y', d => y(d.counterparty))
     .attr('height', y.bandwidth())
@@ -126,12 +134,10 @@ function drawChart() {
     .attr('rx', 3)
     .attr('fill', d => barFill(d))
     .attr('stroke', d => d.isUnspecified ? COLORS.unspecifiedStripe : 'none')
-    .attr('stroke-width', d => d.isUnspecified ? 1.1 : 0)
+    .attr('stroke-width', d => d.isUnspecified ? 1.2 : 0)
     .attr('tabindex', 0)
     .attr('role', 'img')
-    .attr('aria-label', d => `${d.counterparty}: ${fmtInt(d.hospitalisations)} hospitalisations (${fmtPct(d.share, 1)})`);
-
-  bars
+    .attr('aria-label', d => `${d.counterparty}: ${fmtInt(d.hospitalisations)} hospitalisations (${fmtPct(d.share, 1)})`)
     .on('mouseenter mousemove', (event, d) => showTooltip(event, d, summary.total))
     .on('mouseleave blur', hideTooltip)
     .on('focus', (event, d) => {
@@ -139,15 +145,60 @@ function drawChart() {
       showTooltip({ clientX: Math.min(rect.right, window.innerWidth - 80), clientY: rect.top + 10 }, d, summary.total);
     });
 
-  g.append('g')
-    .selectAll('text')
-    .data(rows)
-    .join('text')
+  rowGroups.append('text')
     .attr('class', 'bar-end-label')
     .attr('x', d => x(mode === 'counts' ? d.hospitalisations : d.share * 100) + 8)
     .attr('y', d => y(d.counterparty) + y.bandwidth() / 2 + 4)
     .style('fill', d => d.isNonCollision ? COLORS.cyclistDark : COLORS.text)
-    .text(d => mode === 'counts' ? fmtInt(d.hospitalisations) : fmtPct(d.share, 1));
+    .text(d => mode === 'counts'
+      ? `${fmtInt(d.hospitalisations)} (${fmtPct(d.share, 1)})`
+      : fmtPct(d.share, 1));
+
+  applyStepVisuals(currentStep, false);
+}
+
+function applyStepVisuals(stepId, animate = true) {
+  const dur = animate ? TRANSITION_MS : 0;
+  const t = () => d3.transition().duration(dur).ease(d3.easeCubicOut);
+
+  const rowOpacity = role => {
+    if (stepId === '0') return role === 'nonCollision' ? 1 : 0.22;
+    if (stepId === '1') return (role === 'nonCollision' || role === 'carCollision') ? 1 : 0.22;
+    if (stepId === '2') return role === 'unspecified' ? 1 : 0.22;
+    return 1;
+  };
+
+  chartRoot.selectAll('g.s2-bar-row').each(function () {
+    const g = d3.select(this);
+    const role = g.attr('data-role');
+    g.transition(t()).style('opacity', rowOpacity(role));
+  });
+
+  legendRoot.selectAll('.legend-item').each(function () {
+    const el = d3.select(this);
+    const role = el.attr('data-role');
+    if (role) el.transition(t()).style('opacity', rowOpacity(role));
+  });
+}
+
+function applyStep(stepId) {
+  currentStep = stepId;
+  if (!summary) return;
+
+  if (stepId === '0' || stepId === '1' || stepId === '2') {
+    if (view !== 'chart' || mode !== 'counts') {
+      view = 'chart';
+      mode = 'counts';
+      render();
+    } else {
+      applyStepVisuals(stepId, true);
+    }
+    return;
+  }
+
+  if (view === 'chart') {
+    applyStepVisuals('explore', true);
+  }
 }
 
 function drawTable() {
@@ -210,9 +261,8 @@ function drawTable() {
 }
 
 function render() {
-  d3.select('#s2-mode-counts').attr('aria-pressed', String(mode === 'counts'));
-  d3.select('#s2-mode-shares').attr('aria-pressed', String(mode === 'shares'));
-  d3.select('#s2-view-chart').attr('aria-pressed', String(view === 'chart'));
+  d3.select('#s2-mode-counts').attr('aria-pressed', String(view === 'chart' && mode === 'counts'));
+  d3.select('#s2-mode-shares').attr('aria-pressed', String(view === 'chart' && mode === 'shares'));
   d3.select('#s2-view-table').attr('aria-pressed', String(view === 'table'));
 
   updateSubtitle();
@@ -241,20 +291,18 @@ async function init() {
     if (summary.total !== 75362) {
       throw new Error(`Expected total of 75,362; found ${fmtInt(summary.total)}.`);
     }
-    for (const field of ['nonCollision', 'carCollision', 'unspecified']) {
-      if (!summary[field]) throw new Error(`Required counterparty category "${field}" missing from CSV.`);
-    }
 
     statusEl.text('');
     render();
 
     d3.select('#s2-mode-counts').on('click', () => { mode = 'counts'; view = 'chart'; render(); });
     d3.select('#s2-mode-shares').on('click', () => { mode = 'shares'; view = 'chart'; render(); });
-    d3.select('#s2-view-chart').on('click', () => { view = 'chart'; render(); });
     d3.select('#s2-view-table').on('click', () => { view = 'table'; render(); });
+
+    initScrolly('#act-2', stepId => applyStep(stepId));
   } catch (error) {
     console.error('Section 2 load/draw error:', error);
-    statusEl.text(`Chart could not load: ${error.message}. Serve the project via Live Server and check ../data/exports/pedal_cyclist_counterparty.csv.`).style('color', '#B91C1C');
+    statusEl.text(`Chart could not load: ${error.message}. Serve the project via a local web server and check ../data/exports/pedal_cyclist_counterparty.csv.`).style('color', '#B91C1C');
   }
 }
 

@@ -40,9 +40,14 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  overflow-x: clip;
 }
 
 body {
@@ -51,6 +56,7 @@ body {
   color: var(--text-primary);
   background-color: var(--page-bg);
   line-height: 1.65;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -287,7 +293,7 @@ table th,
 .story-main {
   max-width: var(--max-page);
   margin: 0 auto;
-  padding: 1rem 1.5rem 4rem;
+  padding: 1rem 1.5rem 1.5rem;
 }
 
 .story-section {
@@ -470,6 +476,7 @@ table th,
 .btn-download {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.35rem;
   padding: 0.38rem 0.78rem;
   font-size: 0.8rem;
@@ -479,8 +486,16 @@ table th,
   border: 1px solid var(--border);
   border-radius: 8px;
   text-decoration: none;
-  transition: background-color 0.16s ease, border-color 0.16s ease;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
   white-space: nowrap;
+}
+
+.btn-download--icon {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  font-size: 0.98rem;
+  line-height: 1;
 }
 
 .btn-download:hover {
@@ -1479,29 +1494,35 @@ table th,
    ========================================================================== */
 
 .cta-band {
-  background-color: var(--cta-sand);
-  border-top: 1px solid #E5DCCB;
-  padding: 2.35rem 1.5rem;
+  background-color: var(--surface);
+  border-top: 1px solid var(--border-subtle);
+  padding: 2.5rem 1.5rem;
   text-align: center;
 }
 
 .cta-link {
-  font-family: var(--font-serif);
-  font-size: 1.25rem;
+  font-family: var(--font-sans);
+  font-size: 1rem;
   font-weight: 600;
-  color: var(--text-primary);
+  color: #FFFFFF;
+  background-color: var(--accent);
   text-decoration: none;
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.35rem 0.75rem;
-  border-radius: 8px;
-  transition: color 0.16s ease, background-color 0.16s ease;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.65rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(15, 118, 110, 0.22);
+  transition: background-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
 }
 
-.cta-link:hover {
-  color: var(--accent);
-  background-color: rgba(15, 118, 110, 0.08);
+.cta-link:hover,
+.cta-link:focus-visible {
+  color: #FFFFFF;
+  background-color: var(--accent-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(13, 79, 74, 0.28);
 }
 
 /* ==========================================================================
@@ -2264,4 +2285,1138 @@ table th,
 @media (max-width: 420px) {
   .pipeline-card-heading { align-items: flex-start; flex-direction: column; gap: .35rem; }
   .act-page .act-page-hero-actions { align-items: flex-start; flex-direction: column-reverse; gap: .65rem; }
+}
+
+
+/* ==========================================================================
+   Sticky Scrollytelling ("Martini Glass") + ABS/Austroads Context Strips
+   ========================================================================== */
+
+.site-header--static {
+  position: static;
+}
+
+.story-main {
+  overflow: visible;
+}
+
+.scrolly-section {
+  position: relative;
+  padding: 0;
+  border-bottom: 1px solid var(--border-subtle);
+  scroll-margin-top: 0;
+}
+
+/* Vertically center the sticky chart stage directly in the middle of the viewport */
+.scrolly-graphic {
+  position: sticky;
+  top: 0;
+  min-height: 100vh;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.55rem;
+  padding-block: 0.85rem;
+  transition: opacity 0.35s ease;
+}
+
+.scrolly-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.scrolly-header .section-eyebrow {
+  margin: 0;
+  font-size: 0.7rem;
+}
+
+.scrolly-header .section-heading {
+  margin: 0;
+  font-size: clamp(1.32rem, 2.2vw, 1.85rem);
+  line-height: 1.15;
+}
+
+/* Compact chart card geometry so every Act (incl. Austroads strips) fits 1366x768 */
+.scrolly-graphic .chart-card {
+  padding: 0.85rem 1.15rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.scrolly-graphic .chart-card-head {
+  margin-bottom: 0;
+  gap: 0.4rem;
+}
+
+.scrolly-graphic .chart-card-title-row {
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.scrolly-graphic .chart-card-title {
+  font-size: 1.08rem;
+  margin: 0 0 0.08rem;
+}
+
+.scrolly-graphic .chart-card-subtitle {
+  font-size: 0.78rem;
+}
+
+.scrolly-graphic .chart-controls {
+  padding-top: 0;
+  gap: 0.5rem;
+  transition: opacity 0.35s ease;
+}
+
+.scrolly-graphic .chart-legend {
+  margin-bottom: 0.1rem;
+  font-size: 0.76rem;
+  gap: 0.4rem 1rem;
+}
+
+.scrolly-graphic .range-slider-block {
+  margin-top: 0.25rem;
+  padding-top: 0.45rem;
+}
+
+.scrolly-graphic .range-slider-header {
+  margin-bottom: 0.15rem;
+}
+
+.scrolly-graphic .dual-range-wrap {
+  height: 24px;
+}
+
+.scrolly-graphic .dual-range-input {
+  height: 24px;
+}
+
+.scrolly-graphic .chart-card-footer {
+  margin-top: 0.2rem;
+  padding-top: 0.45rem;
+  font-size: 0.73rem;
+}
+
+/* Viewport-safe SVG height budgets for 1366x768 and 1440x900 */
+.scrolly-stage--s1 svg {
+  max-height: clamp(230px, 42vh, 360px);
+}
+
+.scrolly-stage--s2 svg {
+  max-height: clamp(250px, 48vh, 400px);
+}
+
+.scrolly-stage--s3 svg {
+  max-height: clamp(230px, 42vh, 360px);
+}
+
+.scrolly-stage--donut svg {
+  max-height: clamp(250px, 47vh, 400px);
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.donut-slice {
+  cursor: pointer;
+  transition: opacity 0.25s ease;
+}
+
+.donut-slice:focus-visible {
+  outline: none;
+}
+
+.donut-slice:focus-visible path {
+  stroke: #13262F;
+  stroke-width: 3;
+}
+
+.donut-center-kicker {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  fill: var(--text-secondary);
+}
+
+.donut-center-value {
+  font-family: var(--font-serif);
+  font-size: 38px;
+  font-weight: 700;
+  fill: var(--text-primary);
+}
+
+.donut-center-sub {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  fill: var(--text-secondary);
+}
+
+.donut-callout-band {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  fill: var(--text-primary);
+}
+
+.donut-callout-pct {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.donut-callout-desc {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  fill: var(--text-secondary);
+}
+
+#act-5 .s4-dual-map-grid {
+  gap: 0.65rem;
+}
+
+#act-5 .s4-map-well {
+  padding: 0.35rem 0.55rem 0.4rem;
+}
+
+#act-5 .s4-dual-well {
+  gap: 0.15rem;
+}
+
+#act-5 .s4-dual-year-heading {
+  font-size: 0.96rem;
+  margin: 0;
+  line-height: 1.1;
+}
+
+#act-5 .s4-single-well {
+  background-color: transparent;
+  border: none;
+  padding: 0.1rem 0 0;
+}
+
+#act-5 .s4-single-map {
+  max-height: clamp(255px, 41vh, 390px);
+  width: 100%;
+}
+
+#act-5 .s4-dual-map {
+  max-height: clamp(245px, 38vh, 360px);
+  width: 100%;
+}
+
+#act-5 .s4-shared-legend {
+  margin-top: 0.2rem;
+  padding: 0.15rem 0 0.1rem;
+  background-color: transparent;
+  border: none;
+}
+
+#act-5 .s4-owid-legend {
+  justify-content: center;
+  gap: 0.5rem 1.25rem;
+}
+
+#act-5 .s4-single-bars,
+#act-5 .s4-paired-bars {
+  max-height: clamp(245px, 39vh, 360px);
+  width: 100%;
+}
+
+.scrolly-stage--s5 svg {
+  max-height: clamp(245px, 46vh, 380px);
+}
+
+.s5-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 1rem;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+#act-5 .s4-timeline-block {
+  margin-top: 0.15rem;
+  padding-top: 0.3rem;
+}
+
+#act-5 .s4-play-btn {
+  width: 26px;
+  height: 26px;
+  font-size: 0.76rem;
+  margin-top: 0;
+}
+
+#act-5 .s4-year-endcap {
+  line-height: 24px;
+  font-size: 0.75rem;
+}
+
+#act-5 .s4-year-ticks {
+  margin-top: 0;
+  font-size: 0.64rem;
+}
+
+@media (max-height: 820px) {
+  .scrolly-graphic {
+    top: 0;
+    min-height: 100vh;
+    padding-block: 0.45rem;
+    gap: 0.35rem;
+  }
+
+  .scrolly-header .section-heading {
+    font-size: clamp(1.18rem, 1.9vw, 1.5rem);
+  }
+
+  .scrolly-graphic .chart-card {
+    padding: 0.62rem 1rem 0.55rem;
+    gap: 0.32rem;
+  }
+
+  .scrolly-graphic .chart-card-footer {
+    margin-top: 0.1rem;
+    padding-top: 0.3rem;
+    font-size: 0.7rem;
+  }
+}
+
+/* Guided-step control lock (prevents manual clicks fighting scroll state) */
+.scrolly-graphic.is-guided .chart-controls,
+.scrolly-graphic.is-guided .range-slider-block,
+.scrolly-graphic.is-guided .context-strip-controls,
+.scrolly-graphic.is-guided .s4-shared-legend,
+.scrolly-graphic.is-guided .s4-legend-host {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Floating Pudding-style narrative step cards with unhurried spacing (one card per viewport) */
+.scrolly-steps {
+  position: relative;
+  z-index: 2;
+  margin-top: -100vh;
+  pointer-events: none;
+}
+
+.step {
+  min-height: 115vh;
+  display: flex;
+  align-items: center;
+  padding-left: 0;
+}
+
+.step:first-child {
+  padding-top: 22vh;
+}
+
+/* Unobstructed explore runway: lets the last card clear the top of the screen
+   completely before the centered sticky chart unlocks for full interaction */
+.step--explore {
+  min-height: 110vh;
+  padding: 0;
+}
+
+.step-card {
+  max-width: 340px;
+  /* Shift into the outer sage gutter (up to 240px on wide screens), always
+     clamped cleanly inside the left viewport edge even with classic scrollbars */
+  margin-left: calc(-1 * min(240px, max(0px, (100vw - 1200px) / 2)));
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #d8e2de;
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(19, 38, 47, 0.11);
+  padding: 1.05rem 1.25rem;
+  pointer-events: auto;
+  opacity: 0.78;
+  transform: translateY(4px);
+  transition: opacity 0.28s ease, transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.step.is-active .step-card {
+  opacity: 1;
+  transform: translateY(0);
+  box-shadow: 0 14px 34px rgba(19, 38, 47, 0.15);
+}
+
+.step-card p {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 0.97rem;
+  line-height: 1.55;
+  color: var(--text-primary);
+}
+
+.step-card strong {
+  font-weight: 700;
+  color: #0F232C;
+}
+
+.step-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.step-pill {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+  padding: 0.14rem 0.5rem;
+  border-radius: var(--radius-pill);
+}
+
+.step-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.step-dots i {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #CBD9D3;
+}
+
+.step-dots i.is-on {
+  background: var(--accent);
+  width: 14px;
+  border-radius: 99px;
+}
+
+.step-card--explore {
+  border-left-color: var(--header-bg);
+  background: rgba(244, 249, 247, 0.97);
+}
+
+.step-card--explore p {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.step-explore-badge {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  background: var(--accent);
+  padding: 0.16rem 0.55rem;
+  border-radius: var(--radius-pill);
+  margin-bottom: 0.45rem;
+}
+
+/* ==========================================================================
+   Unjoined Austroads NCPS Bottom Context Strips (Acts 3 & 4)
+   ========================================================================== */
+
+.context-strip {
+  margin-top: 0.25rem;
+  padding: 0.55rem 0.85rem 0.5rem;
+  background-color: #F7FAF8;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--amber);
+  border-radius: 9px;
+  transition: opacity 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.context-strip.is-spotlight {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.16);
+}
+
+.context-strip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.85rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.3rem;
+}
+
+.context-strip-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem 0.65rem;
+  flex-wrap: wrap;
+}
+
+.context-strip-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.context-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.69rem;
+  font-weight: 600;
+  color: #92400E;
+  background-color: #FEF3C7;
+  border: 1px solid #FDE68A;
+  border-radius: var(--radius-pill);
+  padding: 0.1rem 0.55rem;
+  line-height: 1.35;
+}
+
+.context-strip-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.segmented-toggle--sm button {
+  font-size: 0.72rem;
+  padding: 0.22rem 0.58rem;
+}
+
+.context-dl {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.context-dl:hover {
+  text-decoration: underline;
+}
+
+.context-strip-stage svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.s3-aus-label {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  pointer-events: none;
+}
+
+.s3-aus-age-label {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+}
+
+.s4-aus-state {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  fill: var(--text-primary);
+}
+
+.s4-aus-val {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  fill: var(--text-secondary);
+}
+
+.s4-aus-row {
+  transition: opacity 0.25s ease;
+}
+
+.context-strip-footnote {
+  margin: 0.25rem 0 0;
+  font-size: 0.71rem;
+  line-height: 1.38;
+  color: var(--text-secondary);
+}
+
+/* Separated Austroads context line inside Act 4 tooltip */
+.tooltip .tip-context {
+  margin-top: 0.35rem;
+  padding-top: 0.32rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #FDE68A;
+}
+
+/* ==========================================================================
+   Responsive Stacked Scrollytelling (< 960px) & Reduced Motion
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .scrolly-section {
+    padding: 2rem 0;
+  }
+
+  .scrolly-graphic {
+    position: static;
+    min-height: 0;
+    max-height: none;
+    justify-content: flex-start;
+    padding-block: 0;
+  }
+
+  .scrolly-graphic.is-guided .chart-controls,
+  .scrolly-graphic.is-guided .range-slider-block,
+  .scrolly-graphic.is-guided .context-strip-controls,
+  .scrolly-graphic.is-guided .s4-shared-legend,
+  .scrolly-graphic.is-guided .s4-legend-host {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .scrolly-steps {
+    margin-top: 1.1rem;
+    pointer-events: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .step,
+  .step:first-child {
+    min-height: 0;
+    padding: 0;
+  }
+
+  .step--explore {
+    display: none;
+  }
+
+  .step-card {
+    max-width: none;
+    width: 100%;
+    margin-left: 0;
+    opacity: 1;
+    transform: none;
+    box-shadow: var(--shadow-card);
+  }
+
+  .scrolly-stage--s1 svg,
+  .scrolly-stage--s2 svg,
+  .scrolly-stage--s3 svg,
+  .scrolly-stage--donut svg,
+  #act-5 .s4-dual-map,
+  #act-5 .s4-single-map {
+    max-height: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .scrolly-graphic,
+  .step-card,
+  .context-strip,
+  .s4-aus-row,
+  .s4-playhead,
+  .s4-canvas-stage g.tile {
+    transition: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   Section 4 — Geographic Australia Choropleth + Enlarged ACT Inset
+   + 5-Step Connected OWID-Style Colourbar Legend
+   ========================================================================== */
+
+.s4-geo-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.s4-geo-state {
+  cursor: pointer;
+  transition: opacity 0.25s ease;
+}
+
+.s4-geo-state:focus-visible {
+  outline: none;
+}
+
+.s4-geo-state:focus-visible .s4-state-path {
+  stroke: #122026;
+  stroke-width: 2.5;
+}
+
+.s4-map-code {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  paint-order: stroke;
+  stroke-width: 2.8px;
+  stroke-linejoin: round;
+}
+
+.s4-map-val {
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.s4-dual-map .s4-map-code {
+  font-size: 11.5px;
+}
+
+.s4-dual-map .s4-map-val {
+  font-size: 13px;
+}
+
+.s4-act-inset-title {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  fill: var(--text-secondary);
+}
+
+.s4-act-inset-val {
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  font-weight: 700;
+  fill: var(--text-primary);
+}
+
+.s4-dual-map .s4-act-inset-val {
+  font-size: 13.5px;
+}
+
+/* Connected OWID-style colourbar legend (seamless segments + top threshold ticks) */
+.s4-owid-legend {
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  flex-wrap: wrap;
+}
+
+.s4-owid-legend.is-compact {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.35rem;
+}
+
+.s4-owid-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex: 0 0 auto;
+  padding-bottom: 1px;
+}
+
+.s4-owid-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.s4-owid-bar-wrap {
+  flex: 1 1 360px;
+  max-width: 580px;
+  min-width: 220px;
+  padding: 0 10px;
+}
+
+.s4-owid-legend.is-compact .s4-owid-bar-wrap {
+  max-width: none;
+  min-width: 0;
+  padding: 0 6px;
+}
+
+.s4-owid-ticks {
+  position: relative;
+  height: 23px;
+  width: 100%;
+}
+
+.s4-owid-tick {
+  position: absolute;
+  bottom: 0;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+}
+
+.s4-owid-tick.is-first {
+  transform: translateX(-18%);
+}
+
+.s4-owid-tick.is-last {
+  transform: translateX(-82%);
+}
+
+.s4-owid-tick-label {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  margin-bottom: 3px;
+}
+
+.s4-owid-tick-mark {
+  display: block;
+  width: 1px;
+  height: 5px;
+  background-color: #647982;
+}
+
+.s4-owid-bar {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  width: 100%;
+  border: 1px solid #647982;
+  border-radius: 2px;
+  overflow: hidden;
+  background-color: var(--surface);
+}
+
+.s4-owid-seg {
+  appearance: none;
+  border: none;
+  border-right: 1px solid rgba(18, 32, 38, 0.35);
+  height: 15px;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  position: relative;
+  transition: opacity 0.16s ease, box-shadow 0.16s ease;
+}
+
+.s4-owid-seg:last-child {
+  border-right: none;
+}
+
+.s4-owid-seg:hover,
+.s4-owid-seg.is-active,
+.s4-owid-seg.is-locked {
+  box-shadow: inset 0 0 0 2px #122026;
+  opacity: 1;
+  z-index: 2;
+}
+
+.s4-owid-seg.is-dimmed {
+  opacity: 0.3;
+}
+
+/* ==========================================================================
+   Opening Scroll-Scrubbed Hook (#intro-hook)
+   Dark Slate-Teal Canvas (#13262F) -> Smooth Transition into Act 1 (#F4F7F5)
+   ========================================================================== */
+
+.hook-scrolly {
+  position: relative;
+  width: 100%;
+  background-color: #13262F;
+  color: #F4F7F5;
+}
+
+.hook-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  width: 100%;
+  background-color: #13262F;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: clamp(2rem, 7vh, 4.5rem) clamp(1rem, 3vw, 2rem) 0;
+  z-index: 1;
+}
+
+.hook-scene-wrap {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hook-scene {
+  width: min(92vw, 960px);
+  max-height: 36vh;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.hook-skip-btn {
+  position: absolute;
+  right: clamp(1rem, 3vw, 2.25rem);
+  bottom: clamp(1.1rem, 3vh, 1.85rem);
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(244, 247, 245, 0.24);
+  background-color: rgba(19, 38, 47, 0.78);
+  color: #F4F7F5;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  opacity: 0.74;
+  transition: opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.hook-skip-btn:hover,
+.hook-skip-btn:focus-visible {
+  opacity: 1;
+  background-color: rgba(15, 118, 110, 0.35);
+  border-color: rgba(45, 212, 191, 0.65);
+  color: #FFFFFF;
+}
+
+.hook-skip-btn:focus-visible {
+  outline: 2px solid #2DD4BF;
+  outline-offset: 2px;
+}
+
+.hook-progress-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: rgba(244, 247, 245, 0.1);
+  pointer-events: none;
+}
+
+.hook-progress-bar {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #0F766E 0%, #2DD4BF 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+/* Initial clean dark beat before Card 1 emerges from the bottom */
+.hook-steps {
+  position: relative;
+  z-index: 2;
+  margin-top: 0;
+  padding: 20vh 1.25rem 42vh;
+  pointer-events: none;
+}
+
+.hook-step {
+  min-height: 112vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hook-step:first-child {
+  min-height: 100vh;
+}
+
+.hook-step:last-child {
+  min-height: 92vh;
+}
+
+.hook-card {
+  width: min(100%, 460px);
+  padding: 1.4rem 1.7rem;
+  background: rgba(19, 38, 47, 0.9);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-left: 3px solid #2DD4BF;
+  border-radius: 10px;
+  box-shadow: 0 18px 42px rgba(4, 12, 17, 0.48);
+  color: #F4F7F5;
+  pointer-events: auto;
+  opacity: 0.45;
+  transform: translateY(8px);
+  transition: opacity 0.28s ease, transform 0.28s ease, border-color 0.28s ease;
+}
+
+.hook-step.is-active .hook-card {
+  opacity: 1;
+  transform: translateY(0);
+  border-color: rgba(255, 255, 255, 0.24);
+  border-left-color: #2DD4BF;
+}
+
+.hook-card--reveal {
+  border-left-width: 4px;
+}
+
+.hook-card p {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.08rem, 1.55vw, 1.26rem);
+  line-height: 1.52;
+  color: #F4F7F5;
+}
+
+.hook-card .hook-card-lead {
+  font-size: clamp(1.24rem, 1.9vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.hook-accent {
+  color: #2DD4BF;
+  font-weight: 700;
+}
+
+.hook-fade-out {
+  height: 120px;
+  width: 100%;
+  background: linear-gradient(to bottom, #13262F 0%, #F4F7F5 100%);
+}
+
+@media (max-height: 820px) {
+  .hook-stage {
+    padding-top: clamp(1.25rem, 5vh, 2.75rem);
+  }
+
+  .hook-scene {
+    max-height: 34vh;
+  }
+}
+
+@media (max-width: 768px) {
+  .hook-stage {
+    padding-top: 3.75rem;
+  }
+
+  .hook-scene {
+    width: 96vw;
+    max-height: 30vh;
+  }
+
+  .hook-skip-btn {
+    top: 0.9rem;
+    bottom: auto;
+    right: 1rem;
+    font-size: 0.76rem;
+    padding: 0.38rem 0.78rem;
+  }
+
+  .hook-steps {
+    padding: 16vh 1rem 34vh;
+  }
+
+  .hook-step {
+    min-height: 98vh;
+  }
+
+  .hook-card {
+    padding: 1.15rem 1.35rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hook-card,
+  .hook-skip-btn {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Closing Call-to-Action & APA 7 References
+   ========================================================================== */
+
+.closing-cta .closing-subhead {
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 2rem 0 0.65rem;
+  letter-spacing: -0.01em;
+}
+
+.closing-cta .closing-subhead:first-of-type {
+  margin-top: 1.35rem;
+}
+
+.references-block {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.references-heading {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 0.9rem;
+}
+
+.apa-references {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.apa-references li {
+  padding-left: 2rem;
+  text-indent: -2rem;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.apa-references a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.apa-references a:hover {
+  color: var(--accent-dark);
+}
+
+.closing-cta-action {
+  margin-top: 2.25rem;
+  text-align: center;
+}
+
+#what-comes-next {
+  padding-bottom: 1.5rem;
 }

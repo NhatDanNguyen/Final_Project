@@ -1,13 +1,23 @@
-// Section 3 — Ageing Riders: Unified side-by-side 2-panel card combining
-import { loadAgeComparison, loadAvgBedDaysByAge, buildSection3Summary } from './read-data.js';
+// Section 3 — The Ageing Rider Boom:
+// 2-panel BITRE card (2011 vs. 2021 age growth + verified patient-weighted avg net bed days).
+
+import {
+  loadAgeComparison,
+  loadAvgBedDaysByAge,
+  buildSection3Summary
+} from './read-data.js';
+import { initScrolly } from './scrolly.js';
 import {
   AGE_GROUPS_DESC,
   COLORS,
+  OLDER_AGE_GROUPS,
   SENIOR_AGE_GROUPS,
   fmtDec,
   fmtInt,
   fmtSignedPct
 } from './share-constants.js';
+
+const TRANSITION_MS = 450;
 
 const chartWrap = d3.select('#chart-act3-age-beddays');
 const ageChartRoot = d3.select('#s3-age-chart');
@@ -20,11 +30,13 @@ const leftTitleEl = d3.select('#s3-left-title');
 const leftUnitEl = d3.select('#s3-left-unit');
 const tooltip = d3.select('#tooltip');
 
-let mode = 'counts';   // 'counts' (2011 vs. 2021 dumbbell, default) | 'growth' (% Change)
-let view = 'chart';    // 'chart' | 'table'
-let sortState = { key: 'ageOrder', dir: 'desc' }; // Default 75+ down to 0-7
+let mode = 'counts';          // 'counts' (2011 vs. 2021 dumbbell) | 'growth' (% Change)
+let view = 'chart';           // 'chart' | 'table'
+let sortState = { key: 'ageOrder', dir: 'desc' };
 let summary = null;
 let orderedRows = [];
+let currentStep = 'explore';
+let hoveredAge = null;
 
 function hideTooltip() {
   tooltip.attr('hidden', true);
@@ -33,20 +45,26 @@ function hideTooltip() {
 function showTooltip(event, title, lines) {
   tooltip.attr('hidden', null).selectAll('*').remove();
   tooltip.append('strong').text(title);
-  lines.forEach(line => tooltip.append('div').text(line));
+  lines.forEach(line => {
+    const isMuted = typeof line === 'object' && line.muted;
+    const text = typeof line === 'object' ? line.text : line;
+    tooltip.append('div')
+      .attr('class', isMuted ? 'tip-muted' : null)
+      .text(text);
+  });
   const x = Math.max(8, Math.min(window.innerWidth - 310, (event?.clientX ?? 140) + 14));
-  const y = Math.max(8, Math.min(window.innerHeight - 130, (event?.clientY ?? 140) - 54));
+  const y = Math.max(8, Math.min(window.innerHeight - 135, (event?.clientY ?? 140) - 54));
   tooltip.style('left', `${x}px`).style('top', `${y}px`);
 }
 
 function highlightAgeGroup(ageGroup) {
-  const allRows = d3.selectAll('.s3-linked-row');
+  hoveredAge = ageGroup;
   if (!ageGroup) {
-    allRows.style('opacity', 1);
     d3.selectAll('.s3-row-bg').attr('fill', 'transparent');
+    applyStepVisuals(currentStep, false);
     return;
   }
-  allRows.style('opacity', function () {
+  d3.selectAll('.s3-linked-row').style('opacity', function () {
     return this.dataset.age === ageGroup ? 1 : 0.28;
   });
   d3.selectAll('.s3-row-bg').attr('fill', function () {
@@ -60,7 +78,7 @@ function describeAge(d) {
     `2011: ${fmtInt(d.hosp2011)} hospitalisations`,
     `2021: ${fmtInt(d.hosp2021)} hospitalisations`,
     `Change: +${fmtInt(d.change)} (${fmtSignedPct(d.pctChange, 1)})`,
-    `Avg. bed days (provisional) (2011–2021): ${fmtDec(d.avgBedDays, 2)} days`
+    `Average net bed days (2011–2021): ${fmtDec(d.avgBedDays, 2)} days`
   ];
 }
 
@@ -68,8 +86,8 @@ function drawLeftPanel() {
   ageChartRoot.selectAll('*').remove();
 
   const W = 520;
-  const H = 370;
-  const m = { top: 14, right: 64, bottom: 48, left: 66 };
+  const H = 268;
+  const m = { top: 8, right: 64, bottom: 40, left: 62 };
   const plotW = W - m.left - m.right;
   const plotH = H - m.top - m.bottom;
 
@@ -80,12 +98,8 @@ function drawLeftPanel() {
       ? 'Dumbbell chart comparing 2011 and 2021 pedal-cyclist hospitalisation counts across seven age groups ordered 75 plus down to 0 to 7'
       : 'Horizontal bar chart showing percentage growth in pedal-cyclist hospitalisations from 2011 to 2021 across seven age groups');
 
-  svg.append('title').text(mode === 'counts'
-    ? 'Pedal-cyclist hospitalisation counts by age group: 2011 vs. 2021'
-    : 'Percentage growth in pedal-cyclist hospitalisations by age group: 2011 to 2021');
-
   const g = svg.append('g').attr('transform', `translate(${m.left},${m.top})`);
-  const y = d3.scaleBand().domain(orderedRows.map(d => d.ageGroup)).range([0, plotH]).padding(0.34);
+  const y = d3.scaleBand().domain(orderedRows.map(d => d.ageGroup)).range([0, plotH]).padding(0.32);
 
   const maxVal = mode === 'counts'
     ? d3.max(orderedRows, d => Math.max(d.hosp2011, d.hosp2021))
@@ -106,14 +120,14 @@ function drawLeftPanel() {
   g.append('text')
     .attr('class', 'axis-label')
     .attr('x', plotW / 2)
-    .attr('y', plotH + 40)
+    .attr('y', plotH + 34)
     .attr('text-anchor', 'middle')
-    .text(mode === 'counts' ? 'Recorded hospitalisations (count)' : 'Growth from 2011 to 2021 (%)');
+    .text(mode === 'counts' ? 'Recorded hospitalisations' : 'Growth from 2011 to 2021 (%)');
 
   const rowGroups = g.selectAll('g.s3-linked-row')
     .data(orderedRows)
     .join('g')
-    .attr('class', 's3-linked-row')
+    .attr('class', 's3-linked-row s3-left-row')
     .attr('data-age', d => d.ageGroup)
     .style('cursor', 'pointer');
 
@@ -121,15 +135,15 @@ function drawLeftPanel() {
     .attr('class', 's3-row-bg')
     .attr('data-age', d => d.ageGroup)
     .attr('x', -m.left + 4)
-    .attr('y', d => y(d.ageGroup) - 5)
+    .attr('y', d => y(d.ageGroup) - 4)
     .attr('width', plotW + m.left + m.right - 8)
-    .attr('height', y.bandwidth() + 10)
+    .attr('height', y.bandwidth() + 8)
     .attr('rx', 6)
     .attr('fill', 'transparent');
 
   rowGroups.append('text')
     .attr('class', 'row-label')
-    .attr('x', -12)
+    .attr('x', -10)
     .attr('y', d => y(d.ageGroup) + y.bandwidth() / 2 + 4)
     .attr('text-anchor', 'end')
     .style('font-weight', d => d.isOlder40Plus ? '700' : '500')
@@ -142,28 +156,28 @@ function drawLeftPanel() {
       .attr('y1', d => y(d.ageGroup) + y.bandwidth() / 2)
       .attr('y2', d => y(d.ageGroup) + y.bandwidth() / 2)
       .attr('stroke', COLORS.dumbbellStem)
-      .attr('stroke-width', 5.5)
+      .attr('stroke-width', 5)
       .attr('stroke-linecap', 'round');
 
     rowGroups.append('circle')
       .attr('cx', d => x(d.hosp2011))
       .attr('cy', d => y(d.ageGroup) + y.bandwidth() / 2)
-      .attr('r', 6.5)
+      .attr('r', 5.8)
       .attr('fill', COLORS.baseline2011)
       .attr('stroke', '#FFFFFF')
-      .attr('stroke-width', 1.8);
+      .attr('stroke-width', 1.6);
 
     rowGroups.append('circle')
       .attr('cx', d => x(d.hosp2021))
       .attr('cy', d => y(d.ageGroup) + y.bandwidth() / 2)
-      .attr('r', 7.5)
+      .attr('r', 6.8)
       .attr('fill', COLORS.cyclist)
       .attr('stroke', '#FFFFFF')
-      .attr('stroke-width', 1.8);
+      .attr('stroke-width', 1.6);
 
     rowGroups.append('text')
       .attr('class', 'endpoint-label')
-      .attr('x', d => x(Math.max(d.hosp2011, d.hosp2021)) + 12)
+      .attr('x', d => x(Math.max(d.hosp2011, d.hosp2021)) + 10)
       .attr('y', d => y(d.ageGroup) + y.bandwidth() / 2 + 4)
       .style('fill', d => d.isOlder40Plus ? COLORS.cyclistDark : COLORS.text)
       .text(d => fmtInt(d.hosp2021));
@@ -209,8 +223,8 @@ function drawRightPanel() {
   bedChartRoot.selectAll('*').remove();
 
   const W = 520;
-  const H = 370;
-  const m = { top: 14, right: 64, bottom: 48, left: 66 };
+  const H = 268;
+  const m = { top: 8, right: 64, bottom: 40, left: 62 };
   const plotW = W - m.left - m.right;
   const plotH = H - m.top - m.bottom;
 
@@ -219,10 +233,8 @@ function drawRightPanel() {
     .attr('role', 'img')
     .attr('aria-label', 'Horizontal bar chart showing patient-weighted average net hospital bed days by cyclist age group ordered 75 plus down to 0 to 7');
 
-  svg.append('title').text('Provisional exported average bed days by age group (2011–2021)');
-
   const g = svg.append('g').attr('transform', `translate(${m.left},${m.top})`);
-  const y = d3.scaleBand().domain(orderedRows.map(d => d.ageGroup)).range([0, plotH]).padding(0.34);
+  const y = d3.scaleBand().domain(orderedRows.map(d => d.ageGroup)).range([0, plotH]).padding(0.32);
   const x = d3.scaleLinear().domain([0, 8]).range([0, plotW]);
 
   g.append('g')
@@ -238,14 +250,14 @@ function drawRightPanel() {
   g.append('text')
     .attr('class', 'axis-label')
     .attr('x', plotW / 2)
-    .attr('y', plotH + 40)
+    .attr('y', plotH + 34)
     .attr('text-anchor', 'middle')
-    .text('Average bed days (provisional) per admission');
+    .text('Average net bed days per admission');
 
   const rowGroups = g.selectAll('g.s3-linked-row')
     .data(orderedRows)
     .join('g')
-    .attr('class', 's3-linked-row')
+    .attr('class', 's3-linked-row s3-right-row')
     .attr('data-age', d => d.ageGroup)
     .style('cursor', 'pointer');
 
@@ -253,15 +265,15 @@ function drawRightPanel() {
     .attr('class', 's3-row-bg')
     .attr('data-age', d => d.ageGroup)
     .attr('x', -m.left + 4)
-    .attr('y', d => y(d.ageGroup) - 5)
+    .attr('y', d => y(d.ageGroup) - 4)
     .attr('width', plotW + m.left + m.right - 8)
-    .attr('height', y.bandwidth() + 10)
+    .attr('height', y.bandwidth() + 8)
     .attr('rx', 6)
     .attr('fill', 'transparent');
 
   rowGroups.append('text')
     .attr('class', 'row-label')
-    .attr('x', -12)
+    .attr('x', -10)
     .attr('y', d => y(d.ageGroup) + y.bandwidth() / 2 + 4)
     .attr('text-anchor', 'end')
     .style('font-weight', d => SENIOR_AGE_GROUPS.has(d.ageGroup) ? '700' : '500')
@@ -285,12 +297,12 @@ function drawRightPanel() {
   rowGroups
     .attr('tabindex', 0)
     .attr('role', 'img')
-    .attr('aria-label', d => `Age ${d.ageGroup}: ${fmtDec(d.avgBedDays, 2)} provisional exported average bed days across ${fmtInt(d.totalHospitalisations)} hospitalisations`)
+    .attr('aria-label', d => `Age ${d.ageGroup}: ${fmtDec(d.avgBedDays, 2)} average net bed days across ${fmtInt(d.totalHospitalisations)} hospitalisations`)
     .on('mouseenter mousemove', (event, d) => {
       highlightAgeGroup(d.ageGroup);
       showTooltip(event, `Age ${d.ageGroup}`, [
-        `Avg. bed days (provisional): ${fmtDec(d.avgBedDays, 2)} days`,
-        `Exported net bed days (provisional) (2011–2021): ${fmtInt(d.netBedDays)}`,
+        `Average net bed days: ${fmtDec(d.avgBedDays, 2)} days`,
+        `Net bed days (2011–2021): ${fmtInt(d.netBedDays)}`,
         `Total hospitalisations (2011–2021): ${fmtInt(d.totalHospitalisations)}`,
         `2011 → 2021: ${fmtInt(d.hosp2011)} → ${fmtInt(d.hosp2021)} (${fmtSignedPct(d.pctChange, 1)})`
       ]);
@@ -299,8 +311,8 @@ function drawRightPanel() {
       highlightAgeGroup(d.ageGroup);
       const rect = event.currentTarget.getBoundingClientRect();
       showTooltip({ clientX: rect.right - 20, clientY: rect.top + 10 }, `Age ${d.ageGroup}`, [
-        `Avg. bed days (provisional): ${fmtDec(d.avgBedDays, 2)} days`,
-        `Exported net bed days (provisional) (2011–2021): ${fmtInt(d.netBedDays)}`,
+        `Average net bed days: ${fmtDec(d.avgBedDays, 2)} days`,
+        `Net bed days (2011–2021): ${fmtInt(d.netBedDays)}`,
         `Total hospitalisations (2011–2021): ${fmtInt(d.totalHospitalisations)}`
       ]);
     })
@@ -308,6 +320,55 @@ function drawRightPanel() {
       highlightAgeGroup(null);
       hideTooltip();
     });
+}
+
+function applyStepVisuals(stepId, animate = true) {
+  if (hoveredAge) return;
+  const dur = animate ? TRANSITION_MS : 0;
+  const t = () => d3.transition().duration(dur).ease(d3.easeCubicOut);
+
+  // Left BITRE panel rows
+  ageChartRoot.selectAll('g.s3-left-row').each(function () {
+    const g = d3.select(this);
+    const age = g.attr('data-age');
+    let op = 1;
+    if (stepId === '0') op = OLDER_AGE_GROUPS.has(age) ? 1 : 0.22;
+    else if (stepId === '1') op = SENIOR_AGE_GROUPS.has(age) ? 1 : 0.22;
+    else if (stepId === '2') op = 0.32;
+    g.transition(t()).style('opacity', op);
+  });
+
+  // Right BITRE panel rows
+  bedChartRoot.selectAll('g.s3-right-row').each(function () {
+    const g = d3.select(this);
+    const age = g.attr('data-age');
+    let op = 1;
+    if (stepId === '0' || stepId === '1') op = 0.35;
+    else if (stepId === '2') op = SENIOR_AGE_GROUPS.has(age) ? 1 : 0.22;
+    g.transition(t()).style('opacity', op);
+  });
+}
+
+function applyStep(stepId) {
+  currentStep = stepId;
+  if (!summary) return;
+
+  if (stepId === '0' || stepId === '1' || stepId === '2') {
+    const targetMode = stepId === '1' ? 'growth' : 'counts';
+    const needsReset = view !== 'chart' || mode !== targetMode;
+    if (needsReset) {
+      view = 'chart';
+      mode = targetMode;
+      render();
+    } else {
+      applyStepVisuals(stepId, true);
+    }
+    return;
+  }
+
+  if (view === 'chart') {
+    applyStepVisuals('explore', true);
+  }
 }
 
 function drawTable() {
@@ -328,11 +389,11 @@ function drawTable() {
     { key: 'hosp2011', label: '2011', numeric: true },
     { key: 'hosp2021', label: '2021', numeric: true },
     { key: 'pctChange', label: '% Growth', numeric: true },
-    { key: 'avgBedDays', label: 'Avg. bed days (provisional)', numeric: true }
+    { key: 'avgBedDays', label: 'Avg. net bed days', numeric: true }
   ];
 
   const table = tableRoot.append('table').attr('class', 'owid-table');
-  table.append('caption').text('Pedal-cyclist hospitalisations (2011 vs. 2021) and provisional exported average bed days (2011–2021) by age group');
+  table.append('caption').text('Pedal-cyclist hospitalisations (2011 vs. 2021) and patient-weighted average net bed days (2011–2021) by age group');
 
   const theadTr = table.append('thead').append('tr');
   columns.forEach(col => {
@@ -386,19 +447,18 @@ function drawTable() {
 }
 
 function render() {
-  d3.select('#s3-mode-counts').attr('aria-pressed', String(mode === 'counts'));
-  d3.select('#s3-mode-growth').attr('aria-pressed', String(mode === 'growth'));
-  d3.select('#s3-view-chart').attr('aria-pressed', String(view === 'chart'));
+  d3.select('#s3-mode-counts').attr('aria-pressed', String(view === 'chart' && mode === 'counts'));
+  d3.select('#s3-mode-growth').attr('aria-pressed', String(view === 'chart' && mode === 'growth'));
   d3.select('#s3-view-table').attr('aria-pressed', String(view === 'table'));
 
   if (mode === 'counts') {
-    leftTitleEl.text('Hospitalisation counts (2011 → 2021)');
+    leftTitleEl.text('Hospitalisation counts (2011 vs 2021)');
     leftUnitEl.text('Recorded admissions');
-    subtitleEl.text('Pedal-cyclist hospitalisation counts (2011 vs. 2021) alongside provisional exported average bed days by age group');
+    subtitleEl.text('Pedal-cyclist hospitalisation counts (2011 vs 2021) paired with patient-weighted average net bed days (2011–2021)');
   } else {
     leftTitleEl.text('Percentage growth (2011 → 2021)');
     leftUnitEl.text('Relative change in counts');
-    subtitleEl.text('Percentage change in pedal-cyclist hospitalisations (2011 to 2021) alongside provisional exported average bed days');
+    subtitleEl.text('Percentage change in pedal-cyclist hospitalisations (2011 to 2021) paired with average net bed days (2011–2021)');
   }
 
   chartWrap.attr('hidden', view === 'chart' ? null : true);
@@ -408,6 +468,7 @@ function render() {
   if (view === 'chart') {
     drawLeftPanel();
     drawRightPanel();
+    applyStepVisuals(currentStep, false);
   } else {
     hideTooltip();
     drawTable();
@@ -417,7 +478,11 @@ function render() {
 async function init() {
   try {
     if (!window.d3) throw new Error('D3.js has not loaded. Check internet access or host D3 locally.');
-    const [comparison, bedDays] = await Promise.all([loadAgeComparison(), loadAvgBedDaysByAge()]);
+    const [comparison, bedDays] = await Promise.all([
+      loadAgeComparison(),
+      loadAvgBedDaysByAge()
+    ]);
+
     if (comparison.length !== 14 || bedDays.length !== 7) {
       throw new Error('Expected 14 age-comparison rows and 7 bed-day rows.');
     }
@@ -425,11 +490,8 @@ async function init() {
     const byAgeMap = new Map(summary.byAgeGroup.map(d => [d.ageGroup, d]));
     orderedRows = AGE_GROUPS_DESC.map(age => byAgeMap.get(age));
 
-    if (orderedRows.some(d => !d || [d.hosp2011, d.hosp2021, d.avgBedDays, d.netBedDays, d.totalHospitalisations].some(x => !Number.isFinite(x)))) {
-      throw new Error('Missing or invalid values found in one or more age groups.');
-    }
     if (summary.totals.hosp2011 !== 5391 || summary.totals.hosp2021 !== 8163 || summary.totals.totalHospitalisations !== 75362) {
-      throw new Error('Age totals do not reconcile with reviewed source totals (5,391 / 8,163 / 75,362).');
+      throw new Error('Age totals do not reconcile with source totals (5,391 / 8,163 / 75,362).');
     }
 
     statusEl.text('');
@@ -437,11 +499,12 @@ async function init() {
 
     d3.select('#s3-mode-counts').on('click', () => { mode = 'counts'; view = 'chart'; render(); });
     d3.select('#s3-mode-growth').on('click', () => { mode = 'growth'; view = 'chart'; render(); });
-    d3.select('#s3-view-chart').on('click', () => { view = 'chart'; render(); });
     d3.select('#s3-view-table').on('click', () => { view = 'table'; render(); });
+
+    initScrolly('#act-3', stepId => applyStep(stepId));
   } catch (error) {
     console.error('Section 3 load/draw error:', error);
-    statusEl.text(`Chart could not load: ${error.message}. Serve the project via Live Server and check ../data/exports/ CSVs.`).style('color', '#B91C1C');
+    statusEl.text(`Chart could not load: ${error.message}. Serve the project via a local web server and check ../data/exports/ CSVs.`).style('color', '#B91C1C');
   }
 }
 

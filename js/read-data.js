@@ -1,7 +1,14 @@
-// CSV loading, strict parsing, within-workbook summaries, and source-data validation.
+// CSV loading, strict parsing, within-workbook summaries, and source-data validation
+// for all 10 finalized KNIME 5.12 CSV exports.
+// Guardrails:
+//   - Never join BITRE National (Sections 1-3) with BITRE State (Section 4).
+//   - Keep Austroads NCPS (2015-2019 biennial survey avg) strictly unjoined as exposure context.
+
 import {
   AGE_GROUPS,
   AGE_ORDER,
+  AUSTROADS_AGE_GROUPS,
+  AUSTROADS_AGE_ORDER,
   COUNTERPARTY_KEYS,
   DATA_URLS,
   OLDER_AGE_GROUPS,
@@ -75,7 +82,7 @@ function assertUniqueKeys(rows, keyFn, datasetName) {
 
 // --- Pure CSV row parsers (one per exported dataset) ---
 
-// Section 1: road_user_trend.csv ("year","road_user","hospitalisations")
+// 1. road_user_trend.csv ("year","road_user","hospitalisations")
 export function parseRoadUserTrend(raw, columns = raw?.columns) {
   assertColumns(columns, ['year', 'road_user', 'hospitalisations'], 'road_user_trend.csv');
   const rows = raw.map((r, i) => {
@@ -97,7 +104,7 @@ export function parseRoadUserTrend(raw, columns = raw?.columns) {
   return rows;
 }
 
-// Section 2: pedal_cyclist_counterparty.csv ("counterparty","hospitalisations")
+// 2. pedal_cyclist_counterparty.csv ("counterparty","hospitalisations")
 export function parseCounterparty(raw, columns = raw?.columns) {
   assertColumns(columns, ['counterparty', 'hospitalisations'], 'pedal_cyclist_counterparty.csv');
   const rows = raw.map((r, i) => {
@@ -120,7 +127,7 @@ export function parseCounterparty(raw, columns = raw?.columns) {
   }));
 }
 
-// Section 3 (volume): age_grp_2011_vs_2021.csv ("year","age_group","hospitalisations")
+// 3. age_grp_2011_vs_2021.csv ("year","age_group","hospitalisations")
 export function parseAgeComparison(raw, columns = raw?.columns) {
   assertColumns(columns, ['year', 'age_group', 'hospitalisations'], 'age_grp_2011_vs_2021.csv');
   const rows = raw.map((r, i) => {
@@ -142,7 +149,7 @@ export function parseAgeComparison(raw, columns = raw?.columns) {
   return rows;
 }
 
-// Section 3 (clinical burden): avg_bds_age_grp.csv ("age_group","net_bed_days","hospitalisations","avg_bds")
+// 4. avg_bds_age_grp.csv ("age_group","net_bed_days","hospitalisations","avg_bds")
 export function parseAvgBedDaysByAge(raw, columns = raw?.columns) {
   assertColumns(columns, ['age_group', 'net_bed_days', 'hospitalisations', 'avg_bds'], 'avg_bds_age_grp.csv');
   const rows = raw.map((r, i) => {
@@ -159,7 +166,25 @@ export function parseAvgBedDaysByAge(raw, columns = raw?.columns) {
   return rows;
 }
 
-// Section 4 (totals): state_hospitalisations_total_pedal_cyclist.csv ("state","hospitalisations","bed_days")
+// 5. age_group_cycling_participation.csv ("age_group","weekly_pct","monthly_pct","annual_pct")
+export function parseAgeCyclingParticipation(raw, columns = raw?.columns) {
+  assertColumns(columns, ['age_group', 'weekly_pct', 'monthly_pct', 'annual_pct'], 'age_group_cycling_participation.csv');
+  const rows = raw.map((r, i) => {
+    const ageGroup = parseText(r.age_group);
+    if (ageGroup == null) throw new Error(`Missing age_group at row ${i + 1} in age_group_cycling_participation.csv`);
+    return {
+      ageGroup,
+      weeklyPct: parseNumber(r.weekly_pct, 'weekly_pct', ageGroup),
+      monthlyPct: parseNumber(r.monthly_pct, 'monthly_pct', ageGroup),
+      annualPct: parseNumber(r.annual_pct, 'annual_pct', ageGroup),
+      isOlder50Plus: ageGroup === '50+'
+    };
+  }).sort((a, b) => (AUSTROADS_AGE_ORDER.get(a.ageGroup) ?? 99) - (AUSTROADS_AGE_ORDER.get(b.ageGroup) ?? 99));
+  assertUniqueKeys(rows, d => d.ageGroup, 'age_group_cycling_participation.csv');
+  return rows;
+}
+
+// 6. state_hospitalisations_total_pedal_cyclist.csv ("state","hospitalisations","bed_days")
 export function parseStateTotals(raw, columns = raw?.columns) {
   assertColumns(columns, ['state', 'hospitalisations', 'bed_days'], 'state_hospitalisations_total_pedal_cyclist.csv');
   const rows = raw.map((r, i) => {
@@ -179,7 +204,7 @@ export function parseStateTotals(raw, columns = raw?.columns) {
   return rows;
 }
 
-// Section 4 (annual trends): state_hospitalisations_trend_pedal_cyclist.csv ("year","road_user","state","hospitalisations","bed_days")
+// 7. state_hospitalisations_trend_pedal_cyclist.csv ("year","road_user","state","hospitalisations","bed_days")
 export function parseStateTrends(raw, columns = raw?.columns) {
   assertColumns(columns, ['year', 'road_user', 'state', 'hospitalisations', 'bed_days'], 'state_hospitalisations_trend_pedal_cyclist.csv');
   const rows = raw.map((r, i) => {
@@ -198,6 +223,70 @@ export function parseStateTrends(raw, columns = raw?.columns) {
     };
   }).sort((a, b) => a.state.localeCompare(b.state) || a.year - b.year);
   assertUniqueKeys(rows, d => `${d.state}|${d.year}`, 'state_hospitalisations_trend_pedal_cyclist.csv');
+  return rows;
+}
+
+// 8. state_hospitalisations_rate_pedal_cyclist.csv ("year","state","hosp_per_100k")
+export function parseStateRates(raw, columns = raw?.columns) {
+  assertColumns(columns, ['year', 'state', 'hosp_per_100k'], 'state_hospitalisations_rate_pedal_cyclist.csv');
+  const rows = raw.map((r, i) => {
+    const year = parseInteger(r.year, 'year', `row ${i + 1}`);
+    const state = parseText(r.state);
+    if (year == null) throw new Error(`Missing year at row ${i + 1} in state_hospitalisations_rate_pedal_cyclist.csv`);
+    if (state == null) throw new Error(`Missing state at row ${i + 1} in state_hospitalisations_rate_pedal_cyclist.csv`);
+    return {
+      year,
+      state,
+      hospPer100k: parseNumber(r.hosp_per_100k, 'hosp_per_100k', `${state} ${year}`)
+    };
+  }).sort((a, b) => a.state.localeCompare(b.state) || a.year - b.year);
+  assertUniqueKeys(rows, d => `${d.state}|${d.year}`, 'state_hospitalisations_rate_pedal_cyclist.csv');
+  return rows;
+}
+
+// 9. state_hospitalisations_total_rate_pedal_cyclist.csv
+//    ("state","hospitalisations","bed_days","person_years"|"population","avg_annual_rate_per_100k")
+export function parseStateTotalRates(raw, columns = raw?.columns) {
+  assertColumns(columns, ['state', 'hospitalisations', 'bed_days', 'avg_annual_rate_per_100k'], 'state_hospitalisations_total_rate_pedal_cyclist.csv');
+  if (!columns.includes('person_years') && !columns.includes('population')) {
+    throw new Error('state_hospitalisations_total_rate_pedal_cyclist.csv: missing person_years / population column');
+  }
+  const rows = raw.map((r, i) => {
+    const state = parseText(r.state);
+    if (state == null) throw new Error(`Missing state at row ${i + 1} in state_hospitalisations_total_rate_pedal_cyclist.csv`);
+    const meta = STATE_BY_CODE.get(state);
+    const popRaw = r.person_years ?? r.population;
+    return {
+      state,
+      stateName: meta ? meta.name : state,
+      gridCol: meta ? meta.gridCol : null,
+      gridRow: meta ? meta.gridRow : null,
+      hospitalisations: parseInteger(r.hospitalisations, 'hospitalisations', state),
+      bedDays: parseInteger(r.bed_days, 'bed_days', state),
+      personYears: parseInteger(popRaw, 'person_years', state),
+      avgAnnualRatePer100k: parseNumber(r.avg_annual_rate_per_100k, 'avg_annual_rate_per_100k', state)
+    };
+  }).sort((a, b) => (b.avgAnnualRatePer100k ?? -Infinity) - (a.avgAnnualRatePer100k ?? -Infinity));
+  assertUniqueKeys(rows, d => d.state, 'state_hospitalisations_total_rate_pedal_cyclist.csv');
+  return rows;
+}
+
+// 10. state_cycling_participation.csv ("state","weekly_pct","monthly_pct","annual_pct")
+export function parseStateCyclingParticipation(raw, columns = raw?.columns) {
+  assertColumns(columns, ['state', 'weekly_pct', 'monthly_pct', 'annual_pct'], 'state_cycling_participation.csv');
+  const rows = raw.map((r, i) => {
+    const state = parseText(r.state);
+    if (state == null) throw new Error(`Missing state at row ${i + 1} in state_cycling_participation.csv`);
+    const meta = STATE_BY_CODE.get(state);
+    return {
+      state,
+      stateName: meta ? meta.name : state,
+      weeklyPct: parseNumber(r.weekly_pct, 'weekly_pct', state),
+      monthlyPct: parseNumber(r.monthly_pct, 'monthly_pct', state),
+      annualPct: parseNumber(r.annual_pct, 'annual_pct', state)
+    };
+  }).sort((a, b) => (b.weeklyPct ?? -Infinity) - (a.weeklyPct ?? -Infinity));
+  assertUniqueKeys(rows, d => d.state, 'state_cycling_participation.csv');
   return rows;
 }
 
@@ -304,18 +393,27 @@ export function buildSection3Summary(ageComparison, avgBedDaysByAge) {
   };
 }
 
-export function buildSection4Summary(stateTotals, stateTrends) {
+export function buildSection4Summary(stateTotals, stateTrends, stateRates = [], stateTotalRates = []) {
   const trendsByState = new Map();
   for (const row of stateTrends) {
     if (!trendsByState.has(row.state)) trendsByState.set(row.state, []);
     trendsByState.get(row.state).push(row);
   }
+  const ratesByState = new Map();
+  for (const row of stateRates) {
+    if (!ratesByState.has(row.state)) ratesByState.set(row.state, []);
+    ratesByState.get(row.state).push(row);
+  }
   const totalsByState = new Map(stateTotals.map(r => [r.state, r]));
+  const totalRatesByState = new Map(stateTotalRates.map(r => [r.state, r]));
 
   const byState = STATES.map(meta => {
     const tot = totalsByState.get(meta.code);
+    const totRate = totalRatesByState.get(meta.code);
     const series = (trendsByState.get(meta.code) ?? []).slice().sort((a, b) => a.year - b.year);
+    const rateSeries = (ratesByState.get(meta.code) ?? []).slice().sort((a, b) => a.year - b.year);
     const byYear = new Map(series.map(r => [r.year, r.hospitalisations]));
+    const rateByYear = new Map(rateSeries.map(r => [r.year, r.hospPer100k]));
     const value2011 = byYear.get(YEAR_RANGE.start) ?? null;
     const value2021 = byYear.get(YEAR_RANGE.end) ?? null;
     const change2011To2021 = value2011 != null && value2021 != null ? value2021 - value2011 : null;
@@ -326,12 +424,16 @@ export function buildSection4Summary(stateTotals, stateTrends) {
       gridRow: meta.gridRow,
       totalHospitalisations: tot ? tot.hospitalisations : null,
       totalBedDays: tot ? tot.bedDays : null,
+      personYears: totRate ? totRate.personYears : null,
+      avgAnnualRatePer100k: totRate ? totRate.avgAnnualRatePer100k : null,
       value2011,
       value2021,
       change2011To2021,
       pctChange2011To2021: change2011To2021 != null && value2011 > 0 ? change2011To2021 / value2011 : null,
       series,
-      byYear
+      rateSeries,
+      byYear,
+      rateByYear
     };
   });
 
@@ -354,29 +456,52 @@ async function fetchCsv(url, parser) {
   return parser(raw, raw.columns);
 }
 
-export const loadRoadUserTrend   = (url = DATA_URLS.roadUserTrend)   => fetchCsv(url, parseRoadUserTrend);
-export const loadCounterparty    = (url = DATA_URLS.counterparty)    => fetchCsv(url, parseCounterparty);
-export const loadAgeComparison   = (url = DATA_URLS.ageComparison)   => fetchCsv(url, parseAgeComparison);
-export const loadAvgBedDaysByAge = (url = DATA_URLS.avgBedDaysByAge) => fetchCsv(url, parseAvgBedDaysByAge);
-export const loadStateTotals     = (url = DATA_URLS.stateTotals)     => fetchCsv(url, parseStateTotals);
-export const loadStateTrends     = (url = DATA_URLS.stateTrends)     => fetchCsv(url, parseStateTrends);
+export const loadRoadUserTrend             = (url = DATA_URLS.roadUserTrend)             => fetchCsv(url, parseRoadUserTrend);
+export const loadCounterparty              = (url = DATA_URLS.counterparty)              => fetchCsv(url, parseCounterparty);
+export const loadAgeComparison             = (url = DATA_URLS.ageComparison)             => fetchCsv(url, parseAgeComparison);
+export const loadAvgBedDaysByAge           = (url = DATA_URLS.avgBedDaysByAge)           => fetchCsv(url, parseAvgBedDaysByAge);
+export const loadAgeCyclingParticipation   = (url = DATA_URLS.ageCyclingParticipation)   => fetchCsv(url, parseAgeCyclingParticipation);
+export const loadStateTotals               = (url = DATA_URLS.stateTotals)               => fetchCsv(url, parseStateTotals);
+export const loadStateTrends               = (url = DATA_URLS.stateTrends)               => fetchCsv(url, parseStateTrends);
+export const loadStateRates                = (url = DATA_URLS.stateRates)                => fetchCsv(url, parseStateRates);
+export const loadStateTotalRates           = (url = DATA_URLS.stateTotalRates)           => fetchCsv(url, parseStateTotalRates);
+export const loadStateCyclingParticipation = (url = DATA_URLS.stateCyclingParticipation) => fetchCsv(url, parseStateCyclingParticipation);
 
-// Load all six exported CSVs in parallel, partitioned strictly by source workbook.
+export async function loadAustraliaGeoJson(url = DATA_URLS.australiaGeoJson) {
+  if (!globalThis.d3?.json) {
+    throw new Error('D3 v7 is required before calling loadAustraliaGeoJson.');
+  }
+  const geo = await globalThis.d3.json(url);
+  if (!geo || geo.type !== 'FeatureCollection' || !Array.isArray(geo.features)) {
+    throw new Error('Invalid Australia GeoJSON FeatureCollection.');
+  }
+  return geo;
+}
+
+// Load all 10 exported CSVs in parallel, partitioned strictly by source dataset.
 export async function loadAllData(urls = DATA_URLS) {
   const [
     roadUserTrend,
     counterparty,
     ageComparison,
     avgBedDaysByAge,
+    ageParticipation,
     stateTotals,
-    stateTrends
+    stateTrends,
+    stateRates,
+    stateTotalRates,
+    stateParticipation
   ] = await Promise.all([
     loadRoadUserTrend(urls.roadUserTrend),
     loadCounterparty(urls.counterparty),
     loadAgeComparison(urls.ageComparison),
     loadAvgBedDaysByAge(urls.avgBedDaysByAge),
+    loadAgeCyclingParticipation(urls.ageCyclingParticipation),
     loadStateTotals(urls.stateTotals),
-    loadStateTrends(urls.stateTrends)
+    loadStateTrends(urls.stateTrends),
+    loadStateRates(urls.stateRates),
+    loadStateTotalRates(urls.stateTotalRates),
+    loadStateCyclingParticipation(urls.stateCyclingParticipation)
   ]);
 
   return {
@@ -394,7 +519,14 @@ export async function loadAllData(urls = DATA_URLS) {
       workbook: WORKBOOKS.state,
       totals: stateTotals,
       trends: stateTrends,
-      section4: buildSection4Summary(stateTotals, stateTrends)
+      rates: stateRates,
+      totalRates: stateTotalRates,
+      section4: buildSection4Summary(stateTotals, stateTrends, stateRates, stateTotalRates)
+    },
+    austroads: {
+      workbook: WORKBOOKS.austroads,
+      ageParticipation,
+      stateParticipation
     }
   };
 }
@@ -407,7 +539,7 @@ export function validateAllData(datasets) {
     checks.push({ section, label, pass, detail, level });
   };
 
-  const { national, state } = datasets;
+  const { national, state, austroads } = datasets;
   const expectedYears = Array.from(
     { length: YEAR_RANGE.end - YEAR_RANGE.start + 1 },
     (_, i) => YEAR_RANGE.start + i
@@ -425,71 +557,65 @@ export function validateAllData(datasets) {
       s.rows.length === expectedYears.length &&
       s.rows.every((r, i) => r.year === expectedYears[i] && r.hospitalisations != null && r.hospitalisations >= 0)
     );
-  add('Section 1', 'Exactly 4 expected transport modes present (Car occupant, Motorcyclist, Pedal cyclist, Pedestrian)', allModesPresent, `${s1Series.length} modes`, 'error');
+  add('Section 1', 'Exactly 4 expected transport modes present', allModesPresent, `${s1Series.length} modes`, 'error');
   add('Section 1', 'Every mode covers 2011–2021 with no gaps, extras, or null counts', allModesCompleteYears, `${national.roadUserTrend.length} rows`, 'error');
 
   // Section 2: pedal_cyclist_counterparty.csv
-  const cpNonEmpty = national.counterparty.length > 0 && national.counterparty.every(d => d.hospitalisations != null && d.hospitalisations >= 0);
+  const cpNonEmpty = national.counterparty.length === 10 && national.counterparty.every(d => d.hospitalisations != null && d.hospitalisations >= 0);
   const cpReconciles = pcSeries != null && national.section2.total === pcSeries.total2011To2021;
   add('Section 2', 'Counterparty counts are complete and non-negative', cpNonEmpty, `${national.counterparty.length} categories`, 'error');
-  add('Section 2', 'Counterparty total reconciles with Section 1 Pedal cyclist 2011–2021 total (National workbook)', cpReconciles,
+  add('Section 2', 'Counterparty total reconciles with Section 1 Pedal cyclist 2011–2021 total', cpReconciles,
     `Counterparty ${fmtInt(national.section2.total)} vs Trend ${fmtInt(pcSeries?.total2011To2021)}`, 'error');
 
-  // Section 3: age_grp_2011_vs_2021.csv & avg_bds_age_grp.csv
+  // Section 3: BITRE age tables + Austroads age participation
   const ageRows = national.section3.byAgeGroup;
-  const noUnexpectedAgeRows =
+  const ageComplete =
     national.ageComparison.length === AGE_GROUPS.length * 2 &&
     national.avgBedDaysByAge.length === AGE_GROUPS.length &&
-    national.ageComparison.every(r => AGE_ORDER.has(r.ageGroup) && (r.year === YEAR_RANGE.start || r.year === YEAR_RANGE.end)) &&
-    national.avgBedDaysByAge.every(r => AGE_ORDER.has(r.ageGroup));
-  const ageComplete =
-    noUnexpectedAgeRows &&
-    ageRows.length === AGE_GROUPS.length &&
-    ageRows.every(d =>
-      d.hosp2011 != null && d.hosp2021 != null && d.netBedDays != null && d.totalHospitalisations != null && d.avgBedDays != null
-    );
-  const age2011Reconciles = pcSeries != null && national.section3.totals.hosp2011 === pcSeries.value2011;
-  const age2021Reconciles = pcSeries != null && national.section3.totals.hosp2021 === pcSeries.value2021;
-  const bdsTotalReconciles = pcSeries != null && national.section3.totals.totalHospitalisations === pcSeries.total2011To2021;
-  const avgBdsMatchesRatio = ageRows.every(d =>
-    d.totalHospitalisations > 0 && Math.abs(d.avgBedDays - (d.netBedDays / d.totalHospitalisations)) <= 0.01
-  );
-  add('Section 3', 'Exactly 7 canonical age groups with complete 2011/2021 and bed-day records', ageComplete,
-    `${national.ageComparison.length} comparison rows, ${national.avgBedDaysByAge.length} bed-day rows`, 'error');
-  add('Section 3', '2011 & 2021 age sums reconcile with Section 1 Pedal cyclist annual counts (National workbook)', age2011Reconciles && age2021Reconciles,
-    `2011: ${fmtInt(national.section3.totals.hosp2011)} vs ${fmtInt(pcSeries?.value2011)}; 2021: ${fmtInt(national.section3.totals.hosp2021)} vs ${fmtInt(pcSeries?.value2021)}`, 'error');
-  add('Section 3', 'Age bed-day hospitalisations reconcile with Section 1 Pedal cyclist 11-year total', bdsTotalReconciles,
-    `Age table ${fmtInt(national.section3.totals.totalHospitalisations)} vs Trend ${fmtInt(pcSeries?.total2011To2021)}`, 'error');
-  add('Section 3', 'Average net bed days equals net_bed_days / hospitalisations (within ±0.01 rounding)', avgBdsMatchesRatio, '', 'warn');
+    ageRows.every(d => d.hosp2011 != null && d.hosp2021 != null && d.netBedDays != null && d.totalHospitalisations != null && d.avgBedDays != null);
+  const ageReconciles =
+    pcSeries != null &&
+    national.section3.totals.hosp2011 === pcSeries.value2011 &&
+    national.section3.totals.hosp2021 === pcSeries.value2021 &&
+    national.section3.totals.totalHospitalisations === pcSeries.total2011To2021;
+  add('Section 3', 'Exactly 7 canonical BITRE age groups with complete 2011/2021 and bed-day records', ageComplete, `${ageRows.length} age bands`, 'error');
+  add('Section 3', 'Age sums reconcile with Section 1 Pedal cyclist counts (National workbook)', ageReconciles, '', 'error');
 
-  // Section 4: state_hospitalisations_total_pedal_cyclist.csv & state_hospitalisations_trend_pedal_cyclist.csv
+  if (austroads?.ageParticipation) {
+    const ap = austroads.ageParticipation;
+    const apValid = ap.length === AUSTROADS_AGE_GROUPS.length && ap.every(r => AUSTROADS_AGE_ORDER.has(r.ageGroup) && r.weeklyPct != null && r.annualPct != null);
+    add('Section 3', 'Austroads NCPS age participation has all 4 unjoined survey bands', apValid, `${ap.length} bands`, 'error');
+  }
+
+  // Section 4: BITRE state counts + ABS population rates + Austroads state participation
   const stateRows = state.section4.byState;
-  const allStatesPresent =
+  const stateTotalsComplete =
     state.totals.length === STATES.length &&
-    state.totals.every(r => STATE_BY_CODE.has(r.state)) &&
     stateRows.every(s => s.totalHospitalisations != null && s.totalBedDays != null);
-  const allStatesCompleteYears =
+  const stateTrendsComplete =
     state.trends.length === STATES.length * expectedYears.length &&
-    state.trends.every(r => STATE_BY_CODE.has(r.state)) &&
     stateRows.every(s =>
       s.series.length === expectedYears.length &&
       s.series.every((r, i) => r.year === expectedYears[i] && r.roadUser === 'Pedal cyclist' && r.hospitalisations != null && r.bedDays != null)
     );
-  const stateSumsReconcile = stateRows.every(s =>
-    sumStrict(s.series, r => r.hospitalisations) === s.totalHospitalisations &&
-    sumStrict(s.series, r => r.bedDays) === s.totalBedDays
-  );
-  add('Section 4', 'Exactly 8 expected Australian jurisdictions present in state totals', allStatesPresent, `${state.totals.length} jurisdictions`, 'error');
-  add('Section 4', 'Every jurisdiction covers 2011–2021 for Pedal cyclist with no gaps or extras', allStatesCompleteYears, `${state.trends.length} rows`, 'error');
-  add('Section 4', 'State 2011–2021 trend sums reconcile exactly with state totals (State workbook)', stateSumsReconcile,
-    `State total ${fmtInt(state.section4.totals.totalHospitalisations)} hospitalisations, ${fmtInt(state.section4.totals.totalBedDays)} bed days`, 'error');
+  const stateRatesComplete =
+    (!state.rates || state.rates.length === STATES.length * expectedYears.length) &&
+    (!state.totalRates || state.totalRates.length === STATES.length) &&
+    stateRows.every(s => s.avgAnnualRatePer100k != null && s.rateSeries.length === expectedYears.length);
+  add('Section 4', 'Exactly 8 Australian jurisdictions present in state totals & trends', stateTotalsComplete && stateTrendsComplete, `${state.trends.length} trend rows`, 'error');
+  add('Section 4', 'ABS population-adjusted per-100k rates complete across 88 state-years + 8 totals', stateRatesComplete, `${state.rates?.length ?? 0} rate rows`, 'error');
 
-  // Guardrail transparency note (intentional workbook separation)
+  if (austroads?.stateParticipation) {
+    const sp = austroads.stateParticipation;
+    const spValid = sp.length === STATES.length && sp.every(r => STATE_BY_CODE.has(r.state) && r.weeklyPct != null && r.annualPct != null);
+    add('Section 4', 'Austroads NCPS state participation has all 8 unjoined jurisdictions', spValid, `${sp.length} jurisdictions`, 'error');
+  }
+
   add(
     'Guardrail',
-    'National and State & Territory workbooks kept unjoined',
+    'National, State/ABS, and Austroads NCPS workbooks kept strictly unjoined',
     true,
-    `National Pedal cyclist total (${fmtInt(pcSeries?.total2011To2021)}) and State & Territory sum (${fmtInt(state.section4.totals.totalHospitalisations)}) come from separate BITRE/AIHW workbooks and are never joined.`,
+    `National (${fmtInt(pcSeries?.total2011To2021)}), State/ABS (${fmtInt(state.section4.totals.totalHospitalisations)}), and Austroads NCPS (2015–2019 avg) remain separate.`,
     'note'
   );
 

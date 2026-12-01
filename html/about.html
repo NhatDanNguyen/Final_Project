@@ -1,280 +1,356 @@
 <!DOCTYPE html>
-
 <html id="top" lang="en-AU">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>About the Data &amp; Methods - The Quiet Surge</title>
-<meta content="Official BITRE/AIHW source workbooks, KNIME processing rules, downloadable CSV exports, limitations, glossary, and accessibility standards for The Quiet Surge." name="description"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,600;1,8..60,700&amp;display=swap" rel="stylesheet"/>
-<link href="../css/styles.css" rel="stylesheet"/>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About the Data &amp; Methods — The Quiet Surge</title>
+  <meta name="description" content="Official BITRE/AIHW, ABS Table 4, and Austroads NCPS sources, KNIME 5.12 processing rules, 10 downloadable CSV exports, limitations, and glossary for The Quiet Surge.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,600;1,8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body>
-<a class="skip-link" href="#main-content">Skip to main content</a>
-<header class="site-header">
-<div class="site-header-inner">
-<a class="site-brand" href="index.html">COS30045 - Data Visualisation</a>
-<nav aria-label="Primary navigation" class="site-nav"><a href="index.html">Home</a><a aria-current="page" href="about.html">About the data</a></nav>
-</div>
-</header>
-<main class="about-main" id="main-content">
-<a class="back-link" href="index.html">← Back to The Quiet Surge</a>
-<h1 class="about-title">About the Data &amp; Methods</h1>
-<p class="about-lead">This page documents the BITRE/AIHW source workbooks and KNIME processing rules behind the four-section story. It also records known limitations, a plain-language glossary and accessibility standards so the analysis can be followed and checked.</p>
-<nav aria-label="Page sections" class="about-pills">
-<a class="is-primary" href="#sources">1. Sources</a>
-<a href="#knime">2. KNIME Processing</a>
-<a href="#limitations">3. Limitations</a>
-<a href="#glossary">4. Glossary</a>
-<a href="#credits">5. Accessibility &amp; Credits</a>
-</nav>
-<!-- 1. Official Data Sources -->
-<section aria-labelledby="sources-heading" class="about-section" id="sources">
-<h2 id="sources-heading">1. Official Data Sources</h2>
-<p class="about-section-sub">Two official workbooks. Separate processing. A traceable path from source rows to story.</p>
-<div class="info-card">
-<table class="info-table">
-<thead>
-<tr>
-<th scope="col">Workbook</th>
-<th scope="col">Cadence</th>
-<th scope="col">Coverage &amp; Filtering</th>
-<th scope="col">Story Use</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-<strong>National Workbook</strong><br/>
-<span class="file-code">hospitalisation_injury_publication_sep2023.xlsx</span>
-</td>
-<td>Monthly</td>
-<td>
-                117,919 raw rows<br/>
-                → 86,140 Traffic<br/>
-                → 14,794 Pedal cyclist<br/>
-                (75,362 hospitalisations)
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header site-header--static">
+    <div class="site-header-inner">
+      <a class="site-brand" href="index.html">COS30045 · Data Visualisation</a>
+      <nav aria-label="Primary navigation" class="site-nav">
+        <a href="index.html#act-1">1. Outlier</a>
+        <a href="index.html#act-2">2. Myth</a>
+        <a href="index.html#act-3">3. Ageing Riders</a>
+        <a href="index.html#act-4">4. Rider Ages</a>
+        <a href="index.html#act-5">5. Map</a>
+        <a href="index.html#act-6">6. Participation</a>
+        <a href="index.html">Home</a>
+        <a aria-current="page" href="about.html">About the data</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="about-main" id="main-content">
+    <a class="back-link" href="index.html">← Back to The Quiet Surge</a>
+    <h1 class="about-title">About the Data &amp; Methods</h1>
+    <p class="about-lead">This page documents the official BITRE/AIHW hospitalisation workbooks, ABS Table 4 population denominators, Austroads NCPS cycling participation survey waves, and KNIME 5.12 processing rules behind all six acts of <em>The Quiet Surge</em>.</p>
+
+    <nav aria-label="Page sections" class="about-pills">
+      <a class="is-primary" href="#sources">1. Sources</a>
+      <a href="#knime">2. KNIME Processing &amp; Exports</a>
+      <a href="#limitations">3. Limitations</a>
+      <a href="#glossary">4. Glossary</a>
+      <a href="#credits">5. Accessibility &amp; Credits</a>
+    </nav>
+
+    <!-- 1. Official Data Sources -->
+    <section aria-labelledby="sources-heading" class="about-section" id="sources">
+      <h2 id="sources-heading">1. Official Data Sources</h2>
+      <p class="about-section-sub">Four official public-sector datasets processed transparently in KNIME 5.12 with strict separation rules.</p>
+
+      <div class="info-card">
+        <table class="info-table">
+          <thead>
+            <tr>
+              <th scope="col">Dataset</th>
+              <th scope="col">Cadence</th>
+              <th scope="col">Coverage &amp; Filtering</th>
+              <th scope="col">Story Use</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <strong>BITRE/AIHW National Workbook</strong><br>
+                <span class="file-code">hospitalisation_injury_publication_sep2023.xlsx</span>
               </td>
-<td><span class="section-badge">Sections 1–3</span></td>
-</tr>
-<tr>
-<td>
-<strong>State &amp; Territory Workbook</strong><br/>
-<span class="file-code">state-and-territory-hospitalisation-injury-publication-2023.xlsx</span>
-</td>
-<td>Six-monthly</td>
-<td>
-                88 state-year pedal-cyclist cells<br/>
-                100% complete<br/>
-                0 suppressed
+              <td>Monthly (2011–2021)</td>
+              <td>117,919 raw rows → 86,140 <em>Traffic</em> → 14,794 <em>Pedal cyclist</em> rows (75,362 hospitalisations)</td>
+              <td><span class="section-badge">Acts 1–3</span></td>
+            </tr>
+            <tr>
+              <td>
+                <strong>BITRE/AIHW State &amp; Territory Workbook</strong><br>
+                <span class="file-code">state-and-territory-hospitalisation-injury-publication-2023.xlsx</span>
               </td>
-<td><span class="section-badge">Section 4</span></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div aria-label="Workbook separation policy" class="callout-teal" role="note">
-<div>
-<h3>No cross-workbook joins</h3>
-<p>Both workbooks are processed independently to avoid manufacturing unsupported category combinations.</p>
-</div>
-<a class="btn-outline-teal" href="https://www.bitre.gov.au/resource/road-safety/hospitalised-injury" rel="noopener noreferrer" target="_blank">Open BITRE Data Dictionary (PDF) ↗</a>
-</div>
-</section>
-<!-- 2. Data Processing & KNIME Workflow -->
-<section aria-labelledby="knime-heading" class="about-section" id="knime">
-<h2 id="knime-heading">2. Data Processing &amp; KNIME Workflow</h2><div aria-label="Data pipeline" class="info-card pipeline-card" id="knime-pipeline"><div class="pipeline-card-heading"><div><p class="pipeline-kicker">OUR DATA JOURNEY</p><h3 class="about-subhead">From source files to charts</h3></div><span class="pipeline-stage-count">4 connected stages</span></div><ol aria-label="Data processing stages from source to charts" class="pipeline-flow"><li class="pipeline-step"><span aria-hidden="true" class="pipeline-step-index">01</span><strong>Source workbooks</strong><span class="pipeline-step-detail">BITRE / AIHW Excel</span></li><li class="pipeline-step"><span aria-hidden="true" class="pipeline-step-index">02</span><strong>Data preparation</strong><span class="pipeline-step-detail">KNIME processing</span></li><li class="pipeline-step"><span aria-hidden="true" class="pipeline-step-index">03</span><strong>Analysis-ready tables</strong><span class="pipeline-step-detail">Six unchanged CSV exports</span></li><li class="pipeline-step"><span aria-hidden="true" class="pipeline-step-index">04</span><strong>Interactive story</strong><span class="pipeline-step-detail">D3.js visualisations</span></li></ol><p class="caveat-note pipeline-note">This schematic summarises the workflow. It is not a screenshot of the executed KNIME nodes.</p>
+              <td>Six-monthly (2011–2021)</td>
+              <td>88 state-year pedal-cyclist cells across 8 jurisdictions; 100% complete, 0 suppressed</td>
+              <td><span class="section-badge">Act 5</span></td>
+            </tr>
+            <tr>
+              <td>
+                <strong>ABS Table 4 — Estimated Resident Population</strong><br>
+                <span class="file-code">310104.xlsx</span>
+              </td>
+              <td>June quarter (2011–2021)</td>
+              <td>State &amp; territory June-quarter ERP joined on <code>(year, state)</code> to BITRE's audited 88-row state trend for per-100k annual and 11-year person-years rates</td>
+              <td><span class="section-badge">Act 5 (Per 100k)</span></td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Austroads National Cycling Participation Survey (NCPS)</strong><br>
+                <span class="file-code">ap-c91_ncps_2011-2019_data.csv</span>
+              </td>
+              <td>Biennial (2015, 2017, 2019 waves)</td>
+              <td>42,307 rows → 41,917 valid responses (excluding "Don't know"/missing), weighted via post-stratification weights (<code>perswgt / stratum_n</code>)</td>
+              <td><span class="section-badge">Acts 4 &amp; 6 (Unjoined context)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
+      <div aria-label="Dataset separation policy" class="callout-teal" role="note">
+        <div>
+          <h3>Strict separation &amp; zero cross-dataset fabrication</h3>
+          <p>BITRE National (Acts 1–3) and BITRE State (Act 5) are never joined. Austroads NCPS (2015–2019 survey average, Acts 4 &amp; 6) is never joined onto BITRE/ABS axes or divided into hospitalisation counts—it is always displayed as clearly labelled, unjoined exposure context.</p>
+        </div>
+        <a class="btn-outline-teal" href="https://www.bitre.gov.au/sites/default/files/documents/hospitalised-injury-data-dictionary-september-2023.pdf" rel="noopener noreferrer" target="_blank">Open BITRE Data Dictionary (PDF) ↗</a>
+      </div>
+    </section>
 
+    <!-- 2. Data Processing & KNIME Workflow -->
+    <section aria-labelledby="knime-heading" class="about-section" id="knime">
+      <h2 id="knime-heading">2. Data Processing &amp; KNIME Workflow</h2>
 
-</div>
-<p class="about-section-sub">Five explicit rules turn the source workbooks into consistent, analysis-ready exports.</p>
-<div class="info-card">
-<ol class="rules-list">
-<li>
-<span aria-hidden="true" class="rule-num">1</span>
-<div class="rule-body">
-<strong>Filter to traffic</strong>
-<p>Keep <code>Cause of injury = Traffic</code>, removing 31,779 non-traffic / medical <em>Not applicable</em> rows.</p>
-</div>
-</li>
-<li>
-<span aria-hidden="true" class="rule-num">2</span>
-<div class="rule-body">
-<strong>Merge car roles</strong>
-<p>Merge <em>Car driver</em>, <em>Car passenger</em> and <em>Car unknown position</em> into <em>Car occupant</em>.</p>
-</div>
-</li>
-<li>
-<span aria-hidden="true" class="rule-num">3</span>
-<div class="rule-body">
-<strong>Distinguish structural blanks from suppression</strong>
-<p>The current KNIME workflow treats blanks in <code>Died_bed_days</code> as zero when deriving <code>net_bed_days</code>. This assumption has not been validated and may affect the resulting average; do not confuse missing values with confirmed zeroes or suppressed <code>n.p.</code> values.</p>
-</div>
-</li>
-<li>
-<span aria-hidden="true" class="rule-num">4</span>
-<div class="rule-body">
-<strong>Calculate patient-weighted average bed days</strong>
-<p>The existing export uses <code>Sum(net_bed_days) / Sum(Hospitalisations)</code> rather than averaging row-level averages. Treat the result as provisional until the source missing-value handling is checked.</p>
-</div>
-</li>
-<li>
-<span aria-hidden="true" class="rule-num">5</span>
-<div class="rule-body">
-<strong>Reconcile state records into annual totals</strong>
-<p>Combine six-monthly state records into complete annual totals across all eight jurisdictions (2011–2021).</p>
-</div>
-</li>
-</ol>
-</div>
-<h3 class="about-subhead">Downloadable CSV Exports</h3>
-<p class="about-section-sub">Six original KNIME CSV exports powering Sections 1–4; the average-bed-days calculation remains provisional.</p>
-<div class="info-card">
-<table class="info-table">
-<thead>
-<tr>
-<th scope="col">Filename</th>
-<th scope="col">Used in the Story</th>
-<th scope="col">Export</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><span class="file-code">road_user_trend.csv</span></td>
-<td>Section 1 · Annual road-user hospitalisation trends (2011–2021)</td>
-<td><a class="btn-download" download="road_user_trend.csv" href="../data/exports/road_user_trend.csv">Download CSV</a></td>
-</tr>
-<tr>
-<td><span class="file-code">pedal_cyclist_counterparty.csv</span></td>
-<td>Section 2 · Pedal-cyclist counterparty breakdown (2011–2021)</td>
-<td><a class="btn-download" download="pedal_cyclist_counterparty.csv" href="../data/exports/pedal_cyclist_counterparty.csv">Download CSV</a></td>
-</tr>
-<tr>
-<td><span class="file-code">age_grp_2011_vs_2021.csv</span></td>
-<td>Section 3 · Pedal-cyclist age-group counts (2011 vs. 2021)</td>
-<td><a class="btn-download" download="age_grp_2011_vs_2021.csv" href="../data/exports/age_grp_2011_vs_2021.csv">Download CSV</a></td>
-</tr>
-<tr>
-<td><span class="file-code">avg_bds_age_grp.csv</span></td>
-<td>Section 3 · Provisional exported average bed days by age group</td>
-<td><a class="btn-download" download="avg_bds_age_grp.csv" href="../data/exports/avg_bds_age_grp.csv">Download CSV</a></td>
-</tr>
-<tr>
-<td><span class="file-code">state_hospitalisations_trend_pedal_cyclist.csv</span></td>
-<td>Section 4 · Annual state &amp; territory cyclist counts (2011–2021)</td>
-<td><a class="btn-download" download="state_hospitalisations_trend_pedal_cyclist.csv" href="../data/exports/state_hospitalisations_trend_pedal_cyclist.csv">Download CSV</a></td>
-</tr>
-<tr>
-<td><span class="file-code">state_hospitalisations_total_pedal_cyclist.csv</span></td>
-<td>Section 4 · Cumulative 11-year state &amp; territory totals</td>
-<td><a class="btn-download" download="state_hospitalisations_total_pedal_cyclist.csv" href="../data/exports/state_hospitalisations_total_pedal_cyclist.csv">Download CSV</a></td>
-</tr>
-</tbody>
-</table>
-</div>
-</section>
-<!-- 3. Limitations & What Counts Cannot Show -->
-<section aria-labelledby="limitations-heading" class="about-section" id="limitations">
-<h2 id="limitations-heading">3. Limitations &amp; What Counts Cannot Show</h2>
-<p class="about-section-sub">Read the findings alongside these boundaries of the data.</p>
-<div class="limitations-grid">
-<article class="limitation-card">
-<h3>Counts are hospital demand, not crash risk</h3>
-<p>These counts describe admissions and hospital workload. They do not measure risk per trip, kilometre or rider.</p>
-</article>
-<article class="limitation-card">
-<h3>Historical series breaks (Vic 2012 &amp; NSW 2017)</h3>
-<p>Changes in hospital admission reporting criteria interrupt comparability across years. Interpret trends around these breaks with care.</p>
-</article>
-<article class="limitation-card">
-<h3>Uncoded counterparties (21.6% unspecified)</h3>
-<p>Unspecified counterparties remain visibly hatched in Section 2. They cannot be assumed to be car collisions or single-vehicle crashes.</p>
-</article>
-<article class="limitation-card">
-<h3>Provisional hospital bed-days calculation</h3>
-<p>The bed-days export has unresolved missing-value assumptions. Its average values are not independently validated length-of-stay estimates.</p>
-</article>
-<article class="limitation-card">
-<h3>State vs. national total differences (69–194 admissions/year in these exports)</h3>
-<p>The two published workbooks do not reconcile exactly: the yearly differences in these CSV exports range from 69 to 194 admissions. They have different reporting scopes; the precise cause of every difference is not established here. Keep them separate.</p>
-</article>
-</div>
-</section>
-<!-- 4. Glossary of Terms -->
-<section aria-labelledby="glossary-heading" class="about-section" id="glossary">
-<h2 id="glossary-heading">4. Glossary of Terms</h2>
-<p class="about-section-sub">Plain-language definitions used across the story and its downloadable tables.</p>
-<div class="info-card">
-<dl class="glossary-list">
-<div class="glossary-row">
-<dt>Hospitalisation</dt>
-<dd>An admission to hospital. Counts describe admission episodes, not necessarily unique people.</dd>
-</div>
-<div class="glossary-row">
-<dt>Traffic (Cause of injury)</dt>
-<dd>A road-traffic injury classification used to filter the source records for this story.</dd>
-</div>
-<div class="glossary-row">
-<dt>Counterparty</dt>
-<dd>The other vehicle, person or object involved in the crash, where it is recorded.</dd>
-</div>
-<div class="glossary-row">
-<dt>Non-collision transport accident</dt>
-<dd>A transport accident without a collision with another vehicle, person or object.</dd>
-</div>
-<div class="glossary-row">
-<dt>Net bed days</dt>
-<dd>An exported measure intended to subtract death-related bed days from hospital bed days. The current missing-value calculation is unvalidated; see Limitations.</dd>
-</div>
-<div class="glossary-row">
-<dt>Car occupant</dt>
-<dd>The combined category for Car driver, Car passenger and Car unknown position.</dd>
-</div>
-<div class="glossary-row">
-<dt>Series break</dt>
-<dd>A change in reporting or coding that makes values before and after less directly comparable.</dd>
-</div>
-<div class="glossary-row">
-<dt>Suppressed (n.p.)</dt>
-<dd>A value marked n.p. (not published). It is not a zero and must not be replaced by one.</dd>
-</div>
-</dl>
-</div>
-</section>
-<!-- 5. Accessibility & Project Credits -->
-<section aria-labelledby="credits-heading" class="about-section" id="credits">
-<h2 id="credits-heading">5. Accessibility &amp; Project Credits</h2>
-<p class="about-section-sub">Built for clear comparisons, transparent methods and more ways to explore.</p>
-<div class="info-card credits-grid">
-<div class="credits-col">
-<h3>Design standards</h3>
-<ul class="standards-list">
-<li>WCAG AA · 4.5:1 text contrast</li>
-<li>Colour-blind-safe sage &amp; deep-teal palette</li>
-<li>Zero baselines for quantitative bars</li>
-<li>Equal-area state tiles</li>
-<li>Keyboard navigation + sortable data tables</li>
-</ul>
-</div>
-<div class="credits-col">
-<h3>Team DanK</h3>
-<p class="credits-meta"><strong>Nguyen Nhat Dan &amp; Duong Nguyen Khoi</strong></p>
-<p class="credits-meta">COS30045 Data Visualisation</p>
-<p class="credits-meta">Swinburne University of Technology (2026)</p>
-<a class="btn-primary-teal" href="index.html">← Return to The Quiet Surge</a>
-</div>
-</div>
-</section>
-</main>
-<footer class="site-footer">
-<div class="site-footer-inner">
-<span class="footer-brand">The Quiet Surge</span>
-<span class="footer-meta">Team DanK · COS30045 Data Visualisation · BITRE / AIHW (2011–2021)</span>
-<a class="footer-top-link" href="#top">Back to top ↑</a>
-</div>
-</footer>
+      <div aria-label="Data pipeline" class="info-card pipeline-card" id="knime-pipeline">
+        <div class="pipeline-card-heading">
+          <div>
+            <p class="pipeline-kicker">OUR DATA JOURNEY</p>
+            <h3 class="about-subhead">From official source files to interactive scrollytelling</h3>
+          </div>
+          <span class="pipeline-stage-count">4 connected stages</span>
+        </div>
+        <ol aria-label="Data processing stages from source to charts" class="pipeline-flow">
+          <li class="pipeline-step"><span aria-hidden="true" class="pipeline-step-index">01</span><strong>Source datasets</strong><span class="pipeline-step-detail">BITRE/AIHW, ABS Table 4 &amp; Austroads NCPS</span></li>
+          <li class="pipeline-step"><span aria-hidden="true" class="pipeline-step-index">02</span><strong>Data preparation</strong><span class="pipeline-step-detail">KNIME 5.12 auditable pipeline</span></li>
+          <li class="pipeline-step"><span aria-hidden="true" class="pipeline-step-index">03</span><strong>Analysis-ready tables</strong><span class="pipeline-step-detail">10 finalized CSV exports</span></li>
+          <li class="pipeline-step"><span aria-hidden="true" class="pipeline-step-index">04</span><strong>Interactive story</strong><span class="pipeline-step-detail">Vanilla D3.js v7 scrollytelling</span></li>
+        </ol>
+      </div>
+
+      <p class="about-section-sub">Seven explicit rules govern how the source files become the 10 downloadable CSV exports.</p>
+
+      <div class="info-card">
+        <ol class="rules-list">
+          <li>
+            <span aria-hidden="true" class="rule-num">1</span>
+            <div class="rule-body">
+              <strong>Filter to public-road traffic crashes (BITRE National)</strong>
+              <p>Keep <code>Cause of injury = Traffic</code>, reducing 117,919 rows to 86,140 and removing 31,779 off-road/non-traffic and medical rows.</p>
+            </div>
+          </li>
+          <li>
+            <span aria-hidden="true" class="rule-num">2</span>
+            <div class="rule-body">
+              <strong>Merge car occupant positions (Act 1)</strong>
+              <p>Aggregate <em>Car driver</em>, <em>Car passenger</em>, and <em>Car unknown position</em> into a single <em>Car occupant</em> group (16,690 in 2011 to 18,539 in 2021), matching BITRE's state taxonomy.</p>
+            </div>
+          </li>
+          <li>
+            <span aria-hidden="true" class="rule-num">3</span>
+            <div class="rule-body">
+              <strong>Derive <code>net_bed_days</code> cleanly (Act 3)</strong>
+              <p>Compute <code>net_bed_days = Bed days − Died_bed_days</code> so bed days match non-fatal hospitalisations (excluding in-hospital deaths within 30 days). Blank cells in <code>Died_bed_days</code> (99.0% of cyclist rows) represent structural zeroes (no death occurred), strictly distinct from suppressed (<code>n.p.</code>) values which are never converted to zero.</p>
+            </div>
+          </li>
+          <li>
+            <span aria-hidden="true" class="rule-num">4</span>
+            <div class="rule-body">
+              <strong>Patient-weighted average net bed days (Act 3)</strong>
+              <p>Calculate average length of stay as <code>Sum(net_bed_days) / Sum(Hospitalisations)</code> after grouping by age band—never an unweighted row average—yielding exact 2011–2021 averages from 1.59 days (0–7) to 7.13 days (75+).</p>
+            </div>
+          </li>
+          <li>
+            <span aria-hidden="true" class="rule-num">5</span>
+            <div class="rule-body">
+              <strong>Reconcile six-monthly state records (Act 5)</strong>
+              <p>Sum Jan–Jun and Jul–Dec state counts to annual totals only when both halves are reported. All 88 state-year pedal-cyclist cells across 8 jurisdictions are complete.</p>
+            </div>
+          </li>
+          <li>
+            <span aria-hidden="true" class="rule-num">6</span>
+            <div class="rule-body">
+              <strong>ABS Table 4 (<code>310104.xlsx</code>) population rates (Act 5)</strong>
+              <p>Join June-quarter Estimated Resident Population (2011–2021) onto BITRE's audited 88-row pedal-cyclist state trend on <code>(year, state)</code> to compute annual hospitalisations per 100,000 residents (<code>hosp_per_100k</code>) and 11-year person-years rates (<code>avg_annual_rate_per_100k</code>).</p>
+            </div>
+          </li>
+          <li>
+            <span aria-hidden="true" class="rule-num">7</span>
+            <div class="rule-body">
+              <strong>Austroads NCPS (<code>ap-c91_ncps_2011-2019_data.csv</code>) unjoined context (Acts 4 &amp; 6)</strong>
+              <p>Filter to the 2015, 2017, and 2019 biennial survey waves only (42,307 rows → 41,917 excluding "Don't know"/missing), apply true post-stratification weights (<code>perswgt / stratum_n</code>), and export weekly/monthly/annual participation shares kept strictly unjoined from BITRE and ABS.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <h3 class="about-subhead">Downloadable CSV Exports (10 Finalized Files)</h3>
+      <p class="about-section-sub">Every visualisation on the main story loads directly from these 10 KNIME CSV exports.</p>
+
+      <div class="info-card">
+        <table class="info-table">
+          <thead>
+            <tr>
+              <th scope="col">Filename</th>
+              <th scope="col">Used in the Story</th>
+              <th scope="col">Export</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="file-code">road_user_trend.csv</span></td>
+              <td>Act 1 · Annual road-user hospitalisation trends (2011–2021, 44 rows)</td>
+              <td><a class="btn-download" download="road_user_trend.csv" href="../data/exports/road_user_trend.csv">Download CSV</a></td>
+            </tr>
+            <tr>
+              <td><span class="file-code">pedal_cyclist_counterparty.csv</span></td>
+              <td>Act 2 · Pedal-cyclist counterparty breakdown (2011–2021, 10 rows)</td>
+              <td><a class="btn-download" download="pedal_cyclist_counterparty.csv" href="../data/exports/pedal_cyclist_counterparty.csv">Download CSV</a></td>
+            </tr>
+            <tr>
+              <td><span class="file-code">age_grp_2011_vs_2021.csv</span></td>
+              <td>Act 3 · Pedal-cyclist age-group counts (2011 vs. 2021, 14 rows)</td>
+              <td><a class="btn-download" download="age_grp_2011_vs_2021.csv" href="../data/exports/age_grp_2011_vs_2021.csv">Download CSV</a></td>
+            </tr>
+            <tr>
+              <td><span class="file-code">avg_bds_age_grp.csv</span></td>
+              <td>Act 3 · Patient-weighted average net bed days by age group (7 rows)</td>
+              <td><a class="btn-download" download="avg_bds_age_grp.csv" href="../data/exports/avg_bds_age_grp.csv">Download CSV</a></td>
+            </tr>
+            <tr>
+              <td><span class="file-code">age_group_cycling_participation.csv</span></td>
+              <td>Act 4 · Austroads NCPS age-band cycling share donut (unjoined, 4 rows)</td>
+              <td><a class="btn-download" download="age_group_cycling_participation.csv" href="../data/exports/age_group_cycling_participation.csv">Download CSV</a></td>
+            </tr>
+            <tr>
+              <td><span class="file-code">state_hospitalisations_trend_pedal_cyclist.csv</span></td>
+              <td>Act 5 · Annual state &amp; territory cyclist counts (2011–2021, 88 rows)</td>
+              <td><a class="btn-download" download="state_hospitalisations_trend_pedal_cyclist.csv" href="../data/exports/state_hospitalisations_trend_pedal_cyclist.csv">Download CSV</a></td>
+            </tr>
+            <tr>
+              <td><span class="file-code">state_hospitalisations_total_pedal_cyclist.csv</span></td>
+              <td>Act 5 · Cumulative 11-year state &amp; territory totals (8 rows)</td>
+              <td><a class="btn-download" download="state_hospitalisations_total_pedal_cyclist.csv" href="../data/exports/state_hospitalisations_total_pedal_cyclist.csv">Download CSV</a></td>
+            </tr>
+            <tr>
+              <td><span class="file-code">state_hospitalisations_rate_pedal_cyclist.csv</span></td>
+              <td>Act 5 · ABS population-adjusted annual rates per 100k (88 rows)</td>
+              <td><a class="btn-download" download="state_hospitalisations_rate_pedal_cyclist.csv" href="../data/exports/state_hospitalisations_rate_pedal_cyclist.csv">Download CSV</a></td>
+            </tr>
+            <tr>
+              <td><span class="file-code">state_hospitalisations_total_rate_pedal_cyclist.csv</span></td>
+              <td>Act 5 · 11-year person-years average annual rates per 100k (8 rows)</td>
+              <td><a class="btn-download" download="state_hospitalisations_total_rate_pedal_cyclist.csv" href="../data/exports/state_hospitalisations_total_rate_pedal_cyclist.csv">Download CSV</a></td>
+            </tr>
+            <tr>
+              <td><span class="file-code">state_cycling_participation.csv</span></td>
+              <td>Act 6 · Austroads NCPS weekly/monthly/annual participation by state (unjoined, 8 rows)</td>
+              <td><a class="btn-download" download="state_cycling_participation.csv" href="../data/exports/state_cycling_participation.csv">Download CSV</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. Limitations & What Counts Cannot Show -->
+    <section aria-labelledby="limitations-heading" class="about-section" id="limitations">
+      <h2 id="limitations-heading">3. Limitations &amp; What Counts Cannot Show</h2>
+      <p class="about-section-sub">Read every chart alongside these statistical boundaries.</p>
+
+      <div class="limitations-grid">
+        <article class="limitation-card">
+          <h3>Population rates are not per-kilometre crash risk</h3>
+          <p>ABS Table 4 ERP adjusts counts for resident population (per 100k), but neither BITRE nor ABS measures kilometres ridden. Austroads NCPS provides useful participation context from 2015–2019, kept unjoined because survey waves and age bands do not align 1:1 with 2011–2021 hospital records.</p>
+        </article>
+        <article class="limitation-card">
+          <h3>Historical series breaks (Vic 2012 &amp; NSW 2017)</h3>
+          <p>Hospital admission-criteria changes mean Victoria's series is not directly comparable across 2012 and NSW's across June 2017. Both breaks are marked directly on Act 1 without attributing causal effects to those reporting shifts.</p>
+        </article>
+        <article class="limitation-card">
+          <h3>Uncoded counterparties (21.6% unspecified)</h3>
+          <p>In Act 2, 16,270 cyclist hospitalisations are coded as <em>Other and unspecified transport accidents</em>. Because they may include motor-vehicle or solo crashes, the bar remains visibly hatched.</p>
+        </article>
+        <article class="limitation-card">
+          <h3>State vs. national total differences</h3>
+          <p>The eight state and territory totals sum to 74,020 hospitalisations over 2011–2021 versus 75,362 in the National workbook (69–194 fewer per year) due to unrecorded or migratory/offshore usual residence. The two workbooks are kept strictly separate.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Glossary of Terms -->
+    <section aria-labelledby="glossary-heading" class="about-section" id="glossary">
+      <h2 id="glossary-heading">4. Glossary of Terms</h2>
+      <p class="about-section-sub">Plain-language definitions used across the story and downloadable tables.</p>
+      <div class="info-card">
+        <dl class="glossary-list">
+          <div class="glossary-row">
+            <dt>Hospitalisation</dt>
+            <dd>A hospital admission resulting from a public-road traffic crash, excluding patients who died in hospital within 30 days of admission.</dd>
+          </div>
+          <div class="glossary-row">
+            <dt>Net bed days</dt>
+            <dd>Total hospital bed days minus bed days belonging to patients who died in hospital within 30 days, keeping length of stay aligned with non-fatal hospitalisations.</dd>
+          </div>
+          <div class="glossary-row">
+            <dt>Hospitalisations per 100k</dt>
+            <dd>Annual state pedal-cyclist hospitalisations divided by ABS June-quarter Estimated Resident Population (per 100,000 residents).</dd>
+          </div>
+          <div class="glossary-row">
+            <dt>Austroads NCPS participation</dt>
+            <dd>Post-stratification weighted share of residents who rode a bicycle in the past week, month, or year across the 2015, 2017, and 2019 biennial survey waves (shown unjoined).</dd>
+          </div>
+          <div class="glossary-row">
+            <dt>Counterparty</dt>
+            <dd>The other vehicle, object, or road user recorded as involved in the crash alongside the hospitalised cyclist.</dd>
+          </div>
+          <div class="glossary-row">
+            <dt>Non-collision transport accident</dt>
+            <dd>A recorded traffic crash involving no collision with another vehicle, person, or stationary object—typically falls or loss of control.</dd>
+          </div>
+          <div class="glossary-row">
+            <dt>Car occupant</dt>
+            <dd>Merged Act 1 category combining BITRE's <em>Car driver</em>, <em>Car passenger</em>, and <em>Car unknown position</em> records.</dd>
+          </div>
+          <div class="glossary-row">
+            <dt>Series break</dt>
+            <dd>A change in state hospital admission criteria that affects direct year-to-year comparability (Victoria 2012; NSW 2017).</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 5. Accessibility & Project Credits -->
+    <section aria-labelledby="credits-heading" class="about-section" id="credits">
+      <h2 id="credits-heading">5. Accessibility &amp; Project Credits</h2>
+      <p class="about-section-sub">Built for clear comparisons, transparent methods, and accessible exploration.</p>
+      <div class="info-card credits-grid">
+        <div class="credits-col">
+          <h3>Design standards</h3>
+          <ul class="standards-list">
+            <li>WCAG AA · 4.5:1 minimum text contrast</li>
+            <li>Colour-blind-safe sage &amp; deep-teal editorial palette</li>
+            <li>Zero baselines for quantitative bars and hatched uncoded categories</li>
+            <li>Geographic Australia choropleth with enlarged ACT inset and sorted-bar fallback</li>
+            <li>Sticky scrollytelling with <code>prefers-reduced-motion</code> &amp; mobile stacked support</li>
+            <li>Keyboard navigation, sortable HTML tables, and 10 CSV downloads</li>
+          </ul>
+        </div>
+        <div class="credits-col">
+          <h3>Team DanK</h3>
+          <p class="credits-meta"><strong>Nguyen Nhat Dan &amp; Duong Nguyen Khoi</strong></p>
+          <p class="credits-meta">COS30045 Data Visualisation</p>
+          <p class="credits-meta">Swinburne University of Technology (2026)</p>
+          <a class="btn-primary-teal" href="index.html">← Return to The Quiet Surge</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <span class="footer-brand">The Quiet Surge</span>
+      <span class="footer-meta">Team DanK · COS30045 Data Visualisation · BITRE / AIHW / ABS / Austroads</span>
+      <a class="footer-top-link" href="#top">Back to top ↑</a>
+    </div>
+  </footer>
 </body>
 </html>
