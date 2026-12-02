@@ -3412,6 +3412,201 @@ table th,
   color: var(--accent-dark);
 }
 
+.apa-references li:target {
+  background-color: var(--accent-soft);
+  border-radius: 6px;
+  padding-top: 0.35rem;
+  padding-bottom: 0.35rem;
+  padding-right: 0.55rem;
+  color: var(--text-primary);
+  scroll-margin-top: 90px;
+}
+
+.cite-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(15, 118, 110, 0.38);
+  text-underline-offset: 2px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.cite-link:hover,
+.cite-link:focus-visible {
+  color: var(--accent-dark);
+  text-decoration-color: var(--accent);
+}
+
+/* Interactive Pre-Ride Readiness Self-Check Card */
+.ride-checklist-card {
+  margin: 1.35rem 0 1.85rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 1.25rem 1.35rem 1.15rem;
+}
+
+.ride-checklist-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.ride-checklist-kicker {
+  margin: 0 0 0.2rem !important;
+  font-size: 0.72rem !important;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent) !important;
+}
+
+.ride-checklist-hint {
+  margin: 0 !important;
+  font-size: 0.86rem !important;
+  color: var(--text-secondary) !important;
+}
+
+.ride-checklist-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.26rem 0.72rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-dark);
+  background-color: var(--accent-soft);
+  border: 1px solid #C2E1DA;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.ride-checklist-badge.is-complete {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
+.ride-checklist-bar-track {
+  margin: 0.8rem 0 0.95rem;
+  height: 5px;
+  width: 100%;
+  background-color: #E3ECE8;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.ride-checklist-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent) 0%, #14B8A6 100%);
+  border-radius: var(--radius-pill);
+  transition: width 0.28s ease;
+}
+
+.ride-checklist-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.ride-check-row {
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background-color: #FAFDFB;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.ride-check-row:hover {
+  border-color: #B7D6CE;
+}
+
+.ride-check-row.is-checked {
+  background-color: #EDF7F4;
+  border-color: #8FC6BA;
+}
+
+.ride-check-label {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 0.85rem;
+  align-items: start;
+  padding: 0.85rem 1rem;
+  cursor: pointer;
+  position: relative;
+}
+
+.ride-check-input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+}
+
+.ride-check-box {
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  border-radius: 6px;
+  border: 2px solid #9EB6AE;
+  background-color: var(--surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.ride-check-box::after {
+  content: '';
+  width: 6px;
+  height: 10px;
+  border: solid #FFFFFF;
+  border-width: 0 2.2px 2.2px 0;
+  transform: rotate(45deg) scale(0);
+  margin-top: -2px;
+  transition: transform 0.16s ease;
+}
+
+.ride-check-input:checked + .ride-check-box {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+.ride-check-input:checked + .ride-check-box::after {
+  transform: rotate(45deg) scale(1);
+}
+
+.ride-check-input:focus-visible + .ride-check-box {
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.28);
+  border-color: var(--accent);
+}
+
+.ride-check-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.ride-check-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.38;
+}
+
+.ride-check-evidence {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
 .closing-cta-action {
   margin-top: 2.25rem;
   text-align: center;
