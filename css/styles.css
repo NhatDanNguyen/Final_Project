@@ -1,8 +1,4 @@
-/* ==========================================================================
-   The Quiet Surge — Unified Editorial Stylesheet (index.html & about.html)
-   Palette: Deep Slate-Teal (#13262F), Accent Teal (#0F766E), Sage Canvas (#F4F7F5)
-   Typography: Source Serif 4 (display/headings) & Inter (body/UI/data)
-   ========================================================================== */
+
 
 :root {
   --header-bg: #13262F;
@@ -81,7 +77,7 @@ a:hover {
   outline-offset: 2px;
 }
 
-/* Skip link for keyboard accessibility */
+
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -99,7 +95,7 @@ a:hover {
   left: 0;
 }
 
-/* Tabular numbers utility */
+
 .num,
 table td,
 table th,
@@ -112,9 +108,7 @@ table th,
   font-variant-numeric: tabular-nums;
 }
 
-/* ==========================================================================
-   Top Navigation Header (#13262F)
-   ========================================================================== */
+
 
 .site-header {
   background-color: var(--header-bg);
@@ -185,14 +179,12 @@ table th,
   flex-shrink: 0;
 }
 
-/* ==========================================================================
-   Hero Banner (index.html)
-   ========================================================================== */
+
 
 .hero {
   position: relative;
   overflow: hidden;
-  /* Fill the first screen below the sticky header */
+  
   min-height: calc(100vh - var(--header-h, 66px));
   min-height: calc(100svh - var(--header-h, 66px));
   display: flex;
@@ -286,9 +278,7 @@ table th,
   height: auto;
 }
 
-/* ==========================================================================
-   Editorial Story Sections (index.html)
-   ========================================================================== */
+
 
 .story-main {
   max-width: var(--max-page);
@@ -352,7 +342,7 @@ table th,
   white-space: nowrap;
 }
 
-/* Alternating 2-Column Sections (Section 1 & Section 2) */
+
 .split-layout {
   display: grid;
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr);
@@ -364,7 +354,7 @@ table th,
   grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.92fr);
 }
 
-/* Centered Prose + Full-Width Chart Sections (Section 3, Section 4, Closing) */
+
 .centered-prose {
   max-width: var(--max-prose);
   margin: 0 auto 2rem;
@@ -375,9 +365,7 @@ table th,
   margin: 2rem auto 0;
 }
 
-/* ==========================================================================
-   Chart Card Chrome (Shared across Sections 1–4)
-   ========================================================================== */
+
 
 .chart-card {
   margin: 0;
@@ -420,7 +408,7 @@ table th,
   margin: 0;
 }
 
-/* Controls bar */
+
 .chart-controls {
   display: flex;
   align-items: center;
@@ -438,7 +426,7 @@ table th,
   flex-wrap: wrap;
 }
 
-/* Segmented toggle buttons */
+
 .segmented-toggle {
   display: inline-flex;
   background-color: #EEF3F1;
@@ -504,7 +492,7 @@ table th,
   color: var(--accent-dark);
 }
 
-/* Chart Legend Strip */
+
 .chart-legend {
   display: flex;
   flex-wrap: wrap;
@@ -553,7 +541,7 @@ table th,
   flex-shrink: 0;
 }
 
-/* Chart Container & SVG */
+
 .chart-status {
   font-size: 0.88rem;
   color: var(--text-secondary);
@@ -626,9 +614,7 @@ table th,
   fill: var(--text-primary);
 }
 
-/* ==========================================================================
-   Section 3 Unified 2-Panel Grid
-   ========================================================================== */
+
 
 .s3-panels {
   display: grid;
@@ -658,9 +644,7 @@ table th,
   color: var(--text-secondary);
 }
 
-/* ==========================================================================
-   Section 4 — State-by-State View (Tile Maps, Dual Maps, Timelapse & Table)
-   ========================================================================== */
+
 
 .s4-reset-btn {
   appearance: none;
@@ -693,7 +677,7 @@ table th,
   grid-template-columns: minmax(0, 1fr);
 }
 
-/* Recessed map & chart wells (#F4F7F5 on #FFFFFF card) */
+
 .s4-map-well {
   background-color: var(--page-bg);
   border: 1px solid var(--border-subtle);
@@ -740,7 +724,7 @@ table th,
   padding: 0.14rem 0.85rem;
 }
 
-/* Dual-map side-by-side layout (>= 760px: 2 columns, < 760px: stacked) */
+
 .s4-dual-map-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -763,7 +747,7 @@ table th,
   line-height: 1.1;
 }
 
-/* Tile SVG typography & interaction */
+
 .s4-canvas-stage g.tile {
   cursor: pointer;
   transition: opacity 0.2s ease;
@@ -798,7 +782,7 @@ table th,
   font-weight: 500;
 }
 
-/* Reading guide side panel */
+
 .s4-reading-guide {
   background-color: var(--page-bg);
   border: 1px solid var(--border-subtle);
@@ -840,7 +824,7 @@ table th,
   line-height: 1.5;
 }
 
-/* Interactive 4-bin OWID-style Colour Legend */
+
 .s4-shared-legend {
   margin-top: 0.95rem;
   padding: 0.8rem 1rem;
@@ -956,7 +940,7 @@ table th,
   margin-top: 0.35rem;
 }
 
-/* Paired Bars legend key */
+
 .s4-paired-key {
   display: inline-flex;
   align-items: center;
@@ -990,7 +974,7 @@ table th,
   font-weight: 500;
 }
 
-/* Bottom Timeline & Timelapse Bar */
+
 .s4-timeline-row {
   display: flex;
   align-items: flex-start;
@@ -1074,7 +1058,7 @@ table th,
   color: #FFFFFF;
 }
 
-/* Section 4 OWID Table Toolbar & Sparkline Cells */
+
 .s4-table-toolbar {
   display: flex;
   align-items: center;
@@ -1212,9 +1196,7 @@ table th,
   }
 }
 
-/* ==========================================================================
-   Dual-Handle Year Range Slider (Sections 1 & 4)
-   ========================================================================== */
+
 
 .range-slider-block {
   margin-top: 1rem;
@@ -1324,9 +1306,7 @@ table th,
   margin-top: 0.15rem;
 }
 
-/* ==========================================================================
-   OWID-Inspired Sortable Data Table View
-   ========================================================================== */
+
 
 .table-stage {
   overflow-x: auto;
@@ -1435,7 +1415,7 @@ table th,
   font-weight: 600;
 }
 
-/* Card Footer Note */
+
 .chart-card-footer {
   margin-top: 0.9rem;
   padding-top: 0.75rem;
@@ -1453,9 +1433,7 @@ table th,
   margin: 0;
 }
 
-/* ==========================================================================
-   Shared Interactive Tooltip
-   ========================================================================== */
+
 
 .tooltip {
   position: fixed;
@@ -1489,9 +1467,7 @@ table th,
   color: #B4D3CC;
 }
 
-/* ==========================================================================
-   Bottom Warm Sand CTA Band (index.html)
-   ========================================================================== */
+
 
 .cta-band {
   background-color: var(--surface);
@@ -1525,9 +1501,7 @@ table th,
   box-shadow: 0 6px 18px rgba(13, 79, 74, 0.28);
 }
 
-/* ==========================================================================
-   Dark Footer (#13262F)
-   ========================================================================== */
+
 
 .site-footer {
   background-color: var(--header-bg);
@@ -1569,9 +1543,7 @@ table th,
   text-decoration: underline;
 }
 
-/* ==========================================================================
-   About the Data & Methods Page (about.html)
-   ========================================================================== */
+
 
 .about-main {
   max-width: var(--max-about);
@@ -1723,7 +1695,7 @@ table th,
   white-space: nowrap;
 }
 
-/* Callout box ("No cross-workbook joins") */
+
 .callout-teal {
   margin-top: 1.2rem;
   background-color: #EDF7F4;
@@ -1772,7 +1744,7 @@ table th,
   color: #FFFFFF;
 }
 
-/* 5 Numbered KNIME Rules */
+
 .rules-list {
   list-style: none;
   margin: 0;
@@ -1817,7 +1789,7 @@ table th,
   color: var(--text-secondary);
 }
 
-/* 2x2 Amber-Topped Limitations Cards */
+
 .limitations-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1848,7 +1820,7 @@ table th,
   line-height: 1.55;
 }
 
-/* Glossary */
+
 .glossary-list {
   margin: 0;
   padding: 0;
@@ -1878,7 +1850,7 @@ table th,
   color: var(--text-secondary);
 }
 
-/* Credits & Accessibility 2-Column Card */
+
 .credits-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1939,9 +1911,7 @@ table th,
   color: #FFFFFF;
 }
 
-/* ==========================================================================
-   Responsive Breakpoints (Mobile 360px -> Tablet -> Desktop 1440px)
-   ========================================================================== */
+
 
 @media (max-width: 980px) {
   .split-layout,
@@ -2035,10 +2005,7 @@ table th,
   }
 }
 
-/* ========================================================================
-   Team DanK — Issue #4/#5 additions: chapter page navigation
-   These additions preserve the editorial palette and v2 chart card styling.
-   ======================================================================== */
+
 .site-header-inner { max-width: 1440px; }
 .site-nav { flex-wrap: wrap; justify-content: flex-end; }
 .site-nav a { padding: .42rem .78rem; white-space: nowrap; }
@@ -2067,7 +2034,7 @@ table th,
  .act-page .story-main { padding-top: 1.4rem; }
 }
 
-/* Issue #6: simple data-processing diagram, using shared editorial theme */
+
 .pipeline-card { padding: 1rem 1.25rem; margin: 1.2rem 0; }
 .pipeline-steps { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: .75rem 0; }
 .pipeline-steps [role="listitem"] { background: var(--accent-soft); color: var(--accent-dark); border: 1px solid #B7DFD8; border-radius: 8px; padding: .55rem .75rem; font-size: .85rem; font-weight: 600; }
@@ -2075,13 +2042,9 @@ table th,
 @media (max-width: 560px) { .pipeline-steps > span { flex-basis: 100%; text-align: center; transform: rotate(90deg); } }
 
 
-/* ==========================================================================
-   Team DanK layout repair — Acts #8–#11 and About #6 / shared CSS #5
-   Keeps v2's sage/deep-teal design while aligning the standalone Act heroes
-   and making the KNIME workflow an actual responsive four-stage diagram.
-   ========================================================================== */
 
-/* Consistent Act introduction, aligned to the same 1200px story grid. */
+
+
 .act-page .act-page-hero {
   width: 100%;
   margin: 0;
@@ -2156,7 +2119,7 @@ table th,
 .act-page .story-main { padding-top: 1rem; }
 .act-page .story-section:first-child { padding-top: clamp(1.3rem, 2.5vw, 2rem); }
 
-/* Responsive, legible KNIME data pipeline. */
+
 .about-main .pipeline-card {
   padding: clamp(1.2rem, 2.4vw, 1.7rem);
   margin: 1.2rem 0 1.35rem;
@@ -2288,9 +2251,7 @@ table th,
 }
 
 
-/* ==========================================================================
-   Sticky Scrollytelling ("Martini Glass") + ABS/Austroads Context Strips
-   ========================================================================== */
+
 
 .site-header--static {
   position: static;
@@ -2307,7 +2268,7 @@ table th,
   scroll-margin-top: 0;
 }
 
-/* Vertically center the sticky chart stage directly in the middle of the viewport */
+
 .scrolly-graphic {
   position: sticky;
   top: 0;
@@ -2338,7 +2299,7 @@ table th,
   line-height: 1.15;
 }
 
-/* Compact chart card geometry so every Act (incl. Austroads strips) fits 1366x768 */
+
 .scrolly-graphic .chart-card {
   padding: 0.85rem 1.15rem 0.75rem;
   display: flex;
@@ -2400,7 +2361,7 @@ table th,
   font-size: 0.73rem;
 }
 
-/* Viewport-safe SVG height budgets for 1366x768 and 1440x900 */
+
 .scrolly-stage--s1 svg {
   max-height: clamp(230px, 42vh, 360px);
 }
@@ -2587,7 +2548,7 @@ table th,
   }
 }
 
-/* Guided-step control lock (prevents manual clicks fighting scroll state) */
+
 .scrolly-graphic.is-guided .chart-controls,
 .scrolly-graphic.is-guided .range-slider-block,
 .scrolly-graphic.is-guided .context-strip-controls,
@@ -2597,7 +2558,7 @@ table th,
   pointer-events: none;
 }
 
-/* Floating Pudding-style narrative step cards with unhurried spacing (one card per viewport) */
+
 .scrolly-steps {
   position: relative;
   z-index: 2;
@@ -2616,8 +2577,7 @@ table th,
   padding-top: 22vh;
 }
 
-/* Unobstructed explore runway: lets the last card clear the top of the screen
-   completely before the centered sticky chart unlocks for full interaction */
+
 .step--explore {
   min-height: 110vh;
   padding: 0;
@@ -2625,8 +2585,7 @@ table th,
 
 .step-card {
   max-width: 340px;
-  /* Shift into the outer sage gutter (up to 240px on wide screens), always
-     clamped cleanly inside the left viewport edge even with classic scrollbars */
+  
   margin-left: calc(-1 * min(240px, max(0px, (100vw - 1200px) / 2)));
   background: rgba(255, 255, 255, 0.96);
   border: 1px solid #d8e2de;
@@ -2724,9 +2683,7 @@ table th,
   margin-bottom: 0.45rem;
 }
 
-/* ==========================================================================
-   Unjoined Austroads NCPS Bottom Context Strips (Acts 3 & 4)
-   ========================================================================== */
+
 
 .context-strip {
   margin-top: 0.25rem;
@@ -2845,7 +2802,7 @@ table th,
   color: var(--text-secondary);
 }
 
-/* Separated Austroads context line inside Act 4 tooltip */
+
 .tooltip .tip-context {
   margin-top: 0.35rem;
   padding-top: 0.32rem;
@@ -2855,9 +2812,7 @@ table th,
   color: #FDE68A;
 }
 
-/* ==========================================================================
-   Responsive Stacked Scrollytelling (< 960px) & Reduced Motion
-   ========================================================================== */
+
 
 @media (max-width: 960px) {
   .scrolly-section {
@@ -2934,10 +2889,7 @@ table th,
 }
 
 
-/* ==========================================================================
-   Section 4 — Geographic Australia Choropleth + Enlarged ACT Inset
-   + 5-Step Connected OWID-Style Colourbar Legend
-   ========================================================================== */
+
 
 .s4-geo-map {
   display: block;
@@ -3007,7 +2959,7 @@ table th,
   font-size: 13.5px;
 }
 
-/* Connected OWID-style colourbar legend (seamless segments + top threshold ticks) */
+
 .s4-owid-legend {
   width: 100%;
   display: flex;
@@ -3130,10 +3082,7 @@ table th,
   opacity: 0.3;
 }
 
-/* ==========================================================================
-   Opening Scroll-Scrubbed Hook (#intro-hook)
-   Dark Slate-Teal Canvas (#13262F) -> Smooth Transition into Act 1 (#F4F7F5)
-   ========================================================================== */
+
 
 .hook-scrolly {
   position: relative;
@@ -3226,7 +3175,7 @@ table th,
   will-change: transform;
 }
 
-/* Initial clean dark beat before Card 1 emerges from the bottom */
+
 .hook-steps {
   position: relative;
   z-index: 2;
@@ -3351,9 +3300,7 @@ table th,
   }
 }
 
-/* ==========================================================================
-   Closing Call-to-Action & APA 7 References
-   ========================================================================== */
+
 
 .closing-cta .closing-subhead {
   font-family: var(--font-serif);
@@ -3436,7 +3383,7 @@ table th,
   text-decoration-color: var(--accent);
 }
 
-/* Interactive Pre-Ride Readiness Self-Check Card */
+
 .ride-checklist-card {
   margin: 1.35rem 0 1.85rem;
   background-color: var(--surface);

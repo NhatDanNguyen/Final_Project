@@ -271,3 +271,10 @@
  .bd-member-photo img {object-position:center 38%;}
  .bd-why-quote {font-size:1.8rem;}
 }
+
+.bd-figure-panel[data-bd-panel="3"] { padding: 1rem 1.35rem }
+.bd-figure-panel[data-bd-panel="3"] .bd-figure-overline { margin-bottom: .65rem }
+.bd-figure-panel[data-bd-panel="3"] .bd-act-mosaic { gap: .4rem }
+.bd-figure-panel[data-bd-panel="3"] .bd-act-mosaic > div { min-height: 65px; padding: .48rem .65rem }
+.bd-figure-panel[data-bd-panel="3"] .bd-act-mosaic strong { font-size: .72rem; margin: .12rem 0 }
+.bd-figure-panel[data-bd-panel="3"] .bd-act-mosaic small { font-size: .62rem }

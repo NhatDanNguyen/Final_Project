@@ -1,883 +1,777 @@
 <!DOCTYPE html>
+
 <html id="top" lang="en-AU">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Quiet Surge — Australian Cycling Hospitalisations (2011–2021)</title>
-  <meta name="description" content="Why pedal cyclists became Australia's fastest-growing road trauma burden (2011–2021): BITRE/AIHW hospitalisations, ABS population rates, and Austroads cycling participation context.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600;1,8..60,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/styles.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
-  <script type="module" src="../js/intro-hook.js"></script>
-  <script type="module" src="../js/section1.js"></script>
-  <script type="module" src="../js/section2.js"></script>
-  <script type="module" src="../js/section3.js"></script>
-  <script type="module" src="../js/section4.js"></script>
-  <script type="module" src="../js/section5.js"></script>
-  <script type="module" src="../js/section6.js"></script>
-  <script type="module" src="../js/closing-checklist.js"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>The Quiet Surge | Six Chapters on Australian Cycling Injuries</title>
+<meta content="Why pedal cyclists became Australia's fastest-growing road trauma burden (2011-2021): BITRE/AIHW hospitalisations, ABS population rates, and Austroads cycling participation context." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600;1,8..60,700&amp;display=swap" rel="stylesheet"/>
+<link href="../css/styles.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="../js/intro-hook.js" type="module"></script>
+<script src="../js/section1.js" type="module"></script>
+<script src="../js/section2.js" type="module"></script>
+<script src="../js/section3.js" type="module"></script>
+<script src="../js/section4.js" type="module"></script>
+<script src="../js/section5.js" type="module"></script>
+<script src="../js/section6.js" type="module"></script>
+<script src="../js/closing-checklist.js" type="module"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-
-  <header class="site-header site-header--static">
-    <div class="site-header-inner">
-      <a class="site-brand" href="index.html">COS30045 · Data Visualisation</a>
-      <nav aria-label="Primary navigation" class="site-nav">
-        <a href="#act-1">1. Outlier</a>
-        <a href="#act-2">2. Myth</a>
-        <a href="#act-3">3. Ageing Riders</a>
-        <a href="#act-4">4. Rider Ages</a>
-        <a href="#act-5">5. Map</a>
-        <a href="#act-6">6. Participation</a>
-        <a aria-current="page" href="index.html">Home</a>
-        <a href="about.html">About the data</a>
-      </nav>
-    </div>
-  </header>
-
-  <section aria-labelledby="hero-heading" class="hero">
-    <div class="hero-inner">
-      <div class="hero-copy">
-        <p class="hero-eyebrow">AUSTRALIA / ROAD SAFETY / CYCLING</p>
-        <h1 class="hero-title" id="hero-heading">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header site-header--static">
+<div class="site-header-inner">
+<a class="site-brand" href="index.html">COS30045 · Data Visualisation</a>
+<nav aria-label="Primary navigation" class="site-nav">
+<a href="#act-1">1. Outlier</a>
+<a href="#act-2">2. Myth</a>
+<a href="#act-3">3. Ageing Riders</a>
+<a href="#act-4">4. Rider Ages</a>
+<a href="#act-5">5. Map</a>
+<a href="#act-6">6. Participation</a>
+<a aria-current="page" href="index.html">Home</a>
+<a href="about.html">About</a>
+</nav>
+</div>
+</header>
+<section aria-labelledby="hero-heading" class="hero">
+<div class="hero-inner">
+<div class="hero-copy">
+<p class="hero-eyebrow">AUSTRALIA / ROAD SAFETY / CYCLING</p>
+<h1 class="hero-title" id="hero-heading">
           The Quiet
           <span class="hero-surge">Surge</span>
-        </h1>
-        <p class="hero-subheading">Why pedal cyclists became Australia’s fastest-growing road trauma burden (2011–2021)</p>
-        <p class="hero-lead">What BITRE hospital records, ABS population rates, and Austroads cycling participation surveys reveal—and what gets lost when we only look at crashes with cars.</p>
-      </div>
-      <div class="hero-visual">
-        <img alt="Stylised silhouette of a cyclist riding a bicycle" height="292" src="../images/cyclist-hero.svg" width="360">
-      </div>
-    </div>
-  </section>
-
-  <!-- ======================================================================
-       OPENING HOOK — CONTINUOUS SCROLL-SCRUBBED EDITORIAL INTRO
-       ====================================================================== -->
-  <section aria-label="Story introduction" class="hook-scrolly" id="intro-hook">
-    <div class="hook-stage">
-      <div class="hook-scene-wrap">
-        <svg aria-label="Two-lane road with two cars approaching from opposite ends and colliding at the center" class="hook-scene" id="hook-scene" role="img" viewBox="0 0 960 320">
-          <defs>
-            <radialGradient id="hook-stage-vignette" cx="50%" cy="50%" r="54%">
-              <stop offset="0%" stop-color="#1A3542" stop-opacity="0.72"/>
-              <stop offset="100%" stop-color="#13262F" stop-opacity="0"/>
-            </radialGradient>
-
-            <linearGradient id="hook-headlight-right" x1="0%" y1="50%" x2="100%" y2="50%">
-              <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.54"/>
-              <stop offset="55%" stop-color="#FDE68A" stop-opacity="0.18"/>
-              <stop offset="100%" stop-color="#FDE68A" stop-opacity="0"/>
-            </linearGradient>
-
-            <linearGradient id="hook-headlight-left" x1="100%" y1="50%" x2="0%" y2="50%">
-              <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.54"/>
-              <stop offset="55%" stop-color="#FDE68A" stop-opacity="0.18"/>
-              <stop offset="100%" stop-color="#FDE68A" stop-opacity="0"/>
-            </linearGradient>
-
-            <radialGradient id="hook-flash-red" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#EF4444" stop-opacity="0.64"/>
-              <stop offset="48%" stop-color="#EF4444" stop-opacity="0.18"/>
-              <stop offset="100%" stop-color="#EF4444" stop-opacity="0"/>
-            </radialGradient>
-
-            <radialGradient id="hook-flash-blue" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.6"/>
-              <stop offset="48%" stop-color="#38BDF8" stop-opacity="0.16"/>
-              <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-
-          <!-- Subtle atmospheric canvas spotlight (fades in with road) -->
-          <rect fill="url(#hook-stage-vignette)" height="320" id="hook-spotlight" opacity="0" width="960" x="0" y="0"/>
-
-          <!-- Main two-lane roadway (fades in as Card 1 emerges; no bike lane) -->
-          <g id="hook-road-group" opacity="0">
-            <rect fill="#1C3440" height="148" rx="2" width="960" x="0" y="86"/>
-            <line stroke="rgba(244, 247, 245, 0.24)" stroke-width="2" x1="0" x2="960" y1="88" y2="88"/>
-            <line stroke="rgba(244, 247, 245, 0.24)" stroke-width="2" x1="0" x2="960" y1="232" y2="232"/>
-            <line stroke="rgba(244, 247, 245, 0.08)" stroke-width="1" x1="0" x2="960" y1="122" y2="122"/>
-            <line stroke="rgba(244, 247, 245, 0.08)" stroke-width="1" x1="0" x2="960" y1="198" y2="198"/>
-            <line stroke="rgba(244, 247, 245, 0.3)" stroke-dasharray="22 18" stroke-linecap="round" stroke-width="2.5" x1="16" x2="944" y1="160" y2="160"/>
-          </g>
-
-          <!-- Subtle red/blue emergency glow at collision center -->
-          <g id="flash-glow" opacity="0">
-            <circle cx="446" cy="160" fill="url(#hook-flash-red)" id="flash-red" r="142"/>
-            <circle cx="514" cy="160" fill="url(#hook-flash-blue)" id="flash-blue" r="142"/>
-          </g>
-
-          <!-- Two cars starting at opposite ends (fade in as Card 2 emerges, collide at 50% vh, stay crashed) -->
-          <g id="hook-cars-layer" opacity="0">
-            <!-- Left car (facing right toward center) -->
-            <g id="car-left" transform="translate(96, 160)">
-              <polygon class="hook-headlight" fill="url(#hook-headlight-right)" id="headlight-left" opacity="0.55" points="62,-18 195,-52 195,52 62,18"/>
-              <rect fill="rgba(8, 18, 24, 0.44)" height="60" rx="16" width="132" x="-64" y="-27"/>
-              <rect fill="#CBD5E1" height="54" rx="14" stroke="#94A3B8" stroke-width="1.5" width="128" x="-64" y="-27"/>
-              <rect fill="#334155" height="38" rx="9" width="66" x="-36" y="-19"/>
-              <rect fill="#94A3B8" height="32" rx="7" width="44" x="-26" y="-16"/>
-              <path d="M 16 -17 L 30 -14 L 30 14 L 16 17 Z" fill="#1E293B"/>
-              <path d="M -36 -15 L -26 -14 L -26 14 L -36 15 Z" fill="#1E293B"/>
-              <rect fill="#FDE68A" height="8" rx="2" width="4" x="60" y="-21"/>
-              <rect fill="#FDE68A" height="8" rx="2" width="4" x="60" y="13"/>
-              <rect fill="#EF4444" height="8" opacity="0.72" rx="2" width="3.5" x="-64" y="-20"/>
-              <rect fill="#EF4444" height="8" opacity="0.72" rx="2" width="3.5" x="-64" y="12"/>
-            </g>
-
-            <!-- Right car (facing left toward center) -->
-            <g id="car-right" transform="translate(864, 160)">
-              <polygon class="hook-headlight" fill="url(#hook-headlight-left)" id="headlight-right" opacity="0.55" points="-62,-18 -195,-52 -195,52 -62,18"/>
-              <rect fill="rgba(8, 18, 24, 0.44)" height="60" rx="16" width="132" x="-68" y="-27"/>
-              <rect fill="#94A3B8" height="54" rx="14" stroke="#CBD5E1" stroke-width="1.5" width="128" x="-64" y="-27"/>
-              <rect fill="#263544" height="38" rx="9" width="66" x="-30" y="-19"/>
-              <rect fill="#64748B" height="32" rx="7" width="44" x="-18" y="-16"/>
-              <path d="M -16 -17 L -30 -14 L -30 14 L -16 17 Z" fill="#1E293B"/>
-              <path d="M 36 -15 L 26 -14 L 26 14 L 36 15 Z" fill="#1E293B"/>
-              <rect fill="#FDE68A" height="8" rx="2" width="4" x="-64" y="-21"/>
-              <rect fill="#FDE68A" height="8" rx="2" width="4" x="-64" y="13"/>
-              <rect fill="#EF4444" height="8" opacity="0.72" rx="2" width="3.5" x="60.5" y="-20"/>
-              <rect fill="#EF4444" height="8" opacity="0.72" rx="2" width="3.5" x="60.5" y="12"/>
-            </g>
-          </g>
-
-          <!-- Restrained geometric impact shockwave & minimal shatter ticks -->
-          <g id="impact-fx" opacity="0" transform="translate(480, 160)">
-            <circle cx="0" cy="0" fill="none" id="impact-ring-outer" r="56" stroke="#D97706" stroke-width="2.2"/>
-            <circle cx="0" cy="0" fill="none" id="impact-ring-inner" r="34" stroke="#EF4444" stroke-width="2.4"/>
-            <circle cx="0" cy="0" fill="#FDE68A" id="impact-core" opacity="0.85" r="7"/>
-            <g id="impact-ticks" stroke-linecap="round">
-              <line stroke="#F4F7F5" stroke-width="1.8" x1="0" x2="0" y1="-16" y2="-30"/>
-              <line stroke="#FDE68A" stroke-width="1.6" x1="12" x2="22" y1="-14" y2="-26"/>
-              <line stroke="#D97706" stroke-width="1.8" x1="18" x2="32" y1="-7" y2="-13"/>
-              <line stroke="#F4F7F5" stroke-width="1.6" x1="18" x2="31" y1="8" y2="14"/>
-              <line stroke="#D97706" stroke-width="1.8" x1="11" x2="21" y1="15" y2="27"/>
-              <line stroke="#FDE68A" stroke-width="1.6" x1="0" x2="0" y1="16" y2="30"/>
-              <line stroke="#F4F7F5" stroke-width="1.8" x1="-11" x2="-21" y1="15" y2="27"/>
-              <line stroke="#D97706" stroke-width="1.6" x1="-18" x2="-31" y1="8" y2="14"/>
-              <line stroke="#FDE68A" stroke-width="1.8" x1="-18" x2="-32" y1="-7" y2="-13"/>
-              <line stroke="#F4F7F5" stroke-width="1.6" x1="-12" x2="-22" y1="-14" y2="-26"/>
-            </g>
-          </g>
-        </svg>
-      </div>
-
-      <a class="hook-skip-btn" href="#act-1" id="hook-skip-btn">Skip intro ↓</a>
-
-      <div aria-hidden="true" class="hook-progress-track">
-        <div class="hook-progress-bar" id="hook-progress-bar"></div>
-      </div>
-    </div>
-
-    <div class="hook-steps">
-      <div class="hook-step" data-hook-step="0" id="hook-step-0">
-        <div class="hook-card" id="hook-card-0">
-          <p class="hook-card-lead">Picture a road crash...</p>
-        </div>
-      </div>
-
-      <div class="hook-step" data-hook-step="1" id="hook-step-1">
-        <div class="hook-card" id="hook-card-1">
-          <p>You’re probably imagining two cars—crushed bumpers, flashing lights, shattered glass.</p>
-        </div>
-      </div>
-
-      <div class="hook-step" data-hook-step="2" id="hook-step-2">
-        <div class="hook-card" id="hook-card-2">
-          <p class="hook-card-lead">Fair enough. Most of us do.</p>
-        </div>
-      </div>
-
-      <div class="hook-step" data-hook-step="3" id="hook-step-3">
-        <div class="hook-card hook-card--reveal" id="hook-card-3">
-          <p>Yet we're overlooking a huge—and way more exposed—group sharing the exact same asphalt: <strong class="hook-accent">cyclists.</strong></p>
-        </div>
-      </div>
-
-      <div class="hook-step" data-hook-step="4" id="hook-step-4">
-        <div class="hook-card hook-card--reveal" id="hook-card-4">
-          <p class="hook-card-lead">Let’s look at what the data actually says about them.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-  <div aria-hidden="true" class="hook-fade-out"></div>
-
-  <main class="story-main" id="main-content">
-
-    <!-- ====================================================================
-         ACT 1 — THE OUTLIER & THE PANDEMIC PARADOX
-         ==================================================================== -->
-    <section aria-labelledby="s1-heading" class="story-section scrolly-section" id="act-1">
-      <div class="scrolly-graphic">
-        <div class="scrolly-header">
-          <p class="section-eyebrow">ACT 1 · THE OUTLIER &amp; THE PANDEMIC PARADOX</p>
-          <h2 class="section-heading" id="s1-heading">Every other road group slowed down. Cyclists went the opposite way.</h2>
-        </div>
-
-        <figure aria-labelledby="s1-card-title" class="chart-card">
-          <div class="chart-card-head">
-            <div class="chart-card-title-row">
-              <div>
-                <h3 class="chart-card-title" id="s1-card-title">Hospitalisations by road user</h3>
-                <p class="chart-card-subtitle" id="s1-subtitle">Percentage growth from 2011 baseline · Recorded traffic hospitalisation counts (2011–2021)</p>
-              </div>
-              <div class="chart-controls">
-                <div class="controls-left">
-                  <div aria-label="Section 1 view and metric" class="segmented-toggle" role="group">
-                    <button aria-pressed="true" id="s1-mode-pct" type="button">% Growth</button>
-                    <button aria-pressed="false" id="s1-mode-raw" type="button">Raw counts</button>
-                    <button aria-pressed="false" id="s1-view-table" type="button">Table</button>
-                  </div>
-                </div>
-                <div class="controls-right">
-                  <a aria-label="Download road-user trend CSV" class="btn-download btn-download--icon" download="road_user_trend.csv" href="../data/exports/road_user_trend.csv" title="Download CSV"><span aria-hidden="true">↓</span></a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div aria-label="Road-user legend" class="chart-legend" id="s1-legend"></div>
-          <p class="chart-status" id="s1-status" role="status">Loading chart…</p>
-          <div class="chart-stage scrolly-stage--s1" id="chart-act1-trend"></div>
-          <div class="table-stage" hidden id="s1-table"></div>
-
-          <div class="range-slider-block" id="s1-slider-block">
-            <div class="range-slider-header">
-              <span class="range-slider-label">Year range</span>
-              <span aria-live="polite" class="range-year-badge" id="s1-range-readout">2011 – 2021</span>
-            </div>
-            <div class="dual-range-wrap">
-              <div class="dual-range-track"></div>
-              <div class="dual-range-fill" id="s1-range-fill"></div>
-              <input aria-label="Section 1 start year" class="dual-range-input" id="s1-year-start" max="2021" min="2011" step="1" type="range" value="2011">
-              <input aria-label="Section 1 end year" class="dual-range-input" id="s1-year-end" max="2021" min="2011" step="1" type="range" value="2021">
-            </div>
-            <div aria-hidden="true" class="range-ticks">
-              <span>2011</span><span>2013</span><span>2015</span><span>2017</span><span>2019</span><span>2021</span>
-            </div>
-          </div>
-
-          <figcaption class="chart-card-footer">
-            <p>Source: BITRE/AIHW National Hospitalised Injury Workbook (Traffic). Recorded hospitalisation counts (demand, not crash risk). Reporting criteria changed in Vic (2012) and NSW (2017); <a href="about.html#limitations">method notes →</a></p>
-          </figcaption>
-        </figure>
-      </div>
-
-      <div class="scrolly-steps">
-        <div class="step" data-step="0">
-          <div class="step-card">
-            <div class="step-meta">
-              <span class="step-pill">1 / 3</span>
-              <span class="step-dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i></span>
-            </div>
-            <p>Between 2011 and 2021, Australian hospitals recorded <strong>75,362</strong> traffic admissions for pedal cyclists. Line all four major road-user groups up at the same 2011 starting point, and one line immediately breaks away from the pack.</p>
-          </div>
-        </div>
-
-        <div class="step" data-step="1">
-          <div class="step-card">
-            <div class="step-meta">
-              <span class="step-pill">2 / 3</span>
-              <span class="step-dots" aria-hidden="true"><i></i><i class="is-on"></i><i></i></span>
-            </div>
-            <p>Over that decade, pedestrian admissions fell <strong>15.3%</strong> and car occupants ticked up <strong>11.1%</strong>. <strong>Pedal cyclists surged +51.4%</strong>—climbing from <strong>5,391</strong> admissions in 2011 to <strong>8,163</strong> in 2021. <em>(Victoria in 2012 and NSW in 2017 changed how hospitals count admissions—marked by the dashed lines—so comparisons between years should be treated with caution.)</em></p>
-          </div>
-        </div>
-
-        <div class="step" data-step="2">
-          <div class="step-card">
-            <div class="step-meta">
-              <span class="step-pill">3 / 3</span>
-              <span class="step-dots" aria-hidden="true"><i></i><i></i><i class="is-on"></i></span>
-            </div>
-            <p>The strangest thing arrived in <strong>2020</strong>. When COVID-19 lockdowns emptied Australia’s roads, car-occupant (<strong>−10.3%</strong>) and pedestrian (<strong>−22.5%</strong>) hospitalisations dropped sharply. Cyclist admissions did the exact opposite—jumping <strong>+14.1%</strong> to a decade peak of <strong>8,332</strong>.</p>
-          </div>
-        </div>
-
-        <div class="step step--explore" data-step="explore" aria-hidden="true"></div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         ACT 2 — THE MYTH OF THE CAR COLLISION
-         ==================================================================== -->
-    <section aria-labelledby="s2-heading" class="story-section scrolly-section" id="act-2">
-      <div class="scrolly-graphic">
-        <div class="scrolly-header">
-          <p class="section-eyebrow">ACT 2 · THE MYTH OF THE CAR COLLISION</p>
-          <h2 class="section-heading" id="s2-heading">Most hospitalised cyclists didn’t hit a car.</h2>
-        </div>
-
-        <figure aria-labelledby="s2-card-title" class="chart-card">
-          <div class="chart-card-head">
-            <div class="chart-card-title-row">
-              <div>
-                <h3 class="chart-card-title" id="s2-card-title">What happened before hospital?</h3>
-                <p class="chart-card-subtitle" id="s2-subtitle">Recorded pedal-cyclist hospitalisation counts by counterparty · 2011–2021 combined (n = 75,362)</p>
-              </div>
-              <div class="chart-controls">
-                <div class="controls-left">
-                  <div aria-label="Section 2 view and metric" class="segmented-toggle" role="group">
-                    <button aria-pressed="true" id="s2-mode-counts" type="button">Counts</button>
-                    <button aria-pressed="false" id="s2-mode-shares" type="button">Shares (%)</button>
-                    <button aria-pressed="false" id="s2-view-table" type="button">Table</button>
-                  </div>
-                </div>
-                <div class="controls-right">
-                  <a aria-label="Download counterparty CSV" class="btn-download btn-download--icon" download="pedal_cyclist_counterparty.csv" href="../data/exports/pedal_cyclist_counterparty.csv" title="Download CSV"><span aria-hidden="true">↓</span></a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div aria-label="Counterparty legend" class="chart-legend" id="s2-legend">
-            <span class="legend-item" data-role="nonCollision"><span class="legend-swatch" style="background:#0F766E;height:10px;"></span>Non-collision (solo falls)</span>
-            <span class="legend-item" data-role="carCollision"><span class="legend-swatch" style="background:#334E68;height:10px;"></span>Car, pick-up truck or van</span>
-            <span class="legend-item" data-role="unspecified"><span class="legend-hatch"></span>Other &amp; unspecified (uncoded)</span>
-            <span class="legend-item" data-role="other"><span class="legend-swatch" style="background:#9FB3C8;height:10px;"></span>Other specified counterparties</span>
-          </div>
-
-          <p class="chart-status" id="s2-status" role="status">Loading chart…</p>
-          <div class="chart-stage scrolly-stage--s2" id="chart-act2-counterparty"></div>
-          <div class="table-stage" hidden id="s2-table"></div>
-
-          <figcaption class="chart-card-footer">
-            <p>Source: BITRE/AIHW National Hospitalised Injury Workbook (Traffic, 2011–2021 combined). Zero baseline; hatched bar flags uncoded records.</p>
-          </figcaption>
-        </figure>
-      </div>
-
-      <div class="scrolly-steps">
-        <div class="step" data-step="0">
-          <div class="step-card">
-            <div class="step-meta">
-              <span class="step-pill">1 / 3</span>
-              <span class="step-dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i></span>
-            </div>
-            <p>Remember those two colliding cars we pictured at the start? Most cycling-safety debates still picture a bike getting hit by a car. Yet the largest category in hospital records by far is <strong>non-collision incidents</strong>—solo falls and loss of control, accounting for <strong>33,421 admissions (44.3%)</strong>.</p>
-          </div>
-        </div>
-
-        <div class="step" data-step="1">
-          <div class="step-card">
-            <div class="step-meta">
-              <span class="step-pill">2 / 3</span>
-              <span class="step-dots" aria-hidden="true"><i></i><i class="is-on"></i><i></i></span>
-            </div>
-            <p>Confirmed collisions with a <strong>car, pick-up truck, or van</strong> make up <strong>16,124 admissions (21.4%)</strong>. Put those two bars side by side, and recorded solo crashes outnumber confirmed car collisions by more than <strong>two to one</strong>.</p>
-          </div>
-        </div>
-
-        <div class="step" data-step="2">
-          <div class="step-card">
-            <div class="step-meta">
-              <span class="step-pill">3 / 3</span>
-              <span class="step-dots" aria-hidden="true"><i></i><i></i><i class="is-on"></i></span>
-            </div>
-            <p>Before we overstate that gap, there’s a big catch we shouldn’t hide: <strong>16,270 admissions (21.6%)</strong> are logged as <strong>other and unspecified</strong>. Those uncoded cases could include either car crashes or solo falls—which is why that bar stays visibly hatched instead of swept aside.</p>
-          </div>
-        </div>
-
-        <div class="step step--explore" data-step="explore" aria-hidden="true"></div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         ACT 3 — THE AGEING RIDER BOOM
-         ==================================================================== -->
-    <section aria-labelledby="s3-heading" class="story-section scrolly-section" id="act-3">
-      <div class="scrolly-graphic">
-        <div class="scrolly-header">
-          <p class="section-eyebrow">ACT 3 · THE AGEING RIDER BOOM</p>
-          <h2 class="section-heading" id="s3-heading">Older riders drove the surge—and spend far longer recovering.</h2>
-        </div>
-
-        <figure aria-labelledby="s3-card-title" class="chart-card">
-          <div class="chart-card-head">
-            <div class="chart-card-title-row">
-              <div>
-                <h3 class="chart-card-title" id="s3-card-title">Hospital volume growth and clinical length of stay by age</h3>
-                <p class="chart-card-subtitle" id="s3-subtitle">Pedal-cyclist hospitalisation counts (2011 vs 2021) paired with patient-weighted average net bed days (2011–2021)</p>
-              </div>
-              <div class="chart-controls">
-                <div class="controls-left">
-                  <div aria-label="Section 3 view and metric" class="segmented-toggle" role="group">
-                    <button aria-pressed="true" id="s3-mode-counts" type="button">Counts</button>
-                    <button aria-pressed="false" id="s3-mode-growth" type="button">% Change</button>
-                    <button aria-pressed="false" id="s3-view-table" type="button">Table</button>
-                  </div>
-                </div>
-                <div class="controls-right">
-                  <a aria-label="Download age comparison CSV" class="btn-download btn-download--icon" download="age_grp_2011_vs_2021.csv" href="../data/exports/age_grp_2011_vs_2021.csv" title="Download CSV"><span aria-hidden="true">↓</span></a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div aria-label="Age group legend" class="chart-legend" id="s3-legend">
-            <span class="legend-item"><span class="legend-dot" style="background:#94A3B8;"></span>2011 hospitalisations</span>
-            <span class="legend-item"><span class="legend-dot" style="background:#0F766E;"></span>2021 hospitalisations</span>
-
-          </div>
-
-          <p class="chart-status" id="s3-status" role="status">Loading charts…</p>
-
-          <div class="s3-panels" id="chart-act3-age-beddays">
-            <div class="s3-panel">
-              <div class="s3-panel-head">
-                <h4 class="s3-panel-title" id="s3-left-title">Hospitalisation counts (2011 → 2021)</h4>
-                <span class="s3-panel-unit" id="s3-left-unit">Recorded admissions</span>
-              </div>
-              <div class="chart-stage scrolly-stage--s3" id="s3-age-chart"></div>
-            </div>
-            <div class="s3-panel">
-              <div class="s3-panel-head">
-                <h4 class="s3-panel-title">Average net bed days per admission</h4>
-                <span class="s3-panel-unit">Patient-weighted · 2011–2021</span>
-              </div>
-              <div class="chart-stage scrolly-stage--s3" id="s3-bed-chart"></div>
-            </div>
-          </div>
-
-          <div class="table-stage" hidden id="s3-table"></div>
-
-          <figcaption class="chart-card-footer">
-            <p>Source: BITRE/AIHW National Hospitalised Injury Workbook (Traffic, 7 age bands, 2011–2021). Average net bed days are patient-weighted.</p>
-            <p><a download="avg_bds_age_grp.csv" href="../data/exports/avg_bds_age_grp.csv">Download bed-days CSV ↓</a></p>
-          </figcaption>
-        </figure>
-      </div>
-
-      <div class="scrolly-steps">
-        <div class="step" data-step="0">
-          <div class="step-card">
-            <div class="step-meta">
-              <span class="step-pill">1 / 3</span>
-              <span class="step-dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i></span>
-            </div>
-            <p>So who is actually ending up in hospital? Not kids on footpaths. Admissions for children under 8 (<strong>+6.4%</strong>) and young adults aged 17–25 (<strong>+8.8%</strong>) barely budged. Instead, <strong>riders aged 40 and older drove 75.1% of the decade’s net growth</strong>, led in sheer volume by <strong>40–64</strong> (<strong>2,017 → 3,393</strong>).</p>
-          </div>
-        </div>
-
-        <div class="step" data-step="1">
-          <div class="step-card">
-            <div class="step-meta">
-              <span class="step-pill">2 / 3</span>
-              <span class="step-dots" aria-hidden="true"><i></i><i class="is-on"></i><i></i></span>
-            </div>
-            <p>Flip to percentage growth, and the jump at the top of the chart is hard to miss. Hospitalisations for riders aged <strong>65–74</strong> (<strong>240 → 749</strong>, <strong>+212.1%</strong>) and <strong>75+</strong> (<strong>87 → 285</strong>, <strong>+227.6%</strong>) more than tripled in ten years.</p>
-          </div>
-        </div>
-
-        <div class="step" data-step="2">
-          <div class="step-card">
-            <div class="step-meta">
-              <span class="step-pill">3 / 3</span>
-              <span class="step-dots" aria-hidden="true"><i></i><i></i><i class="is-on"></i></span>
-            </div>
-            <p>And age doesn’t just change who arrives at emergency—it changes how long they stay. Average net hospital stays climb step by step from <strong>1.59 days</strong> (ages 0–7) to <strong>5.45 days</strong> (65–74) and <strong>7.13 days</strong> (75+)—more than <strong>three times longer</strong> than riders in their 20s and 30s.</p>
-          </div>
-        </div>
-
-        <div class="step step--explore" data-step="explore" aria-hidden="true"></div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         ACT 4 — WHO ACTUALLY RIDES BY AGE? (AUSTROADS NCPS EXPOSURE CONTEXT)
-         ==================================================================== -->
-    <section aria-labelledby="age-donut-heading" class="story-section scrolly-section" id="act-4">
-      <div class="scrolly-graphic">
-        <div class="scrolly-header">
-          <p class="section-eyebrow">ACT 4 · RIDER AGE CONTEXT</p>
-          <h2 class="section-heading" id="age-donut-heading">The oldest riders cycle least often—yet carry the heaviest hospital surge.</h2>
-        </div>
-
-        <figure aria-labelledby="age-donut-card-title" class="chart-card">
-          <div class="chart-card-head">
-            <div class="chart-card-title-row">
-              <div>
-                <h3 class="chart-card-title" id="age-donut-card-title">Share of Australian cyclists by survey age band</h3>
-                <p class="chart-card-subtitle" id="age-donut-subtitle">Share of Australian cyclists who rode in the past week (%) · Austroads NCPS 2015–2019 biennial survey avg</p>
-              </div>
-              <div class="chart-controls">
-                <div class="controls-left">
-                  <div aria-label="Section 4 participation cadence and view" class="segmented-toggle" role="group">
-                    <button aria-pressed="true" id="age-donut-weekly" type="button">Weekly</button>
-                    <button aria-pressed="false" id="age-donut-monthly" type="button">Monthly</button>
-                    <button aria-pressed="false" id="age-donut-annual" type="button">Annual</button>
-                    <button aria-pressed="false" id="age-donut-table-btn" type="button">Table</button>
-                  </div>
-                </div>
-                <div class="controls-right">
-                  <a aria-label="Download age cycling participation CSV" class="btn-download btn-download--icon" download="age_group_cycling_participation.csv" href="../data/exports/age_group_cycling_participation.csv" title="Download CSV"><span aria-hidden="true">↓</span></a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="s5-meta-row" id="age-donut-legend">
-            <span class="context-badge">Unjoined context · Austroads NCPS 2015–2019 avg · 4 survey bands</span>
-            <span class="legend-item"><span class="legend-swatch" style="background:#334E68;height:10px;"></span>0–9 (youngest)</span>
-            <span class="legend-item"><span class="legend-swatch" style="background:#0F766E;height:10px;"></span>50+ (oldest)</span>
-            <span class="legend-item"><span class="legend-swatch" style="background:#C4D7D1;height:10px;"></span>10–24 &amp; 25–49</span>
-          </div>
-
-          <p class="chart-status" id="age-donut-status" role="status">Loading chart…</p>
-          <div class="chart-stage scrolly-stage--donut" id="chart-act4-age-donut"></div>
-          <div class="table-stage" hidden id="age-donut-table"></div>
-
-          <figcaption class="chart-card-footer">
-            <p>Source: Austroads National Cycling Participation Survey (2015, 2017 &amp; 2019 waves avg; post-stratification weighted). Displayed strictly unjoined alongside BITRE hospitalisation bands.</p>
-          </figcaption>
-        </figure>
-      </div>
-
-      <div class="scrolly-steps">
-        <div class="step" data-step="0">
-          <div class="step-card">
-            <div class="step-meta">
-              <span class="step-pill">1 / 3</span>
-              <span class="step-dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i></span>
-            </div>
-            <p>Fair question: are older riders just showing up more in hospitals because they make up most of Australia’s cyclists? Look at the Austroads participation survey first. At the youngest end, kids aged <strong>0–9</strong> make up the <strong>largest slice of active weekly riders (33.8%)</strong>—yet in Act 3, the youngest hospital band (0–7) barely grew (<strong>+6.4%</strong>) and had the shortest stays (<strong>1.59 days</strong>).</p>
-          </div>
-        </div>
-
-        <div class="step" data-step="1">
-          <div class="step-card">
-            <div class="step-meta">
-              <span class="step-pill">2 / 3</span>
-              <span class="step-dots" aria-hidden="true"><i></i><i class="is-on"></i><i></i></span>
-            </div>
-            <p>Now look right next to them. Australians aged <strong>50+</strong> make up the <strong>smallest share of active weekly cyclists—just 12.7%</strong> (nearly <strong>3× smaller</strong> than 0–9, and <strong>14.1%</strong> annually).</p>
-          </div>
-        </div>
-
-        <div class="step" data-step="2">
-          <div class="step-card">
-            <div class="step-meta">
-              <span class="step-pill">3 / 3</span>
-              <span class="step-dots" aria-hidden="true"><i></i><i></i><i class="is-on"></i></span>
-            </div>
-            <p>One important note: these two charts are constructed using <strong>two different datasets</strong> with <strong>different age-group groupings</strong> (7 hospital bands vs. 4 survey bands) and <strong>different recording periods</strong> (<strong>2011–2021</strong> for BITRE hospitalisations vs. <strong>2015–2019</strong> for Austroads surveys). Even so, we can clearly identify the pattern: <strong>the oldest riders cycle least often, yet carry the sharpest hospital growth and the longest stays.</strong></p>
-          </div>
-        </div>
-
-        <div class="step step--explore" data-step="explore" aria-hidden="true"></div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         ACT 5 — COUNTS LIE, CONTEXT MATTERS
-         ==================================================================== -->
-    <section aria-labelledby="s4-heading" class="story-section scrolly-section" id="act-5">
-      <div class="scrolly-graphic">
-        <div class="scrolly-header">
-          <p class="section-eyebrow">ACT 5 · COUNTS LIE, CONTEXT MATTERS</p>
-          <h2 class="section-heading" id="s4-heading">Raw counts hide the real hotspots—adjust for population, and the map flips.</h2>
-        </div>
-
-        <figure aria-labelledby="s4-card-title" class="chart-card">
-          <div class="chart-card-head">
-            <div class="chart-card-title-row">
-              <div>
-                <h3 class="chart-card-title" id="s4-card-title">State &amp; territory hospital demand vs. population and riding context</h3>
-                <p aria-live="polite" class="chart-card-subtitle" id="s4-subtitle">Pedal-cyclist hospitalisations per 100,000 residents (BITRE + ABS ERP) · 2011–2021 average annual rate</p>
-              </div>
-              <div class="chart-controls">
-                <div class="controls-left">
-                  <div aria-label="Section 4 metric mode" class="segmented-toggle" id="s4-metric-group" role="group">
-                    <button aria-pressed="true" id="s4-metric-rate" type="button">Per 100k</button>
-                    <button aria-pressed="false" id="s4-metric-raw" type="button">Raw counts</button>
-                  </div>
-                  <div aria-label="Section 4 display view" class="segmented-toggle" id="s4-mode-group" role="group">
-                    <button aria-pressed="true" id="s4-mode-map" type="button">Map</button>
-                    <button aria-pressed="false" id="s4-mode-bars" type="button">Bars</button>
-                    <button aria-pressed="false" id="s4-view-table" type="button">Table</button>
-                  </div>
-                  <button class="s4-reset-btn" hidden id="s4-reset-btn" type="button">Reset to 2011–2021 Avg</button>
-                </div>
-                <div class="controls-right">
-                  <a aria-label="Download state rates CSV" class="btn-download btn-download--icon" download="state_hospitalisations_rate_pedal_cyclist.csv" href="../data/exports/state_hospitalisations_rate_pedal_cyclist.csv" id="s4-download-link" title="Download CSV"><span aria-hidden="true">↓</span></a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <p aria-live="polite" class="chart-status" id="s4-status" role="status">Loading state map…</p>
-
-          <div class="s4-chart-section" id="s4-chart-wrap">
-            <div class="chart-stage s4-canvas-stage" id="chart-act4-state-map"></div>
-            <div class="s4-shared-legend" id="s4-shared-legend"></div>
-          </div>
-
-          <div class="s4-table-wrap" hidden id="s4-table-wrap">
-            <div class="s4-table-toolbar">
-              <span class="s4-table-window" id="s4-table-window">Comparing 2011 → 2021</span>
-              <div aria-label="Sort states by" class="s4-sort-controls" role="group">
-                <span class="s4-sort-label">Sort by:</span>
-                <button aria-pressed="true" class="s4-sort-pill" data-sort="highest" type="button">Highest</button>
-                <button aria-pressed="false" class="s4-sort-pill" data-sort="lowest" type="button">Lowest</button>
-                <button aria-pressed="false" class="s4-sort-pill" data-sort="alpha" type="button">Alphabetical</button>
-              </div>
-            </div>
-            <div class="table-stage" id="s4-table"></div>
-          </div>
-
-          <div class="range-slider-block s4-timeline-block" id="s4-slider-block">
-            <div class="range-slider-header">
-              <span class="range-slider-label" id="s4-slider-label">Timeline &amp; timelapse (drag handles to compare two years)</span>
-              <span aria-live="polite" class="range-year-badge" id="s4-range-readout">2011–2021 avg annual rate</span>
-            </div>
-            <div class="s4-timeline-row">
-              <button aria-label="Play 2011 to 2021 timelapse" aria-pressed="false" class="s4-play-btn" id="s4-play-btn" type="button">
-                <span aria-hidden="true" class="s4-play-icon">▶</span>
-              </button>
-              <span class="s4-year-endcap num" id="s4-start-label">2011</span>
-              <div class="s4-slider-column">
-                <div class="dual-range-wrap s4-dual-range-wrap">
-                  <div class="dual-range-track"></div>
-                  <div class="dual-range-fill" id="s4-range-fill"></div>
-                  <div aria-hidden="true" class="s4-playhead" hidden id="s4-playhead"></div>
-                  <input aria-label="Section 4 comparison start year" class="dual-range-input" id="s4-year-start" max="2021" min="2011" step="1" type="range" value="2011">
-                  <input aria-label="Section 4 comparison end year" class="dual-range-input" id="s4-year-end" max="2021" min="2011" step="1" type="range" value="2021">
-                </div>
-                <div aria-hidden="true" class="range-ticks s4-year-ticks">
-                  <span>2011</span><span>2012</span><span>2013</span><span>2014</span><span>2015</span><span>2016</span><span>2017</span><span>2018</span><span>2019</span><span>2020</span><span>2021</span>
-                </div>
-              </div>
-              <span class="s4-year-endcap num" id="s4-end-label">2021</span>
-            </div>
-          </div>
-
-          <figcaption class="chart-card-footer">
-            <p>Sources: BITRE/AIHW State &amp; Territory Workbook + ABS Table 4 ERP (2011–2021). Hover any state to see unjoined Austroads weekly participation context.</p>
-            <p><a download="state_hospitalisations_total_rate_pedal_cyclist.csv" href="../data/exports/state_hospitalisations_total_rate_pedal_cyclist.csv">Download 11-yr rates CSV ↓</a></p>
-          </figcaption>
-        </figure>
-      </div>
-
-      <div class="scrolly-steps">
-        <div class="step" data-step="0">
-          <div class="step-card">
-            <div class="step-meta">
-              <span class="step-pill">1 / 3</span>
-              <span class="step-dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i></span>
-            </div>
-            <p>Next clue: <em>where</em> is this burden concentrated? Adjust hospitalisations for resident population (<strong>2011–2021 average annual rate per 100,000</strong>), and Australia’s smallest jurisdictions jump to the top—<strong>ACT (#1, 51.5)</strong> and <strong>NT (#3, 30.7)</strong>—while Australia’s biggest state, <strong>NSW (23.1)</strong>, cools near the bottom.</p>
-          </div>
-        </div>
-
-        <div class="step" data-step="1">
-          <div class="step-card">
-            <div class="step-meta">
-              <span class="step-pill">2 / 3</span>
-              <span class="step-dots" aria-hidden="true"><i></i><i class="is-on"></i><i></i></span>
-            </div>
-            <p>That’s why raw counts alone can mislead you. Look at total decade admissions without population adjustment, and <strong>Victoria (22,309)</strong> and <strong>NSW (19,601)</strong> swallow the map while <strong>ACT (2,314)</strong> and <strong>NT (822)</strong> barely register.</p>
-          </div>
-        </div>
-
-        <div class="step" data-step="2">
-          <div class="step-card">
-            <div class="step-meta">
-              <span class="step-pill">3 / 3</span>
-              <span class="step-dots" aria-hidden="true"><i></i><i></i><i class="is-on"></i></span>
-            </div>
-            <p>One state refuses to disappear in either view: <strong>Victoria</strong>. Even after adjusting for population, it ranks <strong>#2</strong> nationwide (<strong>33.1</strong> avg per 100k; <strong>41.2</strong> in 2021).</p>
-          </div>
-        </div>
-
-        <div class="step step--explore" data-step="explore" aria-hidden="true"></div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         ACT 6 — WHO ACTUALLY RIDES? (AUSTROADS NCPS EXPOSURE CONTEXT)
-         ==================================================================== -->
-    <section aria-labelledby="s5-heading" class="story-section scrolly-section" id="act-6">
-      <div class="scrolly-graphic">
-        <div class="scrolly-header">
-          <p class="section-eyebrow">ACT 6 · PARTICIPATION CONTEXT</p>
-          <h2 class="section-heading" id="s5-heading">High riding rates explain ACT and NT. Victoria is a different story.</h2>
-        </div>
-
-        <figure aria-labelledby="s5-card-title" class="chart-card">
-          <div class="chart-card-head">
-            <div class="chart-card-title-row">
-              <div>
-                <h3 class="chart-card-title" id="s5-card-title">Cycling participation by state and territory</h3>
-                <p class="chart-card-subtitle" id="s5-subtitle">Share of residents who rode a bicycle in the past week (%) · Austroads NCPS 2015–2019 biennial survey avg</p>
-              </div>
-              <div class="chart-controls">
-                <div class="controls-left">
-                  <div aria-label="Section 5 participation cadence and view" class="segmented-toggle" role="group">
-                    <button aria-pressed="true" id="s5-mode-weekly" type="button">Weekly</button>
-                    <button aria-pressed="false" id="s5-mode-monthly" type="button">Monthly</button>
-                    <button aria-pressed="false" id="s5-mode-annual" type="button">Annual</button>
-                    <button aria-pressed="false" id="s5-view-table" type="button">Table</button>
-                  </div>
-                </div>
-                <div class="controls-right">
-                  <a aria-label="Download state cycling participation CSV" class="btn-download btn-download--icon" download="state_cycling_participation.csv" href="../data/exports/state_cycling_participation.csv" title="Download CSV"><span aria-hidden="true">↓</span></a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="s5-meta-row" id="s5-legend">
-            <span class="context-badge">Unjoined exposure context · Austroads NCPS 2015–2019 biennial survey avg (kept separate from BITRE/ABS)</span>
-            <span class="legend-item"><span class="legend-swatch" style="background:#0F766E;height:10px;"></span>Top weekly riding (NT &amp; ACT)</span>
-            <span class="legend-item"><span class="legend-swatch" style="background:#334E68;height:10px;"></span>Victoria (#2 per-100k hosp.)</span>
-            <span class="legend-item"><span class="legend-swatch" style="background:#8FAEA6;height:10px;"></span>Other jurisdictions</span>
-          </div>
-
-          <p class="chart-status" id="s5-status" role="status">Loading chart…</p>
-          <div class="chart-stage scrolly-stage--s5" id="chart-act5-participation"></div>
-          <div class="table-stage" hidden id="s5-table"></div>
-
-          <figcaption class="chart-card-footer">
-            <p>Source: Austroads National Cycling Participation Survey (2015, 2017 &amp; 2019 waves avg; post-stratification weighted). Displayed strictly unjoined alongside 2011–2021 BITRE/ABS hospitalisation rates.</p>
-          </figcaption>
-        </figure>
-      </div>
-
-      <div class="scrolly-steps">
-        <div class="step" data-step="0">
-          <div class="step-card">
-            <div class="step-meta">
-              <span class="step-pill">1 / 2</span>
-              <span class="step-dots" aria-hidden="true"><i class="is-on"></i><i></i></span>
-            </div>
-            <p>You might reasonably guess that ACT and NT top the per-capita map simply because more people ride bikes there. And the Austroads survey backs that up: the <strong>Northern Territory (23.7%)</strong> and <strong>ACT (23.1%)</strong> lead Australia in weekly cycling—far ahead of <strong>NSW (14.2%)</strong>.</p>
-          </div>
-        </div>
-
-        <div class="step" data-step="1">
-          <div class="step-card">
-            <div class="step-meta">
-              <span class="step-pill">2 / 2</span>
-              <span class="step-dots" aria-hidden="true"><i></i><i class="is-on"></i></span>
-            </div>
-            <p><strong>However, Victoria does not seem to follow that pattern.</strong> Despite ranking <strong>#2</strong> in hospitalisations per 100,000 residents, Victorians sit right in the middle of the pack for weekly riding at <strong>15.7%</strong>. Participation alone only explains half the gap—leaving a clear open question about road design, rider mix, and kilometres travelled.</p>
-          </div>
-        </div>
-
-        <div class="step step--explore" data-step="explore" aria-hidden="true"></div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         CLOSING — WHAT COMES NEXT (CALL TO ACTION & APA 7 REFERENCES)
-         ==================================================================== -->
-    <section aria-labelledby="closing-heading" class="story-section" id="what-comes-next">
-      <div class="centered-prose prose closing-cta">
-        <p class="section-eyebrow">WHAT COMES NEXT</p>
-        <h2 class="section-heading" id="closing-heading">Turning evidence into safer rides and streets</h2>
-
-        <h3 class="closing-subhead">Before your next ride</h3>
-        <p>If these charts leave you with one shift, let it be this: dodging cars is no longer enough to keep cyclists out of hospital. According to <a class="cite-link" href="#ref-beck">Beck et al. (2019)</a>, on-road single-bicycle crashes are a major yet under-recognised source of serious injury, while <a class="cite-link" href="#ref-utriainen">Utriainen et al. (2023)</a> highlight that slippery surfaces, height changes, and loss of balance frequently trigger solo falls. That risk deserves extra attention if you are over 40, returning to cycling, or stepping onto a heavier e-bike—where <a class="cite-link" href="#ref-hertach">Hertach et al. (2018)</a> found that skidding and braking errors account for a large share of single-vehicle crashes.</p>
-        <p>Before your next ride, treat the ground with the same caution you give traffic. Use the quick self-check below to see how much of the evidence-backed solo-fall checklist your current setup already covers:</p>
-
-        <div aria-labelledby="checklist-heading" class="ride-checklist-card" id="ride-checklist">
-          <div class="ride-checklist-head">
-            <div>
-              <p class="ride-checklist-kicker" id="checklist-heading">PRE-RIDE READINESS SELF-CHECK</p>
-              <p class="ride-checklist-hint" id="ride-checklist-hint">Tick the items your current riding setup already covers.</p>
-            </div>
-            <span aria-live="polite" class="ride-checklist-badge num" id="ride-checklist-count">0 / 4 ready</span>
-          </div>
-          <div aria-hidden="true" class="ride-checklist-bar-track">
-            <div class="ride-checklist-bar-fill" id="ride-checklist-bar"></div>
-          </div>
-
-          <ul class="ride-checklist-list">
-            <li class="ride-check-row">
-              <label class="ride-check-label">
-                <input class="ride-check-input" type="checkbox" value="helmet">
-                <span aria-hidden="true" class="ride-check-box"></span>
-                <span class="ride-check-content">
-                  <strong class="ride-check-title">Choose a helmet with oblique-impact protection (e.g., MIPS)</strong>
-                  <span class="ride-check-evidence"><a class="cite-link" href="#ref-abayazid">Abayazid et al. (2021)</a> found that oblique-impact technologies can reduce rotational brain strain in angled falls (see also <a class="cite-link" href="#ref-fahlstedt">Fahlstedt et al., 2021</a>).</span>
-                </span>
-              </label>
-            </li>
-
-            <li class="ride-check-row">
-              <label class="ride-check-label">
-                <input class="ride-check-input" type="checkbox" value="light">
-                <span aria-hidden="true" class="ride-check-box"></span>
-                <span class="ride-check-content">
-                  <strong class="ride-check-title">Fit a capable front light for dusk and night riding</strong>
-                  <span class="ride-check-evidence">According to <a class="cite-link" href="#ref-schepers">Schepers and den Brinker (2011)</a>, poor visibility of path edges, kerbs, and surface defects is a key factor in single-bicycle falls.</span>
-                </span>
-              </label>
-            </li>
-
-            <li class="ride-check-row">
-              <label class="ride-check-label">
-                <input class="ride-check-input" type="checkbox" value="braking">
-                <span aria-hidden="true" class="ride-check-box"></span>
-                <span class="ride-check-content">
-                  <strong class="ride-check-title">Refresh wet-weather braking and low-speed control</strong>
-                  <span class="ride-check-evidence">Skidding and braking errors account for a large share of single-vehicle and heavier e-bike crashes (<a class="cite-link" href="#ref-beck">Beck et al., 2019</a>; <a class="cite-link" href="#ref-hertach">Hertach et al., 2018</a>).</span>
-                </span>
-              </label>
-            </li>
-
-            <li class="ride-check-row">
-              <label class="ride-check-label">
-                <input class="ride-check-input" type="checkbox" value="trams">
-                <span aria-hidden="true" class="ride-check-box"></span>
-                <span class="ride-check-content">
-                  <strong class="ride-check-title">Cross on-road tram tracks deliberately and at a 90-degree angle to the rail</strong>
-                  <span class="ride-check-evidence">As <a class="cite-link" href="#ref-reynolds">Reynolds et al. (2024)</a> note, wet steel rails and rail grooves remain a persistent skidding and tyre-wedging hazard on Melbourne’s roads.</span>
-                </span>
-              </label>
-            </li>
-          </ul>
-        </div>
-
-        <h3 class="closing-subhead">For Victoria and local councils</h3>
-        <p>Individual caution alone cannot fix unforgiving streets—especially in Victoria, where modest weekly ridership (15.7%) still sits alongside Australia’s #2 population-adjusted hospitalisation rate (33.1 per 100,000 residents) across our separate BITRE/ABS and Austroads datasets. As <a class="cite-link" href="#ref-boufous">Boufous et al. (2013)</a> report, Victorian police crash records capture only a tiny fraction of single-bicycle road crashes compared with hospital admissions, meaning transport authorities routinely underestimate the potholes, raised kerb lips, slippery surfaces, and mixed-traffic tram tracks sending riders to hospital (<a class="cite-link" href="#ref-beck">Beck et al., 2019</a>; <a class="cite-link" href="#ref-utriainen">Utriainen et al., 2023</a>).</p>
-        <p>In Melbourne specifically, <a class="cite-link" href="#ref-reynolds">Reynolds et al. (2024)</a> point out that tram tracks remain a persistent solo-crash hazard for everyday riders. Make those hidden risks visible by logging cracked paths, lipped kerbs, and hazardous tram crossings directly with your local council, and push state and municipal budgets toward recurring surface maintenance, dedicated tram-corridor safety treatments, and physically separated cycle tracks—infrastructure that <a class="cite-link" href="#ref-teschke">Teschke et al. (2012)</a> established carries substantially lower injury risk than major mixed-traffic streets and stronger protection than painted lanes alone.</p>
-
-        <div aria-labelledby="references-heading" class="references-block">
-          <h3 class="references-heading" id="references-heading">References</h3>
-          <ul class="apa-references">
-            <li id="ref-abayazid">Abayazid, F., Ding, K., Zimmerman, K., Stigson, H., &amp; Ghajari, M. (2021). A new assessment of bicycle helmets: The brain injury mitigation effects of new technologies in oblique impacts. <em>Annals of Biomedical Engineering</em>, <em>49</em>(10), 2716–2733. <a href="https://doi.org/10.1007/s10439-021-02785-0" rel="noopener noreferrer" target="_blank">https://doi.org/10.1007/s10439-021-02785-0</a></li>
-            <li id="ref-beck">Beck, B., Stevenson, M. R., Cameron, P., Oxley, J., Newstead, S., Olivier, J., Boufous, S., &amp; Gabbe, B. J. (2019). Crash characteristics of on-road single-bicycle crashes: An under-recognised problem. <em>Injury Prevention</em>, <em>25</em>(5), 448–452. <a href="https://doi.org/10.1136/injuryprev-2018-043014" rel="noopener noreferrer" target="_blank">https://doi.org/10.1136/injuryprev-2018-043014</a></li>
-            <li id="ref-boufous">Boufous, S., de Rome, L., Senserrick, T., &amp; Ivers, R. Q. (2013). Single- versus multi-vehicle bicycle road crashes in Victoria, Australia. <em>Injury Prevention</em>, <em>19</em>(5), 358–362. <a href="https://doi.org/10.1136/injuryprev-2012-040630" rel="noopener noreferrer" target="_blank">https://doi.org/10.1136/injuryprev-2012-040630</a></li>
-            <li id="ref-fahlstedt">Fahlstedt, M., Abayazid, F., Panzer, M. B., Trotta, A., Zhao, W., Ghajari, M., Gilchrist, M. D., Ji, S., Kleiven, S., Li, X., Ní Annaidh, A., &amp; Halldin, P. (2021). Ranking and rating bicycle helmet safety performance in oblique impacts using eight different brain injury models. <em>Annals of Biomedical Engineering</em>, <em>49</em>(3), 1097–1109. <a href="https://doi.org/10.1007/s10439-020-02703-w" rel="noopener noreferrer" target="_blank">https://doi.org/10.1007/s10439-020-02703-w</a></li>
-            <li id="ref-hertach">Hertach, P., Uhr, A., Niemann, S., &amp; Cavegn, M. (2018). Characteristics of single-vehicle crashes with e-bikes in Switzerland. <em>Accident Analysis &amp; Prevention</em>, <em>117</em>, 232–238. <a href="https://doi.org/10.1016/j.aap.2018.04.021" rel="noopener noreferrer" target="_blank">https://doi.org/10.1016/j.aap.2018.04.021</a></li>
-            <li id="ref-reynolds">Reynolds, J., Bhuiyan, R., Currie, G., &amp; Johnson, M. (2024). Cyclist safety around trams: A market survey. <em>Accident Analysis &amp; Prevention</em>, <em>205</em>, 107635. <a href="https://doi.org/10.1016/j.aap.2024.107635" rel="noopener noreferrer" target="_blank">https://doi.org/10.1016/j.aap.2024.107635</a></li>
-            <li id="ref-schepers">Schepers, P., &amp; den Brinker, B. (2011). What do cyclists need to see to avoid single-bicycle crashes? <em>Ergonomics</em>, <em>54</em>(4), 315–327. <a href="https://doi.org/10.1080/00140139.2011.558633" rel="noopener noreferrer" target="_blank">https://doi.org/10.1080/00140139.2011.558633</a></li>
-            <li id="ref-teschke">Teschke, K., Harris, M. A., Reynolds, C. C. O., Winters, M., Babul, S., Chipman, M., Cusimano, M. D., Brubacher, J. R., Hunte, G., Friedman, S. M., Monro, M., Shen, H., Vernich, L., &amp; Cripton, P. A. (2012). Route infrastructure and the risk of injuries to bicyclists: A case-crossover study. <em>American Journal of Public Health</em>, <em>102</em>(12), 2336–2343. <a href="https://doi.org/10.2105/AJPH.2012.300762" rel="noopener noreferrer" target="_blank">https://doi.org/10.2105/AJPH.2012.300762</a></li>
-            <li id="ref-utriainen">Utriainen, R., O’Hern, S., &amp; Pöllänen, M. (2023). Review on single-bicycle crashes in the recent scientific literature. <em>Transport Reviews</em>, <em>43</em>(2), 159–177. <a href="https://doi.org/10.1080/01441647.2022.2055674" rel="noopener noreferrer" target="_blank">https://doi.org/10.1080/01441647.2022.2055674</a></li>
-          </ul>
-        </div>
-
-        <div class="closing-cta-action">
-          <a class="cta-link" href="about.html">Explore how we process the data →</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="site-footer-inner">
-      <span class="footer-brand">The Quiet Surge</span>
-      <span class="footer-meta">Team DanK · COS30045 Data Visualisation · BITRE / AIHW / ABS / Austroads</span>
-      <a class="footer-top-link" href="#top">Back to top ↑</a>
-    </div>
-  </footer>
-
-  <div aria-live="polite" class="tooltip" hidden id="tooltip" role="status"></div>
+</h1>
+<p class="hero-subheading">Why recorded cyclist hospitalisations grew faster than three other road-user groups from 2011 to 2021</p>
+<p class="hero-lead">Follow the hospital records, see how the patterns change with age and location, then explore what independent road-safety research suggests we could do next.</p>
+</div>
+<div class="hero-visual">
+<img alt="Stylised silhouette of a cyclist riding a bicycle" height="292" src="../images/cyclist-hero.svg" width="360"/>
+</div>
+</div>
+</section>
+
+<section aria-label="Story introduction" class="hook-scrolly" id="intro-hook">
+<div class="hook-stage">
+<div class="hook-scene-wrap">
+<svg aria-label="Two-lane road with two cars approaching from opposite ends and colliding at the center" class="hook-scene" id="hook-scene" role="img" viewbox="0 0 960 320">
+<defs>
+<radialgradient cx="50%" cy="50%" id="hook-stage-vignette" r="54%">
+<stop offset="0%" stop-color="#1A3542" stop-opacity="0.72"></stop>
+<stop offset="100%" stop-color="#13262F" stop-opacity="0"></stop>
+</radialgradient>
+<lineargradient id="hook-headlight-right" x1="0%" x2="100%" y1="50%" y2="50%">
+<stop offset="0%" stop-color="#FDE68A" stop-opacity="0.54"></stop>
+<stop offset="55%" stop-color="#FDE68A" stop-opacity="0.18"></stop>
+<stop offset="100%" stop-color="#FDE68A" stop-opacity="0"></stop>
+</lineargradient>
+<lineargradient id="hook-headlight-left" x1="100%" x2="0%" y1="50%" y2="50%">
+<stop offset="0%" stop-color="#FDE68A" stop-opacity="0.54"></stop>
+<stop offset="55%" stop-color="#FDE68A" stop-opacity="0.18"></stop>
+<stop offset="100%" stop-color="#FDE68A" stop-opacity="0"></stop>
+</lineargradient>
+<radialgradient cx="50%" cy="50%" id="hook-flash-red" r="50%">
+<stop offset="0%" stop-color="#EF4444" stop-opacity="0.64"></stop>
+<stop offset="48%" stop-color="#EF4444" stop-opacity="0.18"></stop>
+<stop offset="100%" stop-color="#EF4444" stop-opacity="0"></stop>
+</radialgradient>
+<radialgradient cx="50%" cy="50%" id="hook-flash-blue" r="50%">
+<stop offset="0%" stop-color="#38BDF8" stop-opacity="0.6"></stop>
+<stop offset="48%" stop-color="#38BDF8" stop-opacity="0.16"></stop>
+<stop offset="100%" stop-color="#38BDF8" stop-opacity="0"></stop>
+</radialgradient>
+</defs>
+
+<rect fill="url(#hook-stage-vignette)" height="320" id="hook-spotlight" opacity="0" width="960" x="0" y="0"></rect>
+ Main two-lane roadway (fades in as Card 1 emerges. no bike lane) 
+<g id="hook-road-group" opacity="0">
+<rect fill="#1C3440" height="148" rx="2" width="960" x="0" y="86"></rect>
+<line stroke="rgba(244, 247, 245, 0.24)" stroke-width="2" x1="0" x2="960" y1="88" y2="88"></line>
+<line stroke="rgba(244, 247, 245, 0.24)" stroke-width="2" x1="0" x2="960" y1="232" y2="232"></line>
+<line stroke="rgba(244, 247, 245, 0.08)" stroke-width="1" x1="0" x2="960" y1="122" y2="122"></line>
+<line stroke="rgba(244, 247, 245, 0.08)" stroke-width="1" x1="0" x2="960" y1="198" y2="198"></line>
+<line stroke="rgba(244, 247, 245, 0.3)" stroke-dasharray="22 18" stroke-linecap="round" stroke-width="2.5" x1="16" x2="944" y1="160" y2="160"></line>
+</g>
+
+<g id="flash-glow" opacity="0">
+<circle cx="446" cy="160" fill="url(#hook-flash-red)" id="flash-red" r="142"></circle>
+<circle cx="514" cy="160" fill="url(#hook-flash-blue)" id="flash-blue" r="142"></circle>
+</g>
+
+<g id="hook-cars-layer" opacity="0">
+
+<g id="car-left" transform="translate(96, 160)">
+<polygon class="hook-headlight" fill="url(#hook-headlight-right)" id="headlight-left" opacity="0.55" points="62,-18 195,-52 195,52 62,18"></polygon>
+<rect fill="rgba(8, 18, 24, 0.44)" height="60" rx="16" width="132" x="-64" y="-27"></rect>
+<rect fill="#CBD5E1" height="54" rx="14" stroke="#94A3B8" stroke-width="1.5" width="128" x="-64" y="-27"></rect>
+<rect fill="#334155" height="38" rx="9" width="66" x="-36" y="-19"></rect>
+<rect fill="#94A3B8" height="32" rx="7" width="44" x="-26" y="-16"></rect>
+<path d="M 16 -17 L 30 -14 L 30 14 L 16 17 Z" fill="#1E293B"></path>
+<path d="M -36 -15 L -26 -14 L -26 14 L -36 15 Z" fill="#1E293B"></path>
+<rect fill="#FDE68A" height="8" rx="2" width="4" x="60" y="-21"></rect>
+<rect fill="#FDE68A" height="8" rx="2" width="4" x="60" y="13"></rect>
+<rect fill="#EF4444" height="8" opacity="0.72" rx="2" width="3.5" x="-64" y="-20"></rect>
+<rect fill="#EF4444" height="8" opacity="0.72" rx="2" width="3.5" x="-64" y="12"></rect>
+</g>
+
+<g id="car-right" transform="translate(864, 160)">
+<polygon class="hook-headlight" fill="url(#hook-headlight-left)" id="headlight-right" opacity="0.55" points="-62,-18 -195,-52 -195,52 -62,18"></polygon>
+<rect fill="rgba(8, 18, 24, 0.44)" height="60" rx="16" width="132" x="-68" y="-27"></rect>
+<rect fill="#94A3B8" height="54" rx="14" stroke="#CBD5E1" stroke-width="1.5" width="128" x="-64" y="-27"></rect>
+<rect fill="#263544" height="38" rx="9" width="66" x="-30" y="-19"></rect>
+<rect fill="#64748B" height="32" rx="7" width="44" x="-18" y="-16"></rect>
+<path d="M -16 -17 L -30 -14 L -30 14 L -16 17 Z" fill="#1E293B"></path>
+<path d="M 36 -15 L 26 -14 L 26 14 L 36 15 Z" fill="#1E293B"></path>
+<rect fill="#FDE68A" height="8" rx="2" width="4" x="-64" y="-21"></rect>
+<rect fill="#FDE68A" height="8" rx="2" width="4" x="-64" y="13"></rect>
+<rect fill="#EF4444" height="8" opacity="0.72" rx="2" width="3.5" x="60.5" y="-20"></rect>
+<rect fill="#EF4444" height="8" opacity="0.72" rx="2" width="3.5" x="60.5" y="12"></rect>
+</g>
+</g>
+
+<g id="impact-fx" opacity="0" transform="translate(480, 160)">
+<circle cx="0" cy="0" fill="none" id="impact-ring-outer" r="56" stroke="#D97706" stroke-width="2.2"></circle>
+<circle cx="0" cy="0" fill="none" id="impact-ring-inner" r="34" stroke="#EF4444" stroke-width="2.4"></circle>
+<circle cx="0" cy="0" fill="#FDE68A" id="impact-core" opacity="0.85" r="7"></circle>
+<g id="impact-ticks" stroke-linecap="round">
+<line stroke="#F4F7F5" stroke-width="1.8" x1="0" x2="0" y1="-16" y2="-30"></line>
+<line stroke="#FDE68A" stroke-width="1.6" x1="12" x2="22" y1="-14" y2="-26"></line>
+<line stroke="#D97706" stroke-width="1.8" x1="18" x2="32" y1="-7" y2="-13"></line>
+<line stroke="#F4F7F5" stroke-width="1.6" x1="18" x2="31" y1="8" y2="14"></line>
+<line stroke="#D97706" stroke-width="1.8" x1="11" x2="21" y1="15" y2="27"></line>
+<line stroke="#FDE68A" stroke-width="1.6" x1="0" x2="0" y1="16" y2="30"></line>
+<line stroke="#F4F7F5" stroke-width="1.8" x1="-11" x2="-21" y1="15" y2="27"></line>
+<line stroke="#D97706" stroke-width="1.6" x1="-18" x2="-31" y1="8" y2="14"></line>
+<line stroke="#FDE68A" stroke-width="1.8" x1="-18" x2="-32" y1="-7" y2="-13"></line>
+<line stroke="#F4F7F5" stroke-width="1.6" x1="-12" x2="-22" y1="-14" y2="-26"></line>
+</g>
+</g>
+</svg>
+</div>
+<a class="hook-skip-btn" href="#act-1" id="hook-skip-btn">Skip intro ↓</a>
+<div aria-hidden="true" class="hook-progress-track">
+<div class="hook-progress-bar" id="hook-progress-bar"></div>
+</div>
+</div>
+<div class="hook-steps">
+<div class="hook-step" data-hook-step="0" id="hook-step-0">
+<div class="hook-card" id="hook-card-0">
+<p class="hook-card-lead">Picture a road crash...</p>
+</div>
+</div>
+<div class="hook-step" data-hook-step="1" id="hook-step-1">
+<div class="hook-card" id="hook-card-1">
+<p>You’re probably imagining two cars, crushed bumpers, flashing lights, shattered glass.</p>
+</div>
+</div>
+<div class="hook-step" data-hook-step="2" id="hook-step-2">
+<div class="hook-card" id="hook-card-2">
+<p class="hook-card-lead">Fair enough. Most of us do.</p>
+</div>
+</div>
+<div class="hook-step" data-hook-step="3" id="hook-step-3">
+<div class="hook-card hook-card--reveal" id="hook-card-3">
+<p>Yet we're overlooking a huge, and way more exposed, group sharing the exact same asphalt: <strong class="hook-accent">cyclists.</strong></p>
+</div>
+</div>
+<div class="hook-step" data-hook-step="4" id="hook-step-4">
+<div class="hook-card hook-card--reveal" id="hook-card-4">
+<p class="hook-card-lead">Let’s look at what the data actually says about them.</p>
+</div>
+</div>
+</div>
+</section>
+<div aria-hidden="true" class="hook-fade-out"></div>
+<main class="story-main" id="main-content">
+
+<section aria-labelledby="s1-heading" class="story-section scrolly-section" id="act-1">
+<div class="scrolly-graphic">
+<div class="scrolly-header">
+<p class="section-eyebrow">ACT 1 · THE OUTLIER &amp; THE PANDEMIC PARADOX</p>
+<h2 class="section-heading" id="s1-heading">Cyclist admissions increased faster than three other road-user groups.</h2>
+</div>
+<figure aria-labelledby="s1-card-title" class="chart-card">
+<div class="chart-card-head">
+<div class="chart-card-title-row">
+<div>
+<h3 class="chart-card-title" id="s1-card-title">Hospitalisations by road user</h3>
+<p class="chart-card-subtitle" id="s1-subtitle">Percentage growth from 2011 baseline · Recorded traffic hospitalisation counts (2011-2021)</p>
+</div>
+<div class="chart-controls">
+<div class="controls-left">
+<div aria-label="Section 1 view and metric" class="segmented-toggle" role="group">
+<button aria-pressed="true" id="s1-mode-pct" type="button">% Growth</button>
+<button aria-pressed="false" id="s1-mode-raw" type="button">Raw counts</button>
+<button aria-pressed="false" id="s1-view-table" type="button">Table</button>
+</div>
+</div>
+<div class="controls-right">
+<a aria-label="Download road-user trend CSV" class="btn-download btn-download--icon" download="road_user_trend.csv" href="../data/exports/road_user_trend.csv" title="Download CSV"><span aria-hidden="true">↓</span></a>
+</div>
+</div>
+</div>
+</div>
+<div aria-label="Road-user legend" class="chart-legend" id="s1-legend"></div>
+<p class="chart-status" id="s1-status" role="status">Loading chart…</p>
+<div class="chart-stage scrolly-stage--s1" id="chart-act1-trend"></div>
+<div class="table-stage" hidden="" id="s1-table"></div>
+<div class="range-slider-block" id="s1-slider-block">
+<div class="range-slider-header">
+<span class="range-slider-label">Year range</span>
+<span aria-live="polite" class="range-year-badge" id="s1-range-readout">2011 - 2021</span>
+</div>
+<div class="dual-range-wrap">
+<div class="dual-range-track"></div>
+<div class="dual-range-fill" id="s1-range-fill"></div>
+<input aria-label="Section 1 start year" class="dual-range-input" id="s1-year-start" max="2021" min="2011" step="1" type="range" value="2011"/>
+<input aria-label="Section 1 end year" class="dual-range-input" id="s1-year-end" max="2021" min="2011" step="1" type="range" value="2021"/>
+</div>
+<div aria-hidden="true" class="range-ticks">
+<span>2011</span><span>2013</span><span>2015</span><span>2017</span><span>2019</span><span>2021</span>
+</div>
+</div>
+<figcaption class="chart-card-footer">
+<p>Source: BITRE/AIHW National Hospitalised Injury Workbook (Traffic). Recorded hospitalisation counts (demand, not crash risk). Reporting criteria changed in Vic (2012) and NSW (2017). <a href="about.html#limitations">method notes →</a></p>
+</figcaption>
+</figure>
+</div>
+<div class="scrolly-steps">
+<div class="step" data-step="0">
+<div class="step-card">
+<div class="step-meta">
+<span class="step-pill">1 / 3</span>
+<span aria-hidden="true" class="step-dots"><i class="is-on"></i><i></i><i></i></span>
+</div>
+<p>Across the four road-user groups in this study, cyclist admissions had the strongest percentage increase from 2011 to 2021. All four begin at the same baseline on the growth chart so their changes are easier to compare.</p>
+</div>
+</div>
+<div class="step" data-step="1">
+<div class="step-card">
+<div class="step-meta">
+<span class="step-pill">2 / 3</span>
+<span aria-hidden="true" class="step-dots"><i></i><i class="is-on"></i><i></i></span>
+</div>
+<p>Cyclist hospitalisations rose from <strong>5,391 in 2011 to 8,163 in 2021</strong>, a <strong>51.4% increase</strong>. Motorcyclist and car-occupant counts also rose over the full decade, while pedestrian counts fell. Changes in hospital admission reporting in Victoria in 2012 and NSW in 2017 mean that some year-to-year differences need caution.</p>
+</div>
+</div>
+<div class="step" data-step="2">
+<div class="step-card">
+<div class="step-meta">
+<span class="step-pill">3 / 3</span>
+<span aria-hidden="true" class="step-dots"><i></i><i></i><i class="is-on"></i></span>
+</div>
+<p>The year <strong>2020</strong> stands out. Cyclist hospitalisations rose <strong>14.1%</strong> from 2019, reaching <strong>8,332</strong>, while car-occupant and pedestrian hospitalisations declined. This coincided with the pandemic period, but the admissions data alone cannot tell us why travel and injury patterns changed.</p>
+</div>
+</div>
+<div aria-hidden="true" class="step step--explore" data-step="explore"></div>
+</div>
+</section>
+
+<section aria-labelledby="s2-heading" class="story-section scrolly-section" id="act-2">
+<div class="scrolly-graphic">
+<div class="scrolly-header">
+<p class="section-eyebrow">ACT 2 · THE MYTH OF THE CAR COLLISION</p>
+<h2 class="section-heading" id="s2-heading">Non-collision incidents were the largest recorded category.</h2>
+</div>
+<figure aria-labelledby="s2-card-title" class="chart-card">
+<div class="chart-card-head">
+<div class="chart-card-title-row">
+<div>
+<h3 class="chart-card-title" id="s2-card-title">What happened before hospital?</h3>
+<p class="chart-card-subtitle" id="s2-subtitle">Recorded pedal-cyclist hospitalisation counts by counterparty · 2011-2021 combined (n = 75,362)</p>
+</div>
+<div class="chart-controls">
+<div class="controls-left">
+<div aria-label="Section 2 view and metric" class="segmented-toggle" role="group">
+<button aria-pressed="true" id="s2-mode-counts" type="button">Counts</button>
+<button aria-pressed="false" id="s2-mode-shares" type="button">Shares (%)</button>
+<button aria-pressed="false" id="s2-view-table" type="button">Table</button>
+</div>
+</div>
+<div class="controls-right">
+<a aria-label="Download counterparty CSV" class="btn-download btn-download--icon" download="pedal_cyclist_counterparty.csv" href="../data/exports/pedal_cyclist_counterparty.csv" title="Download CSV"><span aria-hidden="true">↓</span></a>
+</div>
+</div>
+</div>
+</div>
+<div aria-label="Counterparty legend" class="chart-legend" id="s2-legend">
+<span class="legend-item" data-role="nonCollision"><span class="legend-swatch" style="background:#0F766E;height:10px;"></span>Non-collision incidents</span>
+<span class="legend-item" data-role="carCollision"><span class="legend-swatch" style="background:#334E68;height:10px;"></span>Car, pick-up truck or van</span>
+<span class="legend-item" data-role="unspecified"><span class="legend-hatch"></span>Other &amp; unspecified (uncoded)</span>
+<span class="legend-item" data-role="other"><span class="legend-swatch" style="background:#9FB3C8;height:10px;"></span>Other specified counterparties</span>
+</div>
+<p class="chart-status" id="s2-status" role="status">Loading chart…</p>
+<div class="chart-stage scrolly-stage--s2" id="chart-act2-counterparty"></div>
+<div class="table-stage" hidden="" id="s2-table"></div>
+<figcaption class="chart-card-footer">
+<p>Source: BITRE/AIHW National Hospitalised Injury Workbook (Traffic, 2011-2021 combined). Zero baseline. hatched bar flags uncoded records.</p>
+</figcaption>
+</figure>
+</div>
+<div class="scrolly-steps">
+<div class="step" data-step="0">
+<div class="step-card">
+<div class="step-meta">
+<span class="step-pill">1 / 3</span>
+<span aria-hidden="true" class="step-dots"><i class="is-on"></i><i></i><i></i></span>
+</div>
+<p>Car collisions are part of cycling injuries, but they are not the largest classified category in these hospital records. <strong>Non-collision transport accidents</strong> account for <strong>33,421 admissions, or 44.3%</strong>, over the combined 2011 to 2021 period.</p>
+</div>
+</div>
+<div class="step" data-step="1">
+<div class="step-card">
+<div class="step-meta">
+<span class="step-pill">2 / 3</span>
+<span aria-hidden="true" class="step-dots"><i></i><i class="is-on"></i><i></i></span>
+</div>
+<p>Collisions recorded with a <strong>car, pick-up truck or van</strong> account for <strong>16,124 admissions, or 21.4%</strong>. The non-collision category is just over twice as large. However, <strong>non-collision</strong> is a database classification, not proof that each rider fell alone or that no other road user contributed.</p>
+</div>
+</div>
+<div class="step" data-step="2">
+<div class="step-card">
+<div class="step-meta">
+<span class="step-pill">3 / 3</span>
+<span aria-hidden="true" class="step-dots"><i></i><i></i><i class="is-on"></i></span>
+</div>
+<p>Another <strong>16,270 admissions, or 21.6%</strong>, are classified as other or unspecified transport accidents. Their exact circumstances are unknown. We keep this category visible because hiding it would create a misleading explanation of what caused the injuries.</p>
+</div>
+</div>
+<div aria-hidden="true" class="step step--explore" data-step="explore"></div>
+</div>
+</section>
+
+<section aria-labelledby="s3-heading" class="story-section scrolly-section" id="act-3">
+<div class="scrolly-graphic">
+<div class="scrolly-header">
+<p class="section-eyebrow">ACT 3 · THE AGEING RIDER BOOM</p>
+<h2 class="section-heading" id="s3-heading">Older age groups accounted for most of the growth.</h2>
+</div>
+<figure aria-labelledby="s3-card-title" class="chart-card">
+<div class="chart-card-head">
+<div class="chart-card-title-row">
+<div>
+<h3 class="chart-card-title" id="s3-card-title">Hospitalisation growth and provisional average bed days by age</h3>
+<p class="chart-card-subtitle" id="s3-subtitle">Pedal-cyclist hospitalisation counts (2011 vs 2021) paired with patient-weighted average net bed days (2011-2021)</p>
+</div>
+<div class="chart-controls">
+<div class="controls-left">
+<div aria-label="Section 3 view and metric" class="segmented-toggle" role="group">
+<button aria-pressed="true" id="s3-mode-counts" type="button">Counts</button>
+<button aria-pressed="false" id="s3-mode-growth" type="button">% Change</button>
+<button aria-pressed="false" id="s3-view-table" type="button">Table</button>
+</div>
+</div>
+<div class="controls-right">
+<a aria-label="Download age comparison CSV" class="btn-download btn-download--icon" download="age_grp_2011_vs_2021.csv" href="../data/exports/age_grp_2011_vs_2021.csv" title="Download CSV"><span aria-hidden="true">↓</span></a>
+</div>
+</div>
+</div>
+</div>
+<div aria-label="Age group legend" class="chart-legend" id="s3-legend">
+<span class="legend-item"><span class="legend-dot" style="background:#94A3B8;"></span>2011 hospitalisations</span>
+<span class="legend-item"><span class="legend-dot" style="background:#0F766E;"></span>2021 hospitalisations</span>
+</div>
+<p class="chart-status" id="s3-status" role="status">Loading charts…</p>
+<div class="s3-panels" id="chart-act3-age-beddays">
+<div class="s3-panel">
+<div class="s3-panel-head">
+<h4 class="s3-panel-title" id="s3-left-title">Hospitalisation counts (2011 → 2021)</h4>
+<span class="s3-panel-unit" id="s3-left-unit">Recorded admissions</span>
+</div>
+<div class="chart-stage scrolly-stage--s3" id="s3-age-chart"></div>
+</div>
+<div class="s3-panel">
+<div class="s3-panel-head">
+<h4 class="s3-panel-title">Provisional average bed days per admission</h4>
+<span class="s3-panel-unit">Exported estimate · 2011 to 2021 · not fully validated</span>
+</div>
+<div class="chart-stage scrolly-stage--s3" id="s3-bed-chart"></div>
+</div>
+</div>
+<div class="table-stage" hidden="" id="s3-table"></div>
+<figcaption class="chart-card-footer">
+<p>Source: BITRE/AIHW National Hospitalised Injury Workbook (Traffic, 7 age bands, 2011-2021). Average bed-days values are provisional due to an unresolved missing-value assumption in the KNIME workflow.</p>
+<p><a download="avg_bds_age_grp.csv" href="../data/exports/avg_bds_age_grp.csv">Download bed-days CSV ↓</a></p>
+</figcaption>
+</figure>
+</div>
+<div class="scrolly-steps">
+<div class="step" data-step="0">
+<div class="step-card">
+<div class="step-meta">
+<span class="step-pill">1 / 3</span>
+<span aria-hidden="true" class="step-dots"><i class="is-on"></i><i></i><i></i></span>
+</div>
+<p>People aged <strong>40 and older accounted for about 75.1%</strong> of the increase in cyclist hospitalisations from 2011 to 2021. The largest absolute growth was among those aged <strong>40 to 64</strong>, from 2,017 to 3,393 admissions.</p>
+</div>
+</div>
+<div class="step" data-step="1">
+<div class="step-card">
+<div class="step-meta">
+<span class="step-pill">2 / 3</span>
+<span aria-hidden="true" class="step-dots"><i></i><i class="is-on"></i><i></i></span>
+</div>
+<p>Percentage change tells a slightly different story. Hospitalisations increased from <strong>240 to 749</strong> among ages 65 to 74 and from <strong>87 to 285</strong> among ages 75 and older. These are changes in recorded admissions, not the chance that an individual older cyclist will crash.</p>
+</div>
+</div>
+<div class="step" data-step="2">
+<div class="step-card">
+<div class="step-meta">
+<span class="step-pill">3 / 3</span>
+<span aria-hidden="true" class="step-dots"><i></i><i></i><i class="is-on"></i></span>
+</div>
+<p>The exported average bed-days figures are also higher for older age groups, from <strong>1.59 days</strong> for ages 0 to 7 to <strong>7.13 days</strong> for ages 75 and older. <strong>These figures are provisional.</strong> An unresolved KNIME missing-value assumption means we cannot treat the average stay values as fully validated or infer total recovery time.</p>
+</div>
+</div>
+<div aria-hidden="true" class="step step--explore" data-step="explore"></div>
+</div>
+</section>
+
+<section aria-labelledby="age-donut-heading" class="story-section scrolly-section" id="act-4">
+<div class="scrolly-graphic">
+<div class="scrolly-header">
+<p class="section-eyebrow">ACT 4 · RIDER AGE CONTEXT</p>
+<h2 class="section-heading" id="age-donut-heading">The survey shows who cycles, not who is most likely to crash.</h2>
+</div>
+<figure aria-labelledby="age-donut-card-title" class="chart-card">
+<div class="chart-card-head">
+<div class="chart-card-title-row">
+<div>
+<h3 class="chart-card-title" id="age-donut-card-title">Share of surveyed cycling participants by age group</h3>
+<p class="chart-card-subtitle" id="age-donut-subtitle">Share of weekly cycling participants by age (%) · Austroads NCPS 2015-2019 biennial survey avg</p>
+</div>
+<div class="chart-controls">
+<div class="controls-left">
+<div aria-label="Section 4 participation cadence and view" class="segmented-toggle" role="group">
+<button aria-pressed="true" id="age-donut-weekly" type="button">Weekly</button>
+<button aria-pressed="false" id="age-donut-monthly" type="button">Monthly</button>
+<button aria-pressed="false" id="age-donut-annual" type="button">Annual</button>
+<button aria-pressed="false" id="age-donut-table-btn" type="button">Table</button>
+</div>
+</div>
+<div class="controls-right">
+<a aria-label="Download age cycling participation CSV" class="btn-download btn-download--icon" download="age_group_cycling_participation.csv" href="../data/exports/age_group_cycling_participation.csv" title="Download CSV"><span aria-hidden="true">↓</span></a>
+</div>
+</div>
+</div>
+</div>
+<div class="s5-meta-row" id="age-donut-legend">
+<span class="context-badge">Unjoined context · Austroads NCPS 2015-2019 avg · 4 survey bands</span>
+<span class="legend-item"><span class="legend-swatch" style="background:#334E68;height:10px;"></span>0-9 (youngest)</span>
+<span class="legend-item"><span class="legend-swatch" style="background:#0F766E;height:10px;"></span>50+ (oldest)</span>
+<span class="legend-item"><span class="legend-swatch" style="background:#C4D7D1;height:10px;"></span>10-24 &amp; 25-49</span>
+</div>
+<p class="chart-status" id="age-donut-status" role="status">Loading chart…</p>
+<div class="chart-stage scrolly-stage--donut" id="chart-act4-age-donut"></div>
+<div class="table-stage" hidden="" id="age-donut-table"></div>
+<figcaption class="chart-card-footer">
+<p>Source: Austroads National Cycling Participation Survey (2015, 2017 &amp; 2019 waves avg. post-stratification weighted). Displayed strictly unjoined alongside BITRE hospitalisation bands.</p>
+</figcaption>
+</figure>
+</div>
+<div class="scrolly-steps">
+<div class="step" data-step="0">
+<div class="step-card">
+<div class="step-meta">
+<span class="step-pill">1 / 3</span>
+<span aria-hidden="true" class="step-dots"><i class="is-on"></i><i></i><i></i></span>
+</div>
+<p>To interpret the age pattern, we added an Austroads survey. Its age distribution shows that cyclists aged <strong>0 to 9</strong> account for <strong>33.8%</strong> of the estimated weekly cyclist group across the included survey waves.</p>
+</div>
+</div>
+<div class="step" data-step="1">
+<div class="step-card">
+<div class="step-meta">
+<span class="step-pill">2 / 3</span>
+<span aria-hidden="true" class="step-dots"><i></i><i class="is-on"></i><i></i></span>
+</div>
+<p>The <strong>50+</strong> group represents <strong>12.7%</strong> of estimated weekly cyclists in this distribution. This is a <strong>share of all surveyed weekly cyclists</strong>, not the percentage of all Australians aged 50+ who cycle and not a cycling injury rate.</p>
+</div>
+</div>
+<div class="step" data-step="2">
+<div class="step-card">
+<div class="step-meta">
+<span class="step-pill">3 / 3</span>
+<span aria-hidden="true" class="step-dots"><i></i><i></i><i class="is-on"></i></span>
+</div>
+<p>The survey uses four age bands and data from <strong>2015, 2017 and 2019</strong>, while the hospital series has seven different age groups spanning 2011 to 2021. The datasets add context but cannot be directly combined to calculate age-specific crash risk. The pattern raises questions for further study rather than proving an explanation.</p>
+</div>
+</div>
+<div aria-hidden="true" class="step step--explore" data-step="explore"></div>
+</div>
+</section>
+ 
+<section aria-labelledby="s4-heading" class="story-section scrolly-section" id="act-5">
+<div class="scrolly-graphic">
+<div class="scrolly-header">
+<p class="section-eyebrow">ACT 5 · COUNTS LIE, CONTEXT MATTERS</p>
+<h2 class="section-heading" id="s4-heading">Population adjustment reveals different patterns in hospital demand.</h2>
+</div>
+<figure aria-labelledby="s4-card-title" class="chart-card">
+<div class="chart-card-head">
+<div class="chart-card-title-row">
+<div>
+<h3 class="chart-card-title" id="s4-card-title">State hospitalisation counts and rates per 100,000 residents</h3>
+<p aria-live="polite" class="chart-card-subtitle" id="s4-subtitle">Pedal-cyclist hospitalisations per 100,000 residents (BITRE + ABS ERP) · 2011-2021 average annual rate</p>
+</div>
+<div class="chart-controls">
+<div class="controls-left">
+<div aria-label="Section 4 metric mode" class="segmented-toggle" id="s4-metric-group" role="group">
+<button aria-pressed="true" id="s4-metric-rate" type="button">Per 100k</button>
+<button aria-pressed="false" id="s4-metric-raw" type="button">Raw counts</button>
+</div>
+<div aria-label="Section 4 display view" class="segmented-toggle" id="s4-mode-group" role="group">
+<button aria-pressed="true" id="s4-mode-map" type="button">Map</button>
+<button aria-pressed="false" id="s4-mode-bars" type="button">Bars</button>
+<button aria-pressed="false" id="s4-view-table" type="button">Table</button>
+</div>
+<button class="s4-reset-btn" hidden="" id="s4-reset-btn" type="button">Reset to 2011-2021 Avg</button>
+</div>
+<div class="controls-right">
+<a aria-label="Download state rates CSV" class="btn-download btn-download--icon" download="state_hospitalisations_rate_pedal_cyclist.csv" href="../data/exports/state_hospitalisations_rate_pedal_cyclist.csv" id="s4-download-link" title="Download CSV"><span aria-hidden="true">↓</span></a>
+</div>
+</div>
+</div>
+</div>
+<p aria-live="polite" class="chart-status" id="s4-status" role="status">Loading state map…</p>
+<div class="s4-chart-section" id="s4-chart-wrap">
+<div class="chart-stage s4-canvas-stage" id="chart-act4-state-map"></div>
+<div class="s4-shared-legend" id="s4-shared-legend"></div>
+</div>
+<div class="s4-table-wrap" hidden="" id="s4-table-wrap">
+<div class="s4-table-toolbar">
+<span class="s4-table-window" id="s4-table-window">Comparing 2011 → 2021</span>
+<div aria-label="Sort states by" class="s4-sort-controls" role="group">
+<span class="s4-sort-label">Sort by:</span>
+<button aria-pressed="true" class="s4-sort-pill" data-sort="highest" type="button">Highest</button>
+<button aria-pressed="false" class="s4-sort-pill" data-sort="lowest" type="button">Lowest</button>
+<button aria-pressed="false" class="s4-sort-pill" data-sort="alpha" type="button">Alphabetical</button>
+</div>
+</div>
+<div class="table-stage" id="s4-table"></div>
+</div>
+<div class="range-slider-block s4-timeline-block" id="s4-slider-block">
+<div class="range-slider-header">
+<span class="range-slider-label" id="s4-slider-label">Timeline &amp; timelapse (drag handles to compare two years)</span>
+<span aria-live="polite" class="range-year-badge" id="s4-range-readout">2011-2021 avg annual rate</span>
+</div>
+<div class="s4-timeline-row">
+<button aria-label="Play 2011 to 2021 timelapse" aria-pressed="false" class="s4-play-btn" id="s4-play-btn" type="button">
+<span aria-hidden="true" class="s4-play-icon">▶</span>
+</button>
+<span class="s4-year-endcap num" id="s4-start-label">2011</span>
+<div class="s4-slider-column">
+<div class="dual-range-wrap s4-dual-range-wrap">
+<div class="dual-range-track"></div>
+<div class="dual-range-fill" id="s4-range-fill"></div>
+<div aria-hidden="true" class="s4-playhead" hidden="" id="s4-playhead"></div>
+<input aria-label="Section 4 comparison start year" class="dual-range-input" id="s4-year-start" max="2021" min="2011" step="1" type="range" value="2011"/>
+<input aria-label="Section 4 comparison end year" class="dual-range-input" id="s4-year-end" max="2021" min="2011" step="1" type="range" value="2021"/>
+</div>
+<div aria-hidden="true" class="range-ticks s4-year-ticks">
+<span>2011</span><span>2012</span><span>2013</span><span>2014</span><span>2015</span><span>2016</span><span>2017</span><span>2018</span><span>2019</span><span>2020</span><span>2021</span>
+</div>
+</div>
+<span class="s4-year-endcap num" id="s4-end-label">2021</span>
+</div>
+</div>
+<figcaption class="chart-card-footer">
+<p>Sources: BITRE/AIHW State &amp; Territory Workbook + ABS Table 4 ERP (2011-2021). Hover any state to see unjoined Austroads weekly participation context.</p>
+<p><a download="state_hospitalisations_total_rate_pedal_cyclist.csv" href="../data/exports/state_hospitalisations_total_rate_pedal_cyclist.csv">Download 11-yr rates CSV ↓</a></p>
+</figcaption>
+</figure>
+</div>
+<div class="scrolly-steps">
+<div class="step" data-step="0">
+<div class="step-card">
+<div class="step-meta">
+<span class="step-pill">1 / 3</span>
+<span aria-hidden="true" class="step-dots"><i class="is-on"></i><i></i><i></i></span>
+</div>
+<p>When hospital admissions are expressed relative to resident population, the ranking changes. Across 2011 to 2021, the <strong>ACT recorded about 51.5 admissions per 100,000 residents per year</strong>, Victoria about <strong>33.1</strong> and the Northern Territory about <strong>30.7</strong>. These are resident-based hospitalisation rates, not cycling injury probabilities.</p>
+</div>
+</div>
+<div class="step" data-step="1">
+<div class="step-card">
+<div class="step-meta">
+<span class="step-pill">2 / 3</span>
+<span aria-hidden="true" class="step-dots"><i></i><i class="is-on"></i><i></i></span>
+</div>
+<p>Raw admissions answer a different question. Across the eleven years, Victoria recorded <strong>22,309</strong> admissions and NSW <strong>19,601</strong>, compared with <strong>2,314</strong> in the ACT. Use the toggle to compare the size of hospital demand with hospitalisations relative to resident population.</p>
+</div>
+</div>
+<div class="step" data-step="2">
+<div class="step-card">
+<div class="step-meta">
+<span class="step-pill">3 / 3</span>
+<span aria-hidden="true" class="step-dots"><i></i><i></i><i class="is-on"></i></span>
+</div>
+<p>Victoria remains comparatively high in both displays, ranking <strong>second by the eleven-year average per-resident rate</strong>. That is a reason to investigate potential contributing factors, not evidence that Victoria has the worst cycling infrastructure or the highest risk per bicycle journey. State-of-residence data do not necessarily locate the crash.</p>
+</div>
+</div>
+<div aria-hidden="true" class="step step--explore" data-step="explore"></div>
+</div>
+</section>
+
+<section aria-labelledby="s5-heading" class="story-section scrolly-section" id="act-6">
+<div class="scrolly-graphic">
+<div class="scrolly-header">
+<p class="section-eyebrow">ACT 6 · PARTICIPATION CONTEXT</p>
+<h2 class="section-heading" id="s5-heading">Cycling participation is one piece of the geographical puzzle.</h2>
+</div>
+<figure aria-labelledby="s5-card-title" class="chart-card">
+<div class="chart-card-head">
+<div class="chart-card-title-row">
+<div>
+<h3 class="chart-card-title" id="s5-card-title">Weekly, monthly and yearly cycling participation estimates by state</h3>
+<p class="chart-card-subtitle" id="s5-subtitle">Estimated share of residents who cycled in the past week (%) · Austroads NCPS 2015-2019 biennial survey avg</p>
+</div>
+<div class="chart-controls">
+<div class="controls-left">
+<div aria-label="Section 5 participation cadence and view" class="segmented-toggle" role="group">
+<button aria-pressed="true" id="s5-mode-weekly" type="button">Weekly</button>
+<button aria-pressed="false" id="s5-mode-monthly" type="button">Monthly</button>
+<button aria-pressed="false" id="s5-mode-annual" type="button">Annual</button>
+<button aria-pressed="false" id="s5-view-table" type="button">Table</button>
+</div>
+</div>
+<div class="controls-right">
+<a aria-label="Download state cycling participation CSV" class="btn-download btn-download--icon" download="state_cycling_participation.csv" href="../data/exports/state_cycling_participation.csv" title="Download CSV"><span aria-hidden="true">↓</span></a>
+</div>
+</div>
+</div>
+</div>
+<div class="s5-meta-row" id="s5-legend">
+<span class="context-badge">Unjoined exposure context · Austroads NCPS 2015-2019 biennial survey avg (kept separate from BITRE/ABS)</span>
+<span class="legend-item"><span class="legend-swatch" style="background:#0F766E;height:10px;"></span>Top weekly riding (NT &amp; ACT)</span>
+<span class="legend-item"><span class="legend-swatch" style="background:#334E68;height:10px;"></span>Victoria (#2 per-100k hosp.)</span>
+<span class="legend-item"><span class="legend-swatch" style="background:#8FAEA6;height:10px;"></span>Other jurisdictions</span>
+</div>
+<p class="chart-status" id="s5-status" role="status">Loading chart…</p>
+<div class="chart-stage scrolly-stage--s5" id="chart-act5-participation"></div>
+<div class="table-stage" hidden="" id="s5-table"></div>
+<figcaption class="chart-card-footer">
+<p>Source: Austroads National Cycling Participation Survey (2015, 2017 &amp; 2019 waves avg. post-stratification weighted). Displayed strictly unjoined alongside 2011-2021 BITRE/ABS hospitalisation rates.</p>
+</figcaption>
+</figure>
+</div>
+<div class="scrolly-steps">
+<div class="step" data-step="0">
+<div class="step-card">
+<div class="step-meta">
+<span class="step-pill">1 / 2</span>
+<span aria-hidden="true" class="step-dots"><i class="is-on"></i><i></i></span>
+</div>
+<p>The Austroads survey estimated weekly cycling participation of <strong>23.7% in the NT</strong> and <strong>23.1% in the ACT</strong>, compared with <strong>14.2% in NSW</strong>. This could be relevant context for their hospitalisation rates, but separate datasets and time periods cannot establish how much participation explains those differences.</p>
+</div>
+</div>
+<div class="step" data-step="1">
+<div class="step-card">
+<div class="step-meta">
+<span class="step-pill">2 / 2</span>
+<span aria-hidden="true" class="step-dots"><i></i><i class="is-on"></i></span>
+</div>
+<p>Victoria has an estimated <strong>15.7% weekly cycling participation</strong> in the survey and a comparatively high average hospitalisation rate per 100,000 residents in the hospital data. That combination raises questions about exposure, age mix, reporting and road conditions. <strong>It does not prove a cause</strong> or permit a direct rate-per-cyclist comparison.</p>
+</div>
+</div>
+<div aria-hidden="true" class="step step--explore" data-step="explore"></div>
+</div>
+</section>
+
+<section aria-labelledby="closing-heading" class="story-section" id="what-comes-next">
+<div class="centered-prose prose closing-cta">
+<p class="section-eyebrow">WHAT COMES NEXT</p>
+<h2 class="section-heading" id="closing-heading">What could we do with these findings?</h2>
+<h3 class="closing-subhead">For riders: prepare for more than motor traffic</h3>
+<p>The hospital records show that non-collision incidents form the largest coded category. That does not identify their individual causes. Independent research into single-bicycle crashes identifies hazards such as slippery surfaces, changes in road height, and balance or braking difficulties. The checklist below suggests practical precautions, not guaranteed ways to prevent injury.</p>
+<p>Before your next ride, treat the ground with the same caution you give traffic. Use the quick self-check below to see how much of the evidence-backed solo-fall checklist your current setup already covers:</p>
+<div aria-labelledby="checklist-heading" class="ride-checklist-card" id="ride-checklist">
+<div class="ride-checklist-head">
+<div>
+<p class="ride-checklist-kicker" id="checklist-heading">PRE-RIDE READINESS SELF-CHECK</p>
+<p class="ride-checklist-hint" id="ride-checklist-hint">Tick the items your current riding setup already covers.</p>
+</div>
+<span aria-live="polite" class="ride-checklist-badge num" id="ride-checklist-count">0 / 4 ready</span>
+</div>
+<div aria-hidden="true" class="ride-checklist-bar-track">
+<div class="ride-checklist-bar-fill" id="ride-checklist-bar"></div>
+</div>
+<ul class="ride-checklist-list">
+<li class="ride-check-row">
+<label class="ride-check-label">
+<input class="ride-check-input" type="checkbox" value="helmet"/>
+<span aria-hidden="true" class="ride-check-box"></span>
+<span class="ride-check-content">
+<strong class="ride-check-title">Choose a properly fitted bicycle helmet that meets applicable safety standards</strong>
+<span class="ride-check-evidence"><a class="cite-link" href="#ref-abayazid">Abayazid et al. (2021)</a> found that oblique-impact technologies can reduce rotational brain strain in angled falls (see also <a class="cite-link" href="#ref-fahlstedt">Fahlstedt et al., 2021</a>).</span>
+</span>
+</label>
+</li>
+<li class="ride-check-row">
+<label class="ride-check-label">
+<input class="ride-check-input" type="checkbox" value="light"/>
+<span aria-hidden="true" class="ride-check-box"></span>
+<span class="ride-check-content">
+<strong class="ride-check-title">Use appropriate front and rear lights when visibility is low</strong>
+<span class="ride-check-evidence">According to <a class="cite-link" href="#ref-schepers">Schepers and den Brinker (2011)</a>, poor visibility of path edges, kerbs, and surface defects is a key factor in single-bicycle falls.</span>
+</span>
+</label>
+</li>
+<li class="ride-check-row">
+<label class="ride-check-label">
+<input class="ride-check-input" type="checkbox" value="braking"/>
+<span aria-hidden="true" class="ride-check-box"></span>
+<span class="ride-check-content">
+<strong class="ride-check-title">Practise controlled braking and cornering in safe conditions</strong>
+<span class="ride-check-evidence">Skidding and braking errors account for a large share of single-vehicle and heavier e-bike crashes (<a class="cite-link" href="#ref-beck">Beck et al., 2019</a>. <a class="cite-link" href="#ref-hertach">Hertach et al., 2018</a>).</span>
+</span>
+</label>
+</li>
+<li class="ride-check-row">
+<label class="ride-check-label">
+<input class="ride-check-input" type="checkbox" value="trams"/>
+<span aria-hidden="true" class="ride-check-box"></span>
+<span class="ride-check-content">
+<strong class="ride-check-title">Cross tram tracks carefully, avoiding shallow crossing angles when safe</strong>
+<span class="ride-check-evidence">As <a class="cite-link" href="#ref-reynolds">Reynolds et al. (2024)</a> note, wet steel rails and rail grooves remain a persistent skidding and tyre-wedging hazard on Melbourne’s roads.</span>
+</span>
+</label>
+</li>
+</ul>
+</div>
+<h3 class="closing-subhead">For councils: investigate where safety improvements matter</h3>
+<p>Victoria has a large recorded hospital burden and a comparatively high hospitalisation rate per 100,000 residents. The survey provides cycling-participation context, but cannot establish why these measures differ. A sensible next step is to study local crash circumstances and cycling exposure before prioritising repairs, tram-crossing treatments or protected cycling routes. Independent road-safety studies can guide what interventions to evaluate.</p>
+<p>In Melbourne specifically, <a class="cite-link" href="#ref-reynolds">Reynolds et al. (2024)</a> point out that tram tracks remain a persistent solo-crash hazard for everyday riders. Make those hidden risks visible by logging cracked paths, lipped kerbs, and hazardous tram crossings directly with your local council, and push state and municipal budgets toward recurring surface maintenance, dedicated tram-corridor safety treatments, and physically separated cycle tracks, infrastructure that <a class="cite-link" href="#ref-teschke">Teschke et al. (2012)</a> established carries substantially lower injury risk than major mixed-traffic streets and stronger protection than painted lanes alone.</p>
+<div aria-labelledby="references-heading" class="references-block">
+<h3 class="references-heading" id="references-heading">References</h3>
+<ul class="apa-references">
+<li id="ref-abayazid">Abayazid, F., Ding, K., Zimmerman, K., Stigson, H., &amp; Ghajari, M. (2021). A new assessment of bicycle helmets: The brain injury mitigation effects of new technologies in oblique impacts. <em>Annals of Biomedical Engineering</em>, <em>49</em>(10), 2716-2733. <a href="https://doi.org/10.1007/s10439-021-02785-0" rel="noopener noreferrer" target="_blank">https://doi.org/10.1007/s10439-021-02785-0</a></li>
+<li id="ref-beck">Beck, B., Stevenson, M. R., Cameron, P., Oxley, J., Newstead, S., Olivier, J., Boufous, S., &amp; Gabbe, B. J. (2019). Crash characteristics of on-road single-bicycle crashes: An under-recognised problem. <em>Injury Prevention</em>, <em>25</em>(5), 448-452. <a href="https://doi.org/10.1136/injuryprev-2018-043014" rel="noopener noreferrer" target="_blank">https://doi.org/10.1136/injuryprev-2018-043014</a></li>
+<li id="ref-boufous">Boufous, S., de Rome, L., Senserrick, T., &amp; Ivers, R. Q. (2013). Single- versus multi-vehicle bicycle road crashes in Victoria, Australia. <em>Injury Prevention</em>, <em>19</em>(5), 358-362. <a href="https://doi.org/10.1136/injuryprev-2012-040630" rel="noopener noreferrer" target="_blank">https://doi.org/10.1136/injuryprev-2012-040630</a></li>
+<li id="ref-fahlstedt">Fahlstedt, M., Abayazid, F., Panzer, M. B., Trotta, A., Zhao, W., Ghajari, M., Gilchrist, M. D., Ji, S., Kleiven, S., Li, X., Ní Annaidh, A., &amp; Halldin, P. (2021). Ranking and rating bicycle helmet safety performance in oblique impacts using eight different brain injury models. <em>Annals of Biomedical Engineering</em>, <em>49</em>(3), 1097-1109. <a href="https://doi.org/10.1007/s10439-020-02703-w" rel="noopener noreferrer" target="_blank">https://doi.org/10.1007/s10439-020-02703-w</a></li>
+<li id="ref-hertach">Hertach, P., Uhr, A., Niemann, S., &amp; Cavegn, M. (2018). Characteristics of single-vehicle crashes with e-bikes in Switzerland. <em>Accident Analysis &amp; Prevention</em>, <em>117</em>, 232-238. <a href="https://doi.org/10.1016/j.aap.2018.04.021" rel="noopener noreferrer" target="_blank">https://doi.org/10.1016/j.aap.2018.04.021</a></li>
+<li id="ref-reynolds">Reynolds, J., Bhuiyan, R., Currie, G., &amp; Johnson, M. (2024). Cyclist safety around trams: A market survey. <em>Accident Analysis &amp; Prevention</em>, <em>205</em>, 107635. <a href="https://doi.org/10.1016/j.aap.2024.107635" rel="noopener noreferrer" target="_blank">https://doi.org/10.1016/j.aap.2024.107635</a></li>
+<li id="ref-schepers">Schepers, P., &amp; den Brinker, B. (2011). What do cyclists need to see to avoid single-bicycle crashes? <em>Ergonomics</em>, <em>54</em>(4), 315-327. <a href="https://doi.org/10.1080/00140139.2011.558633" rel="noopener noreferrer" target="_blank">https://doi.org/10.1080/00140139.2011.558633</a></li>
+<li id="ref-teschke">Teschke, K., Harris, M. A., Reynolds, C. C. O., Winters, M., Babul, S., Chipman, M., Cusimano, M. D., Brubacher, J. R., Hunte, G., Friedman, S. M., Monro, M., Shen, H., Vernich, L., &amp; Cripton, P. A. (2012). Route infrastructure and the risk of injuries to bicyclists: A case-crossover study. <em>American Journal of Public Health</em>, <em>102</em>(12), 2336-2343. <a href="https://doi.org/10.2105/AJPH.2012.300762" rel="noopener noreferrer" target="_blank">https://doi.org/10.2105/AJPH.2012.300762</a></li>
+<li id="ref-utriainen">Utriainen, R., O’Hern, S., &amp; Pöllänen, M. (2023). Review on single-bicycle crashes in the recent scientific literature. <em>Transport Reviews</em>, <em>43</em>(2), 159-177. <a href="https://doi.org/10.1080/01441647.2022.2055674" rel="noopener noreferrer" target="_blank">https://doi.org/10.1080/01441647.2022.2055674</a></li>
+</ul>
+</div>
+<div class="closing-cta-action">
+<a class="cta-link" href="about.html">Explore how we process the data →</a>
+</div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="site-footer-inner">
+<span class="footer-brand">The Quiet Surge</span>
+<span class="footer-meta">Team DanK · COS30045 Data Visualisation · BITRE / AIHW / ABS / Austroads</span>
+<a class="footer-top-link" href="#top">Back to top ↑</a>
+</div>
+</footer>
+<div aria-live="polite" class="tooltip" hidden="" id="tooltip" role="status"></div>
 </body>
 </html>
