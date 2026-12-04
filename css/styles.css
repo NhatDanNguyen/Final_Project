@@ -3273,8 +3273,8 @@ table th,
   }
 
   .hook-skip-btn {
-    top: 0.9rem;
-    bottom: auto;
+    top: auto;
+    bottom: 1rem;
     right: 1rem;
     font-size: 0.76rem;
     padding: 0.38rem 0.78rem;
@@ -3561,4 +3561,172 @@ table th,
 
 #what-comes-next {
   padding-bottom: 1.5rem;
+}
+
+/* ==========================================================================
+   Floating Top-Right Scroll Navigation Tab (index.html)
+   ========================================================================== */
+
+.floating-nav {
+  position: fixed;
+  top: clamp(0.75rem, 1.5vw, 1.1rem);
+  right: clamp(0.85rem, 2vw, 1.5rem);
+  z-index: 60;
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.floating-nav.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.floating-nav-trigger {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-width: 176px;
+  padding: 0.54rem 0.85rem 0.54rem 0.95rem;
+  background-color: #FFFFFF;
+  color: var(--text-primary);
+  border: 1.25px solid #223842;
+  border-radius: 7px;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(19, 38, 47, 0.14);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.floating-nav-trigger:hover {
+  border-color: var(--accent);
+  background-color: #FAFCFB;
+  box-shadow: 0 8px 24px rgba(19, 38, 47, 0.18);
+}
+
+.floating-nav-trigger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.floating-nav-trigger[aria-expanded="true"] {
+  border-color: var(--accent);
+  box-shadow: 0 8px 24px rgba(15, 118, 110, 0.2);
+}
+
+.floating-nav-current {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.floating-nav-chevron {
+  flex-shrink: 0;
+  color: var(--text-primary);
+  transition: transform 0.18s ease;
+}
+
+.floating-nav-trigger[aria-expanded="true"] .floating-nav-chevron {
+  transform: rotate(180deg);
+}
+
+.floating-nav-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 236px;
+  max-height: calc(100vh - 84px);
+  overflow-y: auto;
+  list-style: none;
+  margin: 0;
+  padding: 0.35rem;
+  background-color: #FFFFFF;
+  border: 1px solid #C6D5D0;
+  border-radius: 9px;
+  box-shadow: 0 14px 36px rgba(19, 38, 47, 0.18);
+}
+
+.floating-nav-link {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.48rem 0.72rem;
+  border-radius: 6px;
+  color: var(--text-primary);
+  text-decoration: none;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1.3;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.floating-nav-link .fn-kicker {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.floating-nav-link .fn-sub {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.floating-nav-link:hover,
+.floating-nav-link:focus-visible {
+  background-color: #EEF5F3;
+  color: var(--accent-dark);
+  text-decoration: none;
+}
+
+.floating-nav-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.floating-nav-link.is-active {
+  background-color: #E3F3EE;
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+
+.floating-nav-link.is-active .fn-kicker {
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+
+.floating-nav-link.is-active .fn-sub {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .floating-nav-trigger {
+    min-width: 148px;
+    padding: 0.46rem 0.72rem 0.46rem 0.82rem;
+    font-size: 0.82rem;
+    gap: 0.65rem;
+  }
+
+  .floating-nav-menu {
+    min-width: 212px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-nav,
+  .floating-nav-trigger,
+  .floating-nav-chevron,
+  .floating-nav-link {
+    transition: none;
+  }
 }

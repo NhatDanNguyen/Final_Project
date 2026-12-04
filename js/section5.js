@@ -21,53 +21,53 @@ import {
   fmtSignedNumber
 } from './share-constants.js';
 
-// 5-step sequential teal scales with OWID-style connected threshold ticks
+// 5-step sequential teal scales with strictly equal bin widths (0-anchored) and OWID-style threshold ticks
 const SCALES = {
   raw: {
     cumulative: {
       title: '2011–2021 counts',
-      ticks: ['0', '2,000', '6,000', '12,000', '18,000', '25k+'],
+      ticks: ['0', '5,000', '10,000', '15,000', '20,000', '25,000'],
       bins: [
-        { id: 0, label: '0 – 2,000',      min: 0,     max: 2000,     fill: '#E6F4F1', text: '#122026', stroke: '#9ABBB3' },
-        { id: 1, label: '2,000 – 6,000',  min: 2000,  max: 6000,     fill: '#B7DFD8', text: '#122026', stroke: '#74ABA1' },
-        { id: 2, label: '6,000 – 12,000', min: 6000,  max: 12000,    fill: '#6CB9AE', text: '#122026', stroke: '#4A9389' },
-        { id: 3, label: '12,000 – 18,000',min: 12000, max: 18000,    fill: '#2A8F84', text: '#FFFFFF', stroke: '#1E6E65' },
-        { id: 4, label: '18,000+',        min: 18000, max: Infinity, fill: '#0C5E57', text: '#FFFFFF', stroke: '#08423D' }
+        { id: 0, label: '0 – 5,000',       min: 0,     max: 5000,  fill: '#E6F4F1', text: '#122026', stroke: '#9ABBB3' },
+        { id: 1, label: '5,000 – 10,000',  min: 5000,  max: 10000, fill: '#B7DFD8', text: '#122026', stroke: '#74ABA1' },
+        { id: 2, label: '10,000 – 15,000', min: 10000, max: 15000, fill: '#6CB9AE', text: '#122026', stroke: '#4A9389' },
+        { id: 3, label: '15,000 – 20,000', min: 15000, max: 20000, fill: '#2A8F84', text: '#FFFFFF', stroke: '#1E6E65' },
+        { id: 4, label: '20,000 – 25,000', min: 20000, max: 25000, fill: '#0C5E57', text: '#FFFFFF', stroke: '#08423D' }
       ]
     },
     annual: {
       title: 'Annual counts',
-      ticks: ['0', '200', '600', '1,200', '1,800', '2,700+'],
+      ticks: ['0', '600', '1,200', '1,800', '2,400', '3,000'],
       bins: [
-        { id: 0, label: '0 – 200',       min: 0,    max: 200,      fill: '#E6F4F1', text: '#122026', stroke: '#9ABBB3' },
-        { id: 1, label: '200 – 600',     min: 200,  max: 600,      fill: '#B7DFD8', text: '#122026', stroke: '#74ABA1' },
-        { id: 2, label: '600 – 1,200',   min: 600,  max: 1200,     fill: '#6CB9AE', text: '#122026', stroke: '#4A9389' },
-        { id: 3, label: '1,200 – 1,800', min: 1200, max: 1800,     fill: '#2A8F84', text: '#FFFFFF', stroke: '#1E6E65' },
-        { id: 4, label: '1,800+',        min: 1800, max: Infinity, fill: '#0C5E57', text: '#FFFFFF', stroke: '#08423D' }
+        { id: 0, label: '0 – 600',       min: 0,    max: 600,  fill: '#E6F4F1', text: '#122026', stroke: '#9ABBB3' },
+        { id: 1, label: '600 – 1,200',   min: 600,  max: 1200, fill: '#B7DFD8', text: '#122026', stroke: '#74ABA1' },
+        { id: 2, label: '1,200 – 1,800', min: 1200, max: 1800, fill: '#6CB9AE', text: '#122026', stroke: '#4A9389' },
+        { id: 3, label: '1,800 – 2,400', min: 1800, max: 2400, fill: '#2A8F84', text: '#FFFFFF', stroke: '#1E6E65' },
+        { id: 4, label: '2,400 – 3,000', min: 2400, max: 3000, fill: '#0C5E57', text: '#FFFFFF', stroke: '#08423D' }
       ]
     }
   },
   rate: {
     cumulative: {
       title: '11-yr avg per 100k',
-      ticks: ['0', '22', '26', '30', '40', '55+'],
+      ticks: ['19', '26', '33', '40', '47', '54'],
       bins: [
-        { id: 0, label: '< 22',    min: 0,  max: 22,       fill: '#E6F4F1', text: '#122026', stroke: '#9ABBB3' },
-        { id: 1, label: '22 – 26', min: 22, max: 26,       fill: '#B7DFD8', text: '#122026', stroke: '#74ABA1' },
-        { id: 2, label: '26 – 30', min: 26, max: 30,       fill: '#6CB9AE', text: '#122026', stroke: '#4A9389' },
-        { id: 3, label: '30 – 40', min: 30, max: 40,       fill: '#2A8F84', text: '#FFFFFF', stroke: '#1E6E65' },
-        { id: 4, label: '40+',     min: 40, max: Infinity, fill: '#0C5E57', text: '#FFFFFF', stroke: '#08423D' }
+        { id: 0, label: '19 – 26', min: 19, max: 26, fill: '#E6F4F1', text: '#122026', stroke: '#9ABBB3' },
+        { id: 1, label: '26 – 33', min: 26, max: 33, fill: '#B7DFD8', text: '#122026', stroke: '#74ABA1' },
+        { id: 2, label: '33 – 40', min: 33, max: 40, fill: '#6CB9AE', text: '#122026', stroke: '#4A9389' },
+        { id: 3, label: '40 – 47', min: 40, max: 47, fill: '#2A8F84', text: '#FFFFFF', stroke: '#1E6E65' },
+        { id: 4, label: '47 – 54', min: 47, max: 54, fill: '#0C5E57', text: '#FFFFFF', stroke: '#08423D' }
       ]
     },
     annual: {
       title: 'Annual rate per 100k',
-      ticks: ['0', '22', '28', '35', '45', '75+'],
+      ticks: ['14', '26', '38', '50', '62', '74'],
       bins: [
-        { id: 0, label: '< 22',    min: 0,  max: 22,       fill: '#E6F4F1', text: '#122026', stroke: '#9ABBB3' },
-        { id: 1, label: '22 – 28', min: 22, max: 28,       fill: '#B7DFD8', text: '#122026', stroke: '#74ABA1' },
-        { id: 2, label: '28 – 35', min: 28, max: 35,       fill: '#6CB9AE', text: '#122026', stroke: '#4A9389' },
-        { id: 3, label: '35 – 45', min: 35, max: 45,       fill: '#2A8F84', text: '#FFFFFF', stroke: '#1E6E65' },
-        { id: 4, label: '45+',     min: 45, max: Infinity, fill: '#0C5E57', text: '#FFFFFF', stroke: '#08423D' }
+        { id: 0, label: '14 – 26', min: 14, max: 26, fill: '#E6F4F1', text: '#122026', stroke: '#9ABBB3' },
+        { id: 1, label: '26 – 38', min: 26, max: 38, fill: '#B7DFD8', text: '#122026', stroke: '#74ABA1' },
+        { id: 2, label: '38 – 50', min: 38, max: 50, fill: '#6CB9AE', text: '#122026', stroke: '#4A9389' },
+        { id: 3, label: '50 – 62', min: 50, max: 62, fill: '#2A8F84', text: '#FFFFFF', stroke: '#1E6E65' },
+        { id: 4, label: '62 – 74', min: 62, max: 74, fill: '#0C5E57', text: '#FFFFFF', stroke: '#08423D' }
       ]
     }
   }
@@ -201,6 +201,7 @@ function getScaleSpec(scaleType = getScaleType(), activeMetric = metric) {
 function getBin(value, scaleType, activeMetric = metric) {
   if (value == null || !Number.isFinite(value)) return null;
   const bins = SCALES[activeMetric][scaleType].bins;
+  if (value < bins[0].min) return bins[0];
   for (const bin of bins) {
     if (value >= bin.min && value < bin.max) return bin;
   }

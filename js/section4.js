@@ -56,7 +56,7 @@ function hideTooltip() {
   tooltip.attr('hidden', true);
 }
 
-function showTooltip(event, d) {
+function showTooltip(event, d, side = 'right') {
   const displayBand = d.ageGroup.replace('-', '–');
   tooltip.attr('hidden', null).selectAll('*').remove();
   tooltip.append('strong').text(`Austroads NCPS · Ages ${displayBand}`);
@@ -67,8 +67,14 @@ function showTooltip(event, d) {
     .attr('class', 'tip-muted')
     .text('Unjoined survey distribution (2015, 2017 & 2019 waves avg; 4 survey bands).');
 
-  const x = Math.max(8, Math.min(window.innerWidth - 310, (event?.clientX ?? 160) + 14));
-  const y = Math.max(8, Math.min(window.innerHeight - 140, (event?.clientY ?? 160) - 54));
+  const tipNode = tooltip.node();
+  const tipW = tipNode ? Math.max(tipNode.offsetWidth, 260) : 296;
+  const tipH = tipNode ? Math.max(tipNode.offsetHeight, 120) : 136;
+  const cx = event?.clientX ?? 160;
+  const cy = event?.clientY ?? 160;
+  const rawX = side === 'left' ? cx - tipW - 16 : cx + 16;
+  const x = Math.max(8, Math.min(window.innerWidth - tipW - 8, rawX));
+  const y = Math.max(8, Math.min(window.innerHeight - tipH - 8, cy - Math.round(tipH / 2)));
   tooltip.style('left', `${x}px`).style('top', `${y}px`);
 }
 
@@ -123,7 +129,7 @@ function getCenterCopy(stepId = currentStep) {
   }
 
   return {
-    kicker: 'AGES 50+ · SMALLEST',
+    kicker: 'AGES 50+',
     value: oldest ? `${fmtDec(oldest[metric], 1)}%` : '—',
     sub: youngest ? `vs. ${fmtDec(youngest[metric], 1)}% for ages 0–9` : `smallest ${cadence} slice`,
     color: COLORS.cyclistDark,
@@ -363,13 +369,16 @@ function drawChart(animate = false) {
         hoveredBand = d.data.ageGroup;
         applyVisualState(false);
       }
-      showTooltip(event, d.data);
+      const side = outerArcGen.centroid(d)[0] < 0 ? 'left' : 'right';
+      showTooltip(event, d.data, side);
     })
     .on('focus', (event, d) => {
       hoveredBand = d.data.ageGroup;
       applyVisualState(false);
       const r = event.currentTarget.getBoundingClientRect();
-      showTooltip({ clientX: Math.min(r.right, window.innerWidth - 110), clientY: r.top + 20 }, d.data);
+      const side = outerArcGen.centroid(d)[0] < 0 ? 'left' : 'right';
+      const anchorX = side === 'left' ? r.left : Math.min(r.right, window.innerWidth - 110);
+      showTooltip({ clientX: anchorX, clientY: r.top + r.height / 2 }, d.data, side);
     })
     .on('mouseleave blur', () => {
       hoveredBand = null;

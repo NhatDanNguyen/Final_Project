@@ -18,6 +18,7 @@
   <script type="module" src="../js/section5.js"></script>
   <script type="module" src="../js/section6.js"></script>
   <script type="module" src="../js/closing-checklist.js"></script>
+  <script type="module" src="../js/floating-nav.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -26,17 +27,31 @@
     <div class="site-header-inner">
       <a class="site-brand" href="index.html">COS30045 · Data Visualisation</a>
       <nav aria-label="Primary navigation" class="site-nav">
-        <a href="#act-1">1. Outlier</a>
-        <a href="#act-2">2. Myth</a>
-        <a href="#act-3">3. Ageing Riders</a>
-        <a href="#act-4">4. Rider Ages</a>
-        <a href="#act-5">5. Map</a>
-        <a href="#act-6">6. Participation</a>
         <a aria-current="page" href="index.html">Home</a>
         <a href="about.html">About the data</a>
       </nav>
     </div>
   </header>
+
+  <nav aria-hidden="true" aria-label="Section quick navigation" class="floating-nav" id="floating-nav">
+    <button aria-controls="floating-nav-menu" aria-expanded="false" aria-haspopup="true" class="floating-nav-trigger" id="floating-nav-trigger" type="button">
+      <span class="floating-nav-current" id="floating-nav-current">Intro</span>
+      <svg aria-hidden="true" class="floating-nav-chevron" fill="none" height="14" viewBox="0 0 14 14" width="14">
+        <path d="M3 5.25L7 9.25L11 5.25" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"/>
+      </svg>
+    </button>
+    <ul class="floating-nav-menu" hidden id="floating-nav-menu">
+      <li><a class="floating-nav-link" data-label="Intro" data-target="intro-hook" href="#intro-hook">Intro</a></li>
+      <li><a class="floating-nav-link" data-label="Chapter 1" data-target="act-1" href="#act-1"><span class="fn-kicker">Chapter 1</span><span class="fn-sub">Outlier</span></a></li>
+      <li><a class="floating-nav-link" data-label="Chapter 2" data-target="act-2" href="#act-2"><span class="fn-kicker">Chapter 2</span><span class="fn-sub">Myth</span></a></li>
+      <li><a class="floating-nav-link" data-label="Chapter 3" data-target="act-3" href="#act-3"><span class="fn-kicker">Chapter 3</span><span class="fn-sub">Ageing Riders</span></a></li>
+      <li><a class="floating-nav-link" data-label="Chapter 4" data-target="act-4" href="#act-4"><span class="fn-kicker">Chapter 4</span><span class="fn-sub">Rider Ages</span></a></li>
+      <li><a class="floating-nav-link" data-label="Chapter 5" data-target="act-5" href="#act-5"><span class="fn-kicker">Chapter 5</span><span class="fn-sub">Map</span></a></li>
+      <li><a class="floating-nav-link" data-label="Chapter 6" data-target="act-6" href="#act-6"><span class="fn-kicker">Chapter 6</span><span class="fn-sub">Participation</span></a></li>
+      <li><a class="floating-nav-link" data-label="What Comes Next" data-target="what-comes-next" href="#what-comes-next">What Comes Next</a></li>
+      <li><a class="floating-nav-link" data-label="References" data-target="references" href="#references">References</a></li>
+    </ul>
+  </nav>
 
   <section aria-labelledby="hero-heading" class="hero">
     <div class="hero-inner">
@@ -848,7 +863,7 @@
         <p>Individual caution alone cannot fix unforgiving streets—especially in Victoria, where modest weekly ridership (15.7%) still sits alongside Australia’s #2 population-adjusted hospitalisation rate (33.1 per 100,000 residents) across our separate BITRE/ABS and Austroads datasets. As <a class="cite-link" href="#ref-boufous">Boufous et al. (2013)</a> report, Victorian police crash records capture only a tiny fraction of single-bicycle road crashes compared with hospital admissions, meaning transport authorities routinely underestimate the potholes, raised kerb lips, slippery surfaces, and mixed-traffic tram tracks sending riders to hospital (<a class="cite-link" href="#ref-beck">Beck et al., 2019</a>; <a class="cite-link" href="#ref-utriainen">Utriainen et al., 2023</a>).</p>
         <p>In Melbourne specifically, <a class="cite-link" href="#ref-reynolds">Reynolds et al. (2024)</a> point out that tram tracks remain a persistent solo-crash hazard for everyday riders. Make those hidden risks visible by logging cracked paths, lipped kerbs, and hazardous tram crossings directly with your local council, and push state and municipal budgets toward recurring surface maintenance, dedicated tram-corridor safety treatments, and physically separated cycle tracks—infrastructure that <a class="cite-link" href="#ref-teschke">Teschke et al. (2012)</a> established carries substantially lower injury risk than major mixed-traffic streets and stronger protection than painted lanes alone.</p>
 
-        <div aria-labelledby="references-heading" class="references-block">
+        <div aria-labelledby="references-heading" class="references-block" id="references">
           <h3 class="references-heading" id="references-heading">References</h3>
           <ul class="apa-references">
             <li id="ref-abayazid">Abayazid, F., Ding, K., Zimmerman, K., Stigson, H., &amp; Ghajari, M. (2021). A new assessment of bicycle helmets: The brain injury mitigation effects of new technologies in oblique impacts. <em>Annals of Biomedical Engineering</em>, <em>49</em>(10), 2716–2733. <a href="https://doi.org/10.1007/s10439-021-02785-0" rel="noopener noreferrer" target="_blank">https://doi.org/10.1007/s10439-021-02785-0</a></li>
