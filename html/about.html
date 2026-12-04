@@ -116,9 +116,9 @@
 <div aria-label="Four stages of data processing" class="bd-scrolly-steps">
 <article class="bd-step is-active" data-bd-step="0">
 <span class="bd-step-index">01 / SOURCE</span>
-<h3>Start with real hospital records.</h3>
-<p>Our hospitalisation analysis uses BITRE / AIHW national and state-and-territory workbooks covering 2011 to 2021. These are different datasets with different reporting structures, so we keep them separate.</p>
-<p class="bd-step-aside">Two hospital workbooks, plus ABS population and Austroads surveys for additional context.</p>
+<h3>Start with four independent data sources.</h3>
+<p>Our investigation uses four independent sources: BITRE / AIHW national and state-and-territory hospitalisation workbooks, ABS resident population estimates, and Austroads National Cycling Participation Survey (NCPS) data. Each source has different definitions, reporting structures and time periods, so we process them separately and use them for distinct questions.</p>
+<p class="bd-step-aside">Two hospitalisation workbooks, ABS population estimates, and Austroads cycling-participation surveys.</p>
 </article>
 <article class="bd-step" data-bd-step="1">
 <span class="bd-step-index">02 / FILTER</span>
@@ -135,7 +135,7 @@
 <article class="bd-step" data-bd-step="3">
 <span class="bd-step-index">04 / VISUALISE</span>
 <h3>Give every dataset a clear job.</h3>
-<p>Ten focused CSV exports support six story Acts. JavaScript reads the tables. D3.js turns their values into charts and interactive comparisons. The data doesn't change when visitors switch views.</p>
+<p>Ten focused CSV exports support six story Chapters. JavaScript reads the tables. D3.js turns their values into charts and interactive comparisons. The data doesn't change when visitors switch views.</p>
 <p class="bd-step-aside">The visualisation is the last step, not the evidence itself.</p>
 </article>
 </div>
@@ -143,9 +143,9 @@
 <div class="bd-figure-top"><span class="bd-figure-label">THE DATA JOURNEY</span><span class="bd-figure-counter" id="bd-stage-count">01 / 04</span></div>
 <div class="bd-figure-view">
 <div class="bd-figure-panel is-active" data-bd-panel="0">
-<p class="bd-figure-overline">SOURCE WORKBOOKS</p>
-<div class="bd-file-stack"><div class="bd-file"><span aria-hidden="true" class="bd-file-icon">▦</span><div><strong>National workbook</strong><small>Road users · incidents · age</small></div><span class="bd-file-type">XLSX</span></div><div class="bd-file"><span aria-hidden="true" class="bd-file-icon">▦</span><div><strong>State &amp; Territory</strong><small>Eight jurisdictions · year</small></div><span class="bd-file-type">XLSX</span></div></div>
-<p class="bd-figure-foot">Different sources → processed independently</p>
+<p class="bd-figure-overline">SOURCE DATASETS</p>
+<div class="bd-file-stack bd-file-stack-four"><div class="bd-file"><span aria-hidden="true" class="bd-file-icon">▦</span><div><strong>National hospitalisation</strong><small class="bd-file-org">BITRE / AIHW</small><small>Road users · incidents · age</small></div><span class="bd-file-type">XLSX</span></div><div class="bd-file"><span aria-hidden="true" class="bd-file-icon">▦</span><div><strong>State &amp; Territory</strong><small class="bd-file-org">BITRE / AIHW</small><small>Eight jurisdictions · year</small></div><span class="bd-file-type">XLSX</span></div><div class="bd-file"><span aria-hidden="true" class="bd-file-icon">▦</span><div><strong>Resident population</strong><small class="bd-file-org">ABS</small><small>State population estimates</small></div><span class="bd-file-type">XLSX</span></div><div class="bd-file"><span aria-hidden="true" class="bd-file-icon">▦</span><div><strong>Cycling participation</strong><small class="bd-file-org">Austroads NCPS</small><small>Age · jurisdiction · frequency</small></div><span class="bd-file-type">CSV</span></div></div>
+<p class="bd-figure-foot">Four sources → processed independently → six story Chapters</p>
 </div>
 <div class="bd-figure-panel" data-bd-panel="1">
 <p class="bd-figure-overline">A FILTER IS A DECISION</p>
@@ -158,7 +158,7 @@
 <p class="bd-figure-foot">Rising admissions do not establish an increase in individual cycling risk</p>
 </div>
 <div class="bd-figure-panel" data-bd-panel="3">
-<p class="bd-figure-overline">TEN CSV EXPORTS → SIX ACTS</p>
+<p class="bd-figure-overline">TEN CSV EXPORTS → SIX CHAPTERS</p>
 <div class="bd-act-mosaic"><div><span>01</span><strong>The Outlier</strong><small>Road-user trends</small></div>
 <div><span>02</span><strong>The Myth</strong><small>Incident categories</small></div>
 <div><span>03</span><strong>Ageing Riders</strong><small>Age and bed days</small></div>
@@ -196,7 +196,7 @@
 <p aria-live="polite" class="bd-quiz-summary" id="bd-quiz-summary">Choose an answer on each card to reveal the reasoning.</p>
 </section>
 <section aria-labelledby="sources-heading" class="bd-section bd-library-section" id="source-library">
-<div class="bd-section-heading bd-narrow"><p class="bd-eyebrow">06: FOR THE CURIOUS</p><h2 id="sources-heading">Where the evidence<br/><em>comes from.</em></h2><p>Our six Acts draw on hospitalisation data, ABS population estimates and Austroads cycling surveys. They answer related questions, but their definitions and time periods are not interchangeable.</p></div>
+<div class="bd-section-heading bd-narrow"><p class="bd-eyebrow">06: FOR THE CURIOUS</p><h2 id="sources-heading">Where the evidence<br/><em>comes from.</em></h2><p>Our six Chapters draw on hospitalisation data, ABS population estimates and Austroads cycling surveys. They answer related questions, but their definitions and time periods are not interchangeable.</p></div>
 <div class="bd-source-grid">
 <article class="bd-source-card"><span class="bd-source-tag">IN CURRENT STORY</span><h3>BITRE / AIHW</h3><p>Hospitalised injury records from the national and state-and-territory workbooks. Source for the hospitalisation trends, incident categories, age comparisons and state counts.</p><a href="https://www.bitre.gov.au/resource/road-safety/hospitalised-injury" rel="noopener noreferrer" target="_blank">View original source ↗</a></article>
 <article class="bd-source-card"><span class="bd-source-tag bd-tag-review">IN CURRENT STORY</span><h3>ABS population</h3><p>State resident population estimates support per-100,000-resident comparisons. They do not measure cycling exposure.</p><a href="https://www.abs.gov.au/statistics/people/population/national-state-and-territory-population/latest-release#data-downloads" rel="noopener noreferrer" target="_blank">View ABS population series ↗</a></article>
@@ -204,7 +204,7 @@
 </div>
 <div class="bd-details-stack">
 <details class="bd-accordion"><summary><span><span class="bd-accordion-num">A</span> How KNIME prepares the data</span><span aria-hidden="true" class="bd-plus">+</span></summary><div class="bd-accordion-body"><p>We read the source Excel workbooks, filter to <code>Cause of injury = Traffic</code>, group related road users (including the three car-occupant roles), and sum hospitalisation counts by the dimensions needed for each visualisation.</p><p>The state workbook is handled separately and six-monthly records are aggregated into annual totals. We do not invent joins between incompatible hospital-workbook dimensions.</p><p><strong>Known processing concern:</strong> the exported bed-days average treats missing death-related bed days as zero during a subtraction. The assumption has not been validated, so the bed-days analysis remains provisional.</p></div></details>
-<details class="bd-accordion"><summary><span><span class="bd-accordion-num">B</span> Ten CSV exports used across six Acts</span><span aria-hidden="true" class="bd-plus">+</span></summary><div class="bd-accordion-body"><div class="bd-download-list">
+<details class="bd-accordion"><summary><span><span class="bd-accordion-num">B</span> Ten CSV exports used across six Chapters</span><span aria-hidden="true" class="bd-plus">+</span></summary><div class="bd-accordion-body"><div class="bd-download-list">
 <a download="" href="../data/exports/road_user_trend.csv">Act 1 · Annual road-user trends <span>CSV ↓</span></a>
 <a download="" href="../data/exports/pedal_cyclist_counterparty.csv">Act 2 · Incident categories <span>CSV ↓</span></a>
 <a download="" href="../data/exports/age_grp_2011_vs_2021.csv">Act 3 · Age groups, 2011 vs 2021 <span>CSV ↓</span></a>
@@ -225,7 +225,7 @@
 </div><p class="bd-figure-foot">Read the evidence and linked research in the closing section of the main story.</p>
 <a class="bd-inline-link" href="index.html#what-comes-next">Go to the proposed actions</a>
 </section>
-<section class="bd-outro"><div><p class="bd-eyebrow">BACK TO THE INVESTIGATION</p><h2>The numbers are only<br/><em>the beginning.</em></h2><p>The story now ends with practical suggestions for riders and councils. Those proposals draw on external road-safety research, while our hospital and survey data show where further investigation is warranted. Explore the six Acts, then read the proposed actions and their evidence in the closing chapter.</p></div><a class="bd-button bd-button-primary" href="index.html">Return to The Quiet Surge →</a></section>
+<section class="bd-outro"><div><p class="bd-eyebrow">BACK TO THE INVESTIGATION</p><h2>The numbers are only<br/><em>the beginning.</em></h2><p>The story now ends with practical suggestions for riders and councils. Those proposals draw on external road-safety research, while our hospital and survey data show where further investigation is warranted. Explore the six Chapters, then read the proposed actions and their evidence in the closing chapter.</p></div><a class="bd-button bd-button-primary" href="index.html">Return to The Quiet Surge →</a></section>
 </main>
 <footer class="site-footer"><div class="site-footer-inner"><span class="footer-brand">The Quiet Surge</span><span class="footer-meta">Team DanK · COS30045 Data Visualisation · BITRE / AIHW (2011-2021)</span><a class="footer-top-link" href="#top">Back to top ↑</a></div></footer>
 </body>
